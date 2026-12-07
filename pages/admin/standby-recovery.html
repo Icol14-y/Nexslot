@@ -1,0 +1,1499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Standby Recovery | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/standby-recovery.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/standby-recovery.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School Logo">
+
+                <div class="brand-text">
+                    <h1>Success</h1>
+                </div>
+
+            </a>
+
+            <nav class="sidebar-nav"
+                 aria-label="Admin navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="dashboard.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="appointments.html" class="nav-item">
+                    <i data-lucide="calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+
+                <a href="schedules.html" class="nav-item">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Schedules</span>
+                </a>
+
+                <a href="students.html" class="nav-item">
+                    <i data-lucide="graduation-cap"></i>
+                    <span>Students</span>
+                </a>
+
+                <a href="instructors.html" class="nav-item">
+                    <i data-lucide="users"></i>
+                    <span>Instructors</span>
+                </a>
+
+                <a href="standby-recovery.html"
+                   class="nav-item active"
+                   aria-current="page">
+
+                    <i data-lucide="refresh-cw"></i>
+                    <span>Standby Recovery</span>
+
+                </a>
+
+                <a href="reports.html" class="nav-item">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+                </a>
+
+                <p>&copy; 2026 NexSlot</p>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+<div class="breadcrumb">
+
+    <strong>Standby Recovery</strong>
+
+</div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <a href="messages.html"
+                       class="topbar-icon"
+                       aria-label="Messages">
+
+                        <i data-lucide="mail"></i>
+
+                    </a>
+
+                    <a href="notifications.html"
+                       class="topbar-icon"
+                       aria-label="Notifications">
+
+                        <i data-lucide="bell"></i>
+
+                    </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+                </div>
+
+            </header>
+
+            <!-- MAIN CONTENT -->
+
+            <main class="dashboard-content recovery-page">
+
+
+                <!-- PROTOTYPE NOTICE -->
+
+                <div class="prototype-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Standby Recovery preview. All vacancies,
+                        student matches, and offers are sample data.
+                        No actual notifications are sent.
+                    </p>
+
+                </div>
+
+                <!-- AUTOMATED RECOVERY INFORMATION -->
+
+                <section class="dashboard-card recovery-information-card">
+
+                    <div class="recovery-information-icon">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+
+                    <div class="recovery-information-content">
+
+                        <span class="recovery-section-label">
+                            SMART APPOINTMENT RECOVERY
+                        </span>
+
+                        <h3>Automated Standby Recovery</h3>
+
+                        <p>
+                            Match eligible students with vacant
+                            practical driving schedules based on
+                            their alternative schedule preferences,
+                            course requirements, and availability.
+                        </p>
+
+                        <div class="recovery-system-status">
+
+                            <span class="recovery-status-dot"></span>
+
+                            Automation Preview
+
+                        </div>
+
+                    </div>
+
+                    <a href="settings.html"
+                       class="recovery-settings-btn">
+
+                        <i data-lucide="settings"></i>
+                        Recovery Settings
+
+                    </a>
+
+                </section>
+
+                <!-- STATISTIC CARDS -->
+
+                <section class="recovery-statistics-grid">
+
+                    <article class="recovery-stat-card urgent">
+
+                        <div class="recovery-stat-header">
+
+                            <div class="recovery-stat-icon">
+                                <i data-lucide="calendar-clock"></i>
+                            </div>
+
+                            <span class="recovery-stat-period">
+                                Current
+                            </span>
+
+                        </div>
+
+                        <p>Urgent Vacancies</p>
+
+                        <h3 id="urgentVacancyCount">2</h3>
+
+                        <span class="recovery-stat-description">
+                            Vacant schedules awaiting recovery
+                        </span>
+
+                    </article>
+
+                    <article class="recovery-stat-card eligible">
+
+                        <div class="recovery-stat-header">
+
+                            <div class="recovery-stat-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+
+                            <span class="recovery-stat-period">
+                                Current
+                            </span>
+
+                        </div>
+
+                        <p>Eligible Students</p>
+
+                        <h3 id="eligibleStudentCount">3</h3>
+
+                        <span class="recovery-stat-description">
+                            Students matching urgent vacancies
+                        </span>
+
+                    </article>
+
+                    <article class="recovery-stat-card pending">
+
+                        <div class="recovery-stat-header">
+
+                            <div class="recovery-stat-icon">
+                                <i data-lucide="bell-ring"></i>
+                            </div>
+
+                            <span class="recovery-stat-period">
+                                Current
+                            </span>
+
+                        </div>
+
+                        <p>Pending Offers</p>
+
+                        <h3 id="pendingOfferCount">1</h3>
+
+                        <span class="recovery-stat-description">
+                            Awaiting student response
+                        </span>
+
+                    </article>
+
+                    <article class="recovery-stat-card recovered">
+
+                        <div class="recovery-stat-header">
+
+                            <div class="recovery-stat-icon">
+                                <i data-lucide="calendar-check"></i>
+                            </div>
+
+                            <span class="recovery-stat-period">
+                                This Month
+                            </span>
+
+                        </div>
+
+                        <p>Recovered Appointments</p>
+
+                        <h3 id="recoveredAppointmentCount">1</h3>
+
+                        <span class="recovery-stat-description">
+                            Successfully recovered schedules
+                        </span>
+
+                    </article>
+
+                </section>
+
+                <!-- RECOVERY PROCESS -->
+
+                <section class="dashboard-card recovery-process-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>How Standby Recovery Works</h3>
+                            <p>Automated appointment recovery process.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="recovery-process-grid">
+
+                        <div class="recovery-process-step">
+
+                            <div class="recovery-process-icon urgent">
+                                <i data-lucide="calendar-x"></i>
+                            </div>
+
+                            <h4>1. Cancellation</h4>
+
+                            <p>
+                                A student cancels an eligible
+                                confirmed appointment.
+                            </p>
+
+                        </div>
+
+                        <div class="recovery-process-step">
+
+                            <div class="recovery-process-icon">
+                                <i data-lucide="list-filter"></i>
+                            </div>
+
+                            <h4>2. Student Matching</h4>
+
+                            <p>
+                                Identify students with matching
+                                alternative schedules.
+                            </p>
+
+                        </div>
+
+                        <div class="recovery-process-step">
+
+                            <div class="recovery-process-icon">
+                                <i data-lucide="bell-ring"></i>
+                            </div>
+
+                            <h4>3. Standby Offer</h4>
+
+                            <p>
+                                Notify eligible students and
+                                wait for their response.
+                            </p>
+
+                        </div>
+
+                        <div class="recovery-process-step">
+
+                            <div class="recovery-process-icon recovered">
+                                <i data-lucide="calendar-check"></i>
+                            </div>
+
+                            <h4>4. Recovery</h4>
+
+                            <p>
+                                Confirm the replacement schedule
+                                after acceptance and verification.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- SEARCH AND FILTER -->
+
+                <section class="dashboard-card recovery-filter-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Search and Filter</h3>
+                            <p>Find specific vacancy records.</p>
+                        </div>
+
+                        <button type="button"
+                                class="recovery-reset-btn"
+                                id="resetRecoveryFilters"
+                                disabled>
+
+                            <i data-lucide="rotate-ccw"></i>
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+                    <div class="recovery-search-group">
+
+                        <label for="recoverySearch">
+                            Search Vacancies
+                        </label>
+
+                        <div class="recovery-search-wrapper">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="recoverySearch"
+                                   placeholder="Search vacancy ID or instructor..."
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                    <div class="recovery-filter-grid">
+
+                        <div class="recovery-form-group">
+
+                            <label for="recoveryStatusFilter">
+                                Recovery Status
+                            </label>
+
+                            <select id="recoveryStatusFilter"
+                                    disabled>
+
+                                <option value="all">All Statuses</option>
+                                <option value="urgent">Urgent Vacancy</option>
+                                <option value="matching">Matching Students</option>
+                                <option value="pending">Offer Pending</option>
+                                <option value="recovered">Recovered</option>
+                                <option value="expired">Expired</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="recovery-form-group">
+
+                            <label for="recoveryCourseFilter">
+                                Driving Course
+                            </label>
+
+                            <select id="recoveryCourseFilter"
+                                    disabled>
+
+                                <option value="all">All Courses</option>
+                                <option value="PDC - Manual">PDC - Manual</option>
+                                <option value="PDC - Automatic">PDC - Automatic</option>
+                                <option value="PDC - Motorcycle">PDC - Motorcycle</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="recovery-form-group">
+
+                            <label for="recoveryDateFilter">
+                                Schedule Date
+                            </label>
+
+                            <input type="date"
+                                   id="recoveryDateFilter"
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- URGENT VACANCIES -->
+
+                <section class="dashboard-card urgent-vacancies-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Urgent Vacancies</h3>
+
+                            <p id="vacancyRecordsSummary">
+                                Schedules requiring standby recovery.
+                            </p>
+
+                        </div>
+
+                        <span class="recovery-section-badge">
+
+                            <i data-lucide="clock"></i>
+                            Active Vacancies
+
+                        </span>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table recovery-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Vacancy ID</th>
+                                    <th scope="col">Instructor</th>
+                                    <th scope="col">Driving Course</th>
+                                    <th scope="col">Vacant Schedule</th>
+                                    <th scope="col">Eligible Students</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="vacancyTableBody">
+
+                                <tr class="appointment-row urgent-row">
+
+                                    <td>VAC-001</td>
+
+                                    <td>Instructor B</td>
+
+                                    <td>PDC - Automatic</td>
+
+                                    <td>
+
+                                        <div class="recovery-schedule-cell">
+
+                                            <strong>Today</strong>
+
+                                            <span>
+                                                10:00 AM - 12:00 PM
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>2 Students</td>
+
+                                    <td>
+
+                                        <span class="recovery-status-badge urgent">
+                                            Urgent Vacancy
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                title="View Vacancy"
+                                                aria-label="View VAC-001"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr class="appointment-row urgent-row">
+
+                                    <td>VAC-002</td>
+
+                                    <td>Instructor C</td>
+
+                                    <td>PDC - Manual</td>
+
+                                    <td>
+
+                                        <div class="recovery-schedule-cell">
+
+                                            <strong>Tomorrow</strong>
+
+                                            <span>
+                                                3:00 PM - 5:00 PM
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>1 Student</td>
+
+                                    <td>
+
+                                        <span class="recovery-status-badge pending">
+                                            Offer Pending
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                title="View Vacancy"
+                                                aria-label="View VAC-002"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="vacancyEmptyState"
+                         hidden>
+
+                        <i data-lucide="calendar-check"></i>
+
+                        <h3>No Urgent Vacancies</h3>
+
+                        <p>No active vacancies match your filters.</p>
+
+                    </div>
+
+                    <div class="table-footer">
+
+                        <p id="vacancyRecordCount" role="status">
+                            Showing 2 sample vacancies
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- STANDBY OFFERS -->
+
+                <section class="dashboard-card standby-offers-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Standby Offers</h3>
+
+                            <p>
+                                Monitor offers and student responses.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table standby-offers-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Offer ID</th>
+                                    <th scope="col">Vacancy ID</th>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Notification</th>
+                                    <th scope="col">Expiration</th>
+                                    <th scope="col">Response</th>
+                                    <th scope="col">Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="standbyOffersBody">
+
+                                <tr class="appointment-row pending-row">
+
+                                    <td>OFR-001</td>
+
+                                    <td>VAC-002</td>
+
+                                    <td>Mark Garcia</td>
+
+                                    <td>Simulated Offer</td>
+
+                                    <td>Awaiting Response</td>
+
+                                    <td>
+
+                                        <span class="recovery-status-badge pending">
+                                            Pending
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                title="View Offer"
+                                                aria-label="View OFR-001"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="standbyOffersEmptyState"
+                         hidden>
+
+                        <i data-lucide="bell-off"></i>
+
+                        <h3>No Standby Offers</h3>
+
+                        <p>Standby offer records will appear here.</p>
+
+                    </div>
+
+                    <div class="table-footer">
+
+                        <p id="standbyOfferRecordCount">
+                            Showing 1 sample offer
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- RECOVERY HISTORY -->
+
+                <section class="dashboard-card recovery-history-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Recovery History</h3>
+
+                            <p>
+                                Previous successful and unsuccessful
+                                recovery attempts.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table recovery-history-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Recovery ID</th>
+                                    <th scope="col">Vacancy ID</th>
+                                    <th scope="col">Instructor</th>
+                                    <th scope="col">Replacement Student</th>
+                                    <th scope="col">Schedule</th>
+                                    <th scope="col">Result</th>
+                                    <th scope="col">Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recoveryHistoryBody">
+
+                                <tr class="appointment-row recovered-row">
+
+                                    <td>REC-001</td>
+
+                                    <td>VAC-003</td>
+
+                                    <td>Instructor A</td>
+
+                                    <td>Alex Reyes</td>
+
+                                    <td>Previous Schedule</td>
+
+                                    <td>
+
+                                        <span class="recovery-status-badge recovered">
+                                            Recovered
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                title="View Recovery"
+                                                aria-label="View REC-001"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="recoveryHistoryEmptyState"
+                         hidden>
+
+                        <i data-lucide="history"></i>
+
+                        <h3>No Recovery History</h3>
+
+                        <p>Completed recovery attempts will appear here.</p>
+
+                    </div>
+
+                    <div class="table-footer">
+
+                        <p id="recoveryHistoryCount">
+                            Showing 1 sample recovery record
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+
+                    <p>
+                        &copy; 2026 NexSlot |
+                        Success Driving School
+                    </p>
+
+              
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         VACANCY DETAILS MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal vacancy-details-modal"
+            id="vacancyDetailsModal"
+            aria-labelledby="vacancyDetailsTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="vacancyDetailsTitle">
+                    Vacancy Details
+                </h3>
+
+                <p>View vacant schedule and eligible students.</p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeVacancyDetails"
+                    aria-label="Close vacancy details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <!-- VACANCY INFORMATION -->
+
+            <section class="recovery-detail-section">
+
+                <h4>
+
+                    <i data-lucide="calendar-clock"></i>
+                    Vacancy Information
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+                        <dt>Vacancy ID</dt>
+                        <dd id="detailVacancyId">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Original Appointment</dt>
+                        <dd id="detailOriginalAppointment">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Original Student</dt>
+                        <dd id="detailOriginalStudent">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Instructor</dt>
+                        <dd id="detailVacancyInstructor">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Driving Course</dt>
+                        <dd id="detailVacancyCourse">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Schedule Date</dt>
+                        <dd id="detailVacancyDate">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Time Slot</dt>
+                        <dd id="detailVacancyTime">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Cancellation Date</dt>
+                        <dd id="detailCancellationDate">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Recovery Status</dt>
+                        <dd id="detailVacancyStatus">—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Eligible Students</dt>
+                        <dd id="detailEligibleCount">0</dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- ELIGIBLE STUDENTS -->
+
+            <section class="recovery-detail-section">
+
+                <h4>
+
+                    <i data-lucide="users"></i>
+                    Eligible Students
+
+                </h4>
+
+                <p class="recovery-detail-description">
+
+                    Students must have matching alternative
+                    schedules and course requirements, with
+                    no conflicting appointments.
+
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table class="appointments-table eligible-students-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Student</th>
+                                <th scope="col">Student Type</th>
+                                <th scope="col">Current Appointment</th>
+                                <th scope="col">Alternative Schedule</th>
+                                <th scope="col">Match Status</th>
+                                <th scope="col">Offer Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="eligibleStudentsBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="eligibleStudentsEmptyState">
+
+                    <i data-lucide="user-round-search"></i>
+
+                    <h3>No Eligible Students</h3>
+
+                    <p>No matching students are currently available.</p>
+
+                </div>
+
+            </section>
+
+            <!-- RECOVERY ACTIVITY -->
+
+            <section class="recovery-detail-section">
+
+                <h4>
+
+                    <i data-lucide="history"></i>
+                    Recovery Activity
+
+                </h4>
+
+                <div class="recovery-activity-list"
+                     id="recoveryActivityList">
+
+                    <p>No recovery activity available.</p>
+
+                </div>
+
+            </section>
+
+            <div class="recovery-policy-notice">
+
+                <i data-lucide="shield-check"></i>
+
+                <div>
+
+                    <strong>Recovery Policy</strong>
+
+                    <p>
+                        A replacement appointment must not be
+                        confirmed without student acceptance,
+                        schedule verification, and eligibility
+                        validation. Original canceled appointment
+                        records and payments must be preserved.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="recovery-secondary-btn"
+                    id="previewMatchingBtn"
+                    disabled>
+
+                <i data-lucide="refresh-cw"></i>
+                Preview Matching
+
+            </button>
+
+            <button type="button"
+                    class="modal-done-btn"
+                    id="vacancyDetailsDone">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- =====================================
+         STANDBY OFFER DETAILS MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal"
+            id="offerDetailsModal"
+            aria-labelledby="offerDetailsTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="offerDetailsTitle">
+                    Standby Offer Details
+                </h3>
+
+                <p>Monitor the student's standby offer.</p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeOfferDetails"
+                    aria-label="Close offer details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+                    <dt>Offer ID</dt>
+                    <dd id="detailOfferId">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Vacancy ID</dt>
+                    <dd id="detailOfferVacancy">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Student Name</dt>
+                    <dd id="detailOfferStudent">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Driving Course</dt>
+                    <dd id="detailOfferCourse">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Offered Schedule</dt>
+                    <dd id="detailOfferSchedule">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Notification Channel</dt>
+                    <dd id="detailOfferChannel">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Offer Created</dt>
+                    <dd id="detailOfferCreated">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Offer Expiration</dt>
+                    <dd id="detailOfferExpiration">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Student Response</dt>
+                    <dd id="detailOfferResponse">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Response Date</dt>
+                    <dd id="detailOfferResponseDate">—</dd>
+                </div>
+
+            </dl>
+
+            <div class="recovery-policy-notice">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    Only the eligible student can accept or
+                    decline an actual standby offer.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="modal-done-btn"
+                    id="offerDetailsDone">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- =====================================
+         RECOVERY HISTORY DETAILS MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal"
+            id="recoveryDetailsModal"
+            aria-labelledby="recoveryDetailsTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="recoveryDetailsTitle">
+                    Recovery Record Details
+                </h3>
+
+                <p>View the result of a recovery attempt.</p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeRecoveryDetails"
+                    aria-label="Close recovery details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+                    <dt>Recovery ID</dt>
+                    <dd id="detailRecoveryId">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Vacancy ID</dt>
+                    <dd id="detailRecoveryVacancy">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Original Appointment</dt>
+                    <dd id="detailRecoveryOriginal">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Replacement Appointment</dt>
+                    <dd id="detailRecoveryReplacement">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Instructor</dt>
+                    <dd id="detailRecoveryInstructor">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Replacement Student</dt>
+                    <dd id="detailRecoveryStudent">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Driving Course</dt>
+                    <dd id="detailRecoveryCourse">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Recovered Schedule</dt>
+                    <dd id="detailRecoverySchedule">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Recovery Date</dt>
+                    <dd id="detailRecoveryDate">—</dd>
+                </div>
+
+                <div class="detail-item">
+                    <dt>Recovery Result</dt>
+                    <dd id="detailRecoveryResult">—</dd>
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="modal-done-btn"
+                    id="recoveryDetailsDone">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

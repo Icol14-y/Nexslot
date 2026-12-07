@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Students | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/instructor/students.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/instructor/students.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout instructor-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+
+                <h1>Success</h1>
+
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Instructor navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="my-schedule.html" class="nav-item">
+
+                <i data-lucide="calendar-days"></i>
+                <span>My Schedule</span>
+
+            </a>
+
+            <a href="my-appointments.html" class="nav-item">
+
+                <i data-lucide="calendar-check"></i>
+                <span>My Appointments</span>
+
+            </a>
+
+            <a href="my-students.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <i data-lucide="graduation-cap"></i>
+                <span>My Students</span>
+
+            </a>
+
+            <a href="appointment-history.html"
+               class="nav-item">
+
+                <i data-lucide="history"></i>
+                <span>Appointment History</span>
+
+            </a>
+            
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Student</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Instructor</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <main class="dashboard-content instructor-students-page">
+
+
+            <!-- =====================================
+                 STATISTIC CARDS
+            ====================================== -->
+
+            <section class="instructor-student-statistics">
+
+                <!-- TOTAL STUDENTS -->
+
+                <article class="instructor-stat-card total-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+
+                            <i data-lucide="users"></i>
+
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Total Assigned Students</p>
+
+                    <h3 id="myTotalStudentCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Unique students associated with
+                        your appointments
+                    </span>
+
+                </article>
+
+                <!-- REGISTERED STUDENTS -->
+
+                <article class="instructor-stat-card registered-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+
+                            <i data-lucide="user-check"></i>
+
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Registered Students</p>
+
+                    <h3 id="myRegisteredStudentCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Students with a NexSlot account
+                    </span>
+
+                </article>
+
+                <!-- GUEST STUDENTS -->
+
+                <article class="instructor-stat-card guest-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Guest Students</p>
+
+                    <h3 id="myGuestStudentCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Students who booked without
+                        creating an account
+                    </span>
+
+                </article>
+
+            </section>
+
+            <!-- =====================================
+                 STUDENT RECORDS
+            ====================================== -->
+
+            <section class="dashboard-card instructor-students-card">
+
+                <div class="instructor-history-header">
+
+                    <div class="instructor-history-heading">
+
+                        <div class="instructor-section-icon">
+
+                            <i data-lucide="graduation-cap"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Assigned Student Records</h3>
+
+                            <p>
+                                Browse students associated
+                                with your appointments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="my-appointments.html"
+                       class="instructor-outline-btn">
+
+                        <i data-lucide="calendar-check"></i>
+
+                        View Appointments
+
+                    </a>
+
+                </div>
+
+                <!-- =====================================
+                     SEARCH AND FILTERS
+                ====================================== -->
+
+                <div class="instructor-student-filters">
+
+                    <!-- SEARCH -->
+
+                    <div class="instructor-search-wrapper">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="myStudentSearch"
+                               placeholder="Search student name or ID..."
+                               aria-label="Search assigned students"
+                               disabled>
+
+                    </div>
+
+                    <!-- STUDENT TYPE -->
+
+                    <div class="instructor-filter-group">
+
+                        <label for="myStudentTypeFilter">
+                            Student Type
+                        </label>
+
+                        <select id="myStudentTypeFilter"
+                                disabled>
+
+                            <option value="all">
+                                All Students
+                            </option>
+
+                            <option value="registered">
+                                Registered
+                            </option>
+
+                            <option value="guest">
+                                Guest
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- COURSE -->
+
+                    <div class="instructor-filter-group">
+
+                        <label for="myStudentCourseFilter">
+                            Course
+                        </label>
+
+                        <select id="myStudentCourseFilter"
+                                disabled>
+
+                            <option value="all">
+                                All Courses
+                            </option>
+
+                            <!-- Generated by JavaScript -->
+
+                        </select>
+
+                    </div>
+
+                    <!-- APPOINTMENT STATUS -->
+
+                    <div class="instructor-filter-group">
+
+                        <label for="myStudentStatusFilter">
+                            Appointment Status
+                        </label>
+
+                        <select id="myStudentStatusFilter"
+                                disabled>
+
+                            <option value="all">
+                                All Statuses
+                            </option>
+
+                            <option value="confirmed">
+                                Confirmed
+                            </option>
+
+                            <option value="completed">
+                                Completed
+                            </option>
+
+                            <option value="canceled">
+                                Canceled
+                            </option>
+
+                            <option value="rescheduled">
+                                Rescheduled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- RESET FILTERS -->
+
+                    <button type="button"
+                            class="instructor-outline-btn"
+                            id="resetMyStudentFilters"
+                            disabled>
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+                <!-- =====================================
+                     STUDENT TABLE
+                ====================================== -->
+
+                <div class="instructor-table-wrapper">
+
+                    <table class="appointments-table instructor-students-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    Student ID
+                                </th>
+
+                                <th scope="col">
+                                    Student Name
+                                </th>
+
+                                <th scope="col">
+                                    Student Type
+                                </th>
+
+                                <th scope="col">
+                                    Course
+                                </th>
+
+                                <th scope="col">
+                                    Total Appointments
+                                </th>
+
+                                <th scope="col">
+                                    Latest Scheduled Date
+                                </th>
+
+                                <th scope="col">
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="myStudentTableBody">
+
+                            <!-- Student records generated
+                                 using NexSlotInstructor -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state instructor-student-empty"
+                     id="myStudentEmpty"
+                     hidden>
+
+                    <i data-lucide="users-round"></i>
+
+                    <h3>No students found</h3>
+
+                    <p>
+                        No assigned students match
+                        your search or selected filters.
+                    </p>
+
+                </div>
+
+                <!-- TABLE FOOTER -->
+
+                <div class="instructor-table-footer">
+
+                    <p id="myStudentRecordCount"
+                       role="status">
+
+                        Showing 0 student records
+
+                    </p>
+
+                    <div class="instructor-pagination">
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="myStudentPrevious"
+                                aria-label="Previous page"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <span id="myStudentPageNumber">
+                            Page 1 of 1
+                        </span>
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="myStudentNext"
+                                aria-label="Next page"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 STUDENT ACCOUNT TYPES
+            ====================================== -->
+
+            <section class="dashboard-card student-account-guide">
+
+                <h3>Student Account Types</h3>
+
+                <div class="student-account-guide-grid">
+
+                    <!-- REGISTERED -->
+
+                    <article class="student-account-guide-item registered">
+
+                        <div class="student-account-guide-icon">
+
+                            <i data-lucide="user-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Registered Student</h4>
+
+                            <p>
+                                A student with a NexSlot account
+                                who can manage appointments
+                                through the Student Portal.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- GUEST -->
+
+                    <article class="student-account-guide-item guest">
+
+                        <div class="student-account-guide-icon">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Guest Student</h4>
+
+                            <p>
+                                A student who booked without
+                                creating an account. Appointment
+                                management is intended to use
+                                a secure link sent by email.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 STUDENT PRIVACY POLICY
+            ====================================== -->
+
+            <section class="instructor-policy-notice">
+
+                <div class="instructor-policy-icon">
+
+                    <i data-lucide="shield-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Student Information and Privacy</h4>
+
+                    <p>
+                        Instructors may only access student
+                        information associated with their
+                        assigned appointments. Student records
+                        are read-only in this portal and must
+                        be used for authorized driving school
+                        activities only.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+                <span>Instructor Portal</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     STUDENT DETAILS MODAL
+========================================== -->
+
+<dialog class="appointment-modal instructor-details-modal"
+        id="myStudentDetailsModal"
+        aria-labelledby="myStudentDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="myStudentDetailsTitle">
+                Student Details
+            </h3>
+
+            <p>
+                View student information and
+                assigned appointment records.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeMyStudentDetails"
+                aria-label="Close student details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <!-- =====================================
+             STUDENT PROFILE SUMMARY
+        ====================================== -->
+
+        <div class="my-student-profile-summary">
+
+            <div class="my-student-profile-avatar"
+                 id="myStudentDetailAvatar">
+
+                —
+
+            </div>
+
+            <div class="my-student-profile-identity">
+
+                <h3 id="myStudentDetailName">
+                    Student Name
+                </h3>
+
+                <p id="myStudentDetailReference">
+                    Student ID
+                </p>
+
+            </div>
+
+            <span class="student-type-badge"
+                  id="myStudentDetailTypeBadge">
+
+                Student Type
+
+            </span>
+
+        </div>
+
+        <!-- =====================================
+             PERSONAL INFORMATION
+        ====================================== -->
+
+        <section class="my-student-detail-section">
+
+            <h4 class="my-student-section-title">
+
+                <i data-lucide="user-round"></i>
+
+                Personal Information
+
+            </h4>
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Student ID</dt>
+
+                    <dd id="myStudentDetailId">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Full Name</dt>
+
+                    <dd id="myStudentDetailFullName">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Email Address</dt>
+
+                    <dd id="myStudentDetailEmail">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Contact Number</dt>
+
+                    <dd id="myStudentDetailContact">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Student Type</dt>
+
+                    <dd id="myStudentDetailType">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Assigned Instructor</dt>
+
+                    <dd id="myStudentDetailInstructor">—</dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+        <!-- =====================================
+             APPOINTMENT SUMMARY
+        ====================================== -->
+
+        <section class="my-student-detail-section">
+
+            <h4 class="my-student-section-title">
+
+                <i data-lucide="calendar-check"></i>
+
+                Appointment Summary
+
+            </h4>
+
+            <div class="my-student-summary-grid">
+
+                <article class="my-student-summary-card total">
+
+                    <span>Total Appointments</span>
+
+                    <h3 id="myStudentDetailTotal">0</h3>
+
+                </article>
+
+                <article class="my-student-summary-card confirmed">
+
+                    <span>Upcoming Confirmed</span>
+
+                    <h3 id="myStudentDetailConfirmed">0</h3>
+
+                </article>
+
+                <article class="my-student-summary-card completed">
+
+                    <span>Completed</span>
+
+                    <h3 id="myStudentDetailCompleted">0</h3>
+
+                </article>
+
+                <article class="my-student-summary-card canceled">
+
+                    <span>Canceled</span>
+
+                    <h3 id="myStudentDetailCanceled">0</h3>
+
+                </article>
+
+                <article class="my-student-summary-card rescheduled">
+
+                    <span>Rescheduled</span>
+
+                    <h3 id="myStudentDetailRescheduled">0</h3>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             INDIVIDUAL APPOINTMENT RECORDS
+        ====================================== -->
+
+        <section class="my-student-detail-section">
+
+            <h4 class="my-student-section-title">
+
+                <i data-lucide="history"></i>
+
+                Student Appointment Records
+
+            </h4>
+
+            <p class="my-student-history-description">
+
+                Only appointment records associated
+                with your instructor account are shown.
+
+            </p>
+
+            <div class="my-student-history-wrapper">
+
+                <table class="my-student-history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Reference</th>
+
+                            <th scope="col">Course</th>
+
+                            <th scope="col">Date</th>
+
+                            <th scope="col">Time</th>
+
+                            <th scope="col">Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="myStudentDetailHistoryBody">
+
+                        <!-- Generated by JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="empty-state"
+                 id="myStudentDetailHistoryEmpty"
+                 hidden>
+
+                <i data-lucide="calendar-search"></i>
+
+                <p>No appointment records found.</p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             GUEST STUDENT NOTICE
+        ====================================== -->
+
+        <div class="my-student-guest-notice"
+             id="myStudentGuestNotice"
+             hidden>
+
+            <i data-lucide="info"></i>
+
+            <div>
+
+                <h4>Guest Student</h4>
+
+                <p>
+                    This student does not have a NexSlot
+                    account. In the finished system, the
+                    student will manage appointments using
+                    a secure link provided through email.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+             READ-ONLY NOTICE
+        ====================================== -->
+
+        <div class="my-student-readonly-notice">
+
+            <i data-lucide="lock-keyhole"></i>
+
+            <p>
+                Student information is read-only.
+                Contact the administrator if an
+                authorized correction is required.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="modal-done-btn"
+                id="myStudentDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

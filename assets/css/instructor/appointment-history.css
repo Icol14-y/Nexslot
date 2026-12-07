@@ -1,0 +1,1182 @@
+
+/* =========================================
+   NEXSLOT - INSTRUCTOR APPOINTMENT HISTORY
+   WHITE AND BLUE THEME
+========================================= */
+
+.instructor-history-page,
+#fullHistoryDetailsModal {
+    --hist-surface: #ffffff;
+    --hist-background: #f8fbff;
+    --hist-heading: #10213d;
+    --hist-text: #172b4d;
+    --hist-muted: #64748b;
+    --hist-border: #dce7f5;
+    --hist-primary: #2563eb;
+
+    --hist-blue-bg: #eff6ff;
+    --hist-blue-text: #2563eb;
+    --hist-blue-border: #bfdbfe;
+
+    --hist-gray-bg: #f1f5f9;
+    --hist-gray-text: #475569;
+
+    --hist-red-bg: #fff1f2;
+    --hist-red-text: #be123c;
+    --hist-red-border: #fecdd3;
+
+    --hist-purple-bg: #eef2ff;
+    --hist-purple-text: #4338ca;
+    --hist-purple-border: #c7d2fe;
+}
+
+.instructor-history-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   STATISTIC CARDS
+========================================= */
+
+.instructor-history-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.instructor-history-statistics .instructor-stat-card {
+    min-width: 0;
+    padding: 22px;
+
+    background: linear-gradient(
+        135deg,
+        var(--hist-surface),
+        var(--hist-blue-bg)
+    );
+
+    border: 1px solid var(--hist-border);
+    border-radius: 16px;
+
+    box-shadow: 0 4px 15px rgba(16, 33, 61, 0.03);
+}
+
+.instructor-history-statistics .instructor-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.instructor-history-statistics .instructor-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: var(--hist-blue-bg);
+    color: var(--hist-blue-text);
+    border-radius: 12px;
+}
+
+.instructor-history-statistics .instructor-stat-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+.instructor-history-statistics .instructor-stat-period {
+    padding: 5px 9px;
+
+    background: var(--hist-surface);
+    color: var(--hist-muted);
+
+    border: 1px solid var(--hist-border);
+    border-radius: 20px;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.instructor-history-statistics .instructor-stat-card p {
+    margin-bottom: 9px;
+
+    color: var(--hist-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.instructor-history-statistics .instructor-stat-card h3 {
+    margin-bottom: 10px;
+
+    color: var(--hist-blue-text);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.instructor-history-statistics .instructor-stat-description {
+    display: block;
+
+    color: var(--hist-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* TOTAL HISTORY */
+
+.instructor-history-statistics .total-card {
+    border-color: var(--hist-blue-border);
+}
+
+/* COMPLETED */
+
+.instructor-history-statistics .completed-card {
+    background: linear-gradient(
+        135deg,
+        var(--hist-surface),
+        var(--hist-gray-bg)
+    );
+}
+
+.instructor-history-statistics .completed-card h3,
+.instructor-history-statistics .completed-card .instructor-stat-icon {
+    color: var(--hist-gray-text);
+}
+
+.instructor-history-statistics .completed-card .instructor-stat-icon {
+    background: var(--hist-gray-bg);
+}
+
+/* CANCELED */
+
+.instructor-history-statistics .canceled-card {
+    background: linear-gradient(
+        135deg,
+        var(--hist-surface),
+        var(--hist-red-bg)
+    );
+}
+
+.instructor-history-statistics .canceled-card h3,
+.instructor-history-statistics .canceled-card .instructor-stat-icon {
+    color: var(--hist-red-text);
+}
+
+.instructor-history-statistics .canceled-card .instructor-stat-icon {
+    background: var(--hist-red-bg);
+}
+
+/* RESCHEDULED */
+
+.instructor-history-statistics .rescheduled-card {
+    background: linear-gradient(
+        135deg,
+        var(--hist-surface),
+        var(--hist-purple-bg)
+    );
+}
+
+.instructor-history-statistics .rescheduled-card h3,
+.instructor-history-statistics .rescheduled-card .instructor-stat-icon {
+    color: var(--hist-purple-text);
+}
+
+.instructor-history-statistics .rescheduled-card .instructor-stat-icon {
+    background: var(--hist-purple-bg);
+}
+
+/* =========================================
+   APPOINTMENT HISTORY CONTAINER
+========================================= */
+
+.instructor-full-history-card {
+    min-width: 0;
+    margin-bottom: 24px;
+    padding: 24px;
+
+    background: var(--hist-surface);
+    border: 1px solid var(--hist-border);
+    border-radius: 17px;
+}
+
+/* =========================================
+   STATUS TABS
+========================================= */
+
+.full-history-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 24px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--hist-border);
+}
+
+.full-history-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 40px;
+    padding: 10px 15px;
+
+    background: var(--hist-surface);
+    color: var(--hist-muted);
+
+    border: 1px solid var(--hist-border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.full-history-tab svg {
+    width: 16px;
+    height: 16px;
+}
+
+.full-history-tab:not(:disabled):hover {
+    background: var(--hist-blue-bg);
+    color: var(--hist-primary);
+}
+
+.full-history-tab.active {
+    background: var(--hist-blue-bg);
+    color: var(--hist-blue-text);
+    border-color: var(--hist-blue-border);
+}
+
+.full-history-tab.active[data-status="completed"] {
+    background: var(--hist-gray-bg);
+    color: var(--hist-gray-text);
+    border-color: var(--hist-border);
+}
+
+.full-history-tab.active[data-status="canceled"] {
+    background: var(--hist-red-bg);
+    color: var(--hist-red-text);
+    border-color: var(--hist-red-border);
+}
+
+.full-history-tab.active[data-status="rescheduled"] {
+    background: var(--hist-purple-bg);
+    color: var(--hist-purple-text);
+    border-color: var(--hist-purple-border);
+}
+
+#fullHistoryTabCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 22px;
+    padding: 3px 6px;
+
+    background: var(--hist-blue-bg);
+    color: var(--hist-blue-text);
+
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.full-history-filters {
+    display: grid;
+
+    grid-template-columns:
+        minmax(200px, 1.5fr)
+        minmax(140px, 1fr)
+        minmax(170px, 1fr)
+        auto;
+
+    align-items: end;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.instructor-history-page .instructor-search-wrapper {
+    position: relative;
+    min-width: 0;
+}
+
+.instructor-history-page .instructor-search-wrapper > svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+
+    width: 17px;
+    height: 17px;
+
+    color: var(--hist-muted);
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.instructor-history-page .instructor-search-wrapper input,
+.instructor-history-page .instructor-filter-group select,
+.instructor-history-page .instructor-filter-group input {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+
+    background: var(--hist-surface);
+    color: var(--hist-text);
+
+    border: 1px solid var(--hist-border);
+    border-radius: 9px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.instructor-history-page .instructor-search-wrapper input {
+    padding-left: 39px;
+}
+
+.instructor-history-page input::placeholder {
+    color: var(--hist-muted);
+}
+
+.instructor-history-page .instructor-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.instructor-history-page .instructor-filter-group label {
+    color: var(--hist-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.instructor-history-page input:focus,
+.instructor-history-page select:focus {
+    border-color: var(--hist-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+#resetFullHistoryFilters {
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   CUSTOM DATE RANGE
+========================================= */
+
+.full-history-custom-range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-bottom: 22px;
+    padding: 18px;
+
+    background: var(--hist-background);
+    border: 1px solid var(--hist-border);
+    border-radius: 11px;
+}
+
+.full-history-date-error {
+    grid-column: 1 / -1;
+
+    color: var(--hist-red-text);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   HISTORY TABLE
+========================================= */
+
+.instructor-history-page .instructor-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.instructor-full-history-table {
+    width: 100%;
+    min-width: 1000px;
+
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.instructor-full-history-table th {
+    padding: 12px 14px;
+
+    color: var(--hist-muted);
+    font-size: 11px;
+    font-weight: 600;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.instructor-history-page .instructor-full-history-table tbody td {
+    padding: 15px 14px;
+
+    color: var(--hist-text);
+    font-size: 12px;
+    line-height: 1.6;
+
+    vertical-align: middle;
+
+    border-top: 1px solid var(--hist-border);
+    border-bottom: 1px solid var(--hist-border);
+}
+
+.instructor-full-history-table td:first-child {
+    border-left: 1px solid var(--hist-border);
+    border-radius: 10px 0 0 10px;
+
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instructor-full-history-table td:last-child {
+    border-right: 1px solid var(--hist-border);
+    border-radius: 0 10px 10px 0;
+}
+
+/* =========================================
+   ENTIRE ROW STATUS COLORS
+========================================= */
+
+.instructor-history-page .instructor-full-history-table .completed-row > td {
+    background: var(--hist-gray-bg);
+}
+
+.instructor-history-page .instructor-full-history-table .canceled-row > td {
+    background: var(--hist-red-bg);
+}
+
+.instructor-history-page .instructor-full-history-table .rescheduled-row > td {
+    background: var(--hist-purple-bg);
+}
+
+/* =========================================
+   STUDENT INFORMATION
+========================================= */
+
+.instructor-full-history-table .student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructor-full-history-table .student-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: var(--hist-surface);
+    color: var(--hist-primary);
+
+    border: 1px solid var(--hist-border);
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.instructor-full-history-table .student-cell strong {
+    display: block;
+
+    color: var(--hist-heading);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.instructor-full-history-table .student-cell small {
+    display: block;
+    margin-top: 3px;
+
+    color: var(--hist-muted);
+    font-size: 10px;
+}
+
+/* =========================================
+   ORIGINAL AND UPDATED SCHEDULE
+========================================= */
+
+.history-schedule-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 130px;
+}
+
+.history-schedule-cell strong {
+    color: var(--hist-heading);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.history-schedule-cell small {
+    color: var(--hist-muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.history-schedule-cell.updated strong {
+    color: var(--hist-purple-text);
+}
+
+.history-schedule-cell.updated small {
+    color: var(--hist-purple-text);
+}
+
+.history-schedule-placeholder {
+    color: var(--hist-muted);
+    font-size: 11px;
+}
+
+.history-replacement-reference {
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 6px;
+
+    background: var(--hist-surface);
+    color: var(--hist-purple-text);
+
+    border: 1px solid var(--hist-purple-border);
+    border-radius: 5px;
+
+    font-size: 10px;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.instructor-history-page .status-badge,
+#fullHistoryDetailsModal .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+
+    border: 1px solid currentColor;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instructor-history-page .status-badge.completed,
+#fullHistoryDetailsModal .status-badge.completed {
+    background: var(--hist-gray-bg);
+    color: var(--hist-gray-text);
+}
+
+.instructor-history-page .status-badge.canceled,
+#fullHistoryDetailsModal .status-badge.canceled {
+    background: var(--hist-red-bg);
+    color: var(--hist-red-text);
+}
+
+.instructor-history-page .status-badge.rescheduled,
+#fullHistoryDetailsModal .status-badge.rescheduled {
+    background: var(--hist-purple-bg);
+    color: var(--hist-purple-text);
+}
+
+/* =========================================
+   VIEW DETAILS BUTTON
+========================================= */
+
+.instructor-full-history-table .table-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--hist-surface);
+    color: var(--hist-primary);
+
+    border: 1px solid var(--hist-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-full-history-table .table-action svg {
+    width: 17px;
+    height: 17px;
+}
+
+.instructor-full-history-table .table-action:hover {
+    background: var(--hist-blue-bg);
+    border-color: var(--hist-primary);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.full-history-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 240px;
+    padding: 30px;
+
+    text-align: center;
+}
+
+.full-history-empty > svg {
+    width: 45px;
+    height: 45px;
+
+    color: var(--hist-muted);
+    stroke-width: 1.5;
+}
+
+.full-history-empty h3 {
+    color: var(--hist-heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.full-history-empty p {
+    color: var(--hist-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   TABLE FOOTER AND PAGINATION
+========================================= */
+
+.instructor-history-page .instructor-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 16px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--hist-border);
+}
+
+#fullHistoryRecordCount,
+#fullHistoryPageNumber {
+    color: var(--hist-muted);
+    font-size: 12px;
+}
+
+.instructor-history-page .instructor-pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructor-history-page .instructor-pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    background: var(--hist-surface);
+    color: var(--hist-primary);
+
+    border: 1px solid var(--hist-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.instructor-history-page .instructor-pagination-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.instructor-history-page .instructor-pagination-btn:not(:disabled):hover {
+    background: var(--hist-blue-bg);
+    border-color: var(--hist-primary);
+}
+
+/* =========================================
+   HISTORY DETAILS MODAL
+========================================= */
+
+#fullHistoryDetailsModal {
+    width: min(740px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+
+    background: var(--hist-surface);
+    color: var(--hist-text);
+
+    overflow-y: auto;
+}
+
+#fullHistoryDetailsModal .modal-header,
+#fullHistoryDetailsModal .modal-footer {
+    position: sticky;
+    z-index: 2;
+
+    background: var(--hist-surface);
+    border-color: var(--hist-border);
+}
+
+#fullHistoryDetailsModal .modal-header {
+    top: 0;
+}
+
+#fullHistoryDetailsModal .modal-footer {
+    bottom: 0;
+}
+
+#fullHistoryDetailsModal .modal-header h3 {
+    color: var(--hist-heading);
+}
+
+#fullHistoryDetailsModal .modal-header p {
+    color: var(--hist-muted);
+}
+
+/* =========================================
+   MODAL APPOINTMENT SUMMARY
+========================================= */
+
+.full-history-detail-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px;
+    margin-bottom: 24px;
+
+    background: var(--hist-blue-bg);
+    border: 1px solid var(--hist-blue-border);
+    border-radius: 13px;
+}
+
+.full-history-detail-summary.completed {
+    background: var(--hist-gray-bg);
+    border-color: var(--hist-border);
+}
+
+.full-history-detail-summary.canceled {
+    background: var(--hist-red-bg);
+    border-color: var(--hist-red-border);
+}
+
+.full-history-detail-summary.rescheduled {
+    background: var(--hist-purple-bg);
+    border-color: var(--hist-purple-border);
+}
+
+.full-history-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+
+    background: var(--hist-surface);
+    color: var(--hist-primary);
+    border-radius: 12px;
+}
+
+.full-history-detail-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.full-history-detail-summary.completed .full-history-detail-icon {
+    color: var(--hist-gray-text);
+}
+
+.full-history-detail-summary.canceled .full-history-detail-icon {
+    color: var(--hist-red-text);
+}
+
+.full-history-detail-summary.rescheduled .full-history-detail-icon {
+    color: var(--hist-purple-text);
+}
+
+.full-history-detail-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.full-history-detail-identity h3 {
+    margin-bottom: 5px;
+
+    color: var(--hist-heading);
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.full-history-detail-identity p {
+    color: var(--hist-muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   MODAL INFORMATION SECTIONS
+========================================= */
+
+.full-history-detail-section {
+    margin-top: 24px;
+}
+
+.full-history-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 15px;
+    padding-bottom: 11px;
+
+    color: var(--hist-heading);
+    border-bottom: 1px solid var(--hist-border);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.full-history-section-title svg {
+    width: 18px;
+    height: 18px;
+    color: var(--hist-primary);
+}
+
+#fullHistoryDetailsModal .appointment-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+#fullHistoryDetailsModal .detail-item {
+    min-width: 0;
+    padding: 14px;
+
+    background: var(--hist-background);
+    border: 1px solid var(--hist-border);
+    border-radius: 9px;
+}
+
+#fullHistoryDetailsModal .detail-item dt {
+    margin-bottom: 7px;
+
+    color: var(--hist-muted);
+    font-size: 11px;
+}
+
+#fullHistoryDetailsModal .detail-item dd {
+    margin: 0;
+
+    color: var(--hist-heading);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SCHEDULE COMPARISON CARDS
+========================================= */
+
+.full-history-schedule-card {
+    padding: 16px;
+    border: 1px solid var(--hist-border);
+    border-radius: 12px;
+}
+
+.full-history-schedule-card.original {
+    background: var(--hist-gray-bg);
+}
+
+.full-history-schedule-card.updated {
+    background: var(--hist-purple-bg);
+    border-color: var(--hist-purple-border);
+}
+
+#fullHistoryDetailsModal .full-history-schedule-card .detail-item {
+    background: var(--hist-surface);
+}
+
+#fullHistoryDetailsModal .full-history-schedule-card.updated dd {
+    color: var(--hist-purple-text);
+}
+
+/* =========================================
+   APPOINTMENT REMARKS
+========================================= */
+
+.full-history-remarks {
+    padding: 17px;
+
+    background: var(--hist-background);
+    border: 1px solid var(--hist-border);
+    border-radius: 10px;
+}
+
+.full-history-remarks p {
+    color: var(--hist-text);
+    font-size: 12px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CANCELLATION NOTICE
+========================================= */
+
+.full-history-cancellation-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 22px;
+    padding: 17px;
+
+    background: var(--hist-red-bg);
+    color: var(--hist-red-text);
+
+    border: 1px solid var(--hist-red-border);
+    border-radius: 11px;
+}
+
+.full-history-cancellation-notice > svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.full-history-cancellation-notice h4 {
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.full-history-cancellation-notice p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   READ-ONLY NOTICE
+========================================= */
+
+.full-history-readonly-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    background: var(--hist-gray-bg);
+    color: var(--hist-gray-text);
+
+    border: 1px solid var(--hist-border);
+    border-radius: 10px;
+}
+
+.full-history-readonly-notice > svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.full-history-readonly-notice p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .instructor-history-page,
+html[data-theme="dark"] #fullHistoryDetailsModal {
+    --hist-surface: #1e293b;
+    --hist-background: #0f172a;
+    --hist-heading: #f8fafc;
+    --hist-text: #e2e8f0;
+    --hist-muted: #94a3b8;
+    --hist-border: #334155;
+    --hist-primary: #60a5fa;
+
+    --hist-blue-bg: #172d50;
+    --hist-blue-text: #93c5fd;
+    --hist-blue-border: #294b7a;
+
+    --hist-gray-bg: #263449;
+    --hist-gray-text: #cbd5e1;
+
+    --hist-red-bg: #3f1d2b;
+    --hist-red-text: #fda4af;
+    --hist-red-border: #713345;
+
+    --hist-purple-bg: #292650;
+    --hist-purple-text: #c7d2fe;
+    --hist-purple-border: #48447a;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .instructor-history-statistics .instructor-stat-card {
+    box-shadow: none;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.instructor-history-page [hidden],
+#fullHistoryDetailsModal [hidden] {
+    display: none !important;
+}
+
+.instructor-history-page button:disabled,
+.instructor-history-page input:disabled,
+.instructor-history-page select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.instructor-history-page button:focus-visible,
+.instructor-history-page a:focus-visible,
+#fullHistoryDetailsModal button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1400px) {
+
+    .instructor-history-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .full-history-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-history-statistics {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .instructor-full-history-card {
+        padding: 18px;
+    }
+
+    .full-history-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .full-history-tab {
+        flex-shrink: 0;
+    }
+
+    .instructor-history-statistics .instructor-stat-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .instructor-history-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-history-statistics .instructor-stat-card h3 {
+        font-size: 29px;
+    }
+
+    .full-history-filters,
+    .full-history-custom-range {
+        grid-template-columns: 1fr;
+    }
+
+    #resetFullHistoryFilters {
+        width: 100%;
+    }
+
+    .instructor-history-page .instructor-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .full-history-detail-summary {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .full-history-detail-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    #fullHistoryDetailsModal .appointment-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instructor-history-page *,
+    #fullHistoryDetailsModal * {
+        transition: none !important;
+    }
+}

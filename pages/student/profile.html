@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | NexSlot</title>
+
+<link rel="stylesheet" href="../../assets/css/admin/admin.css">
+<link rel="stylesheet" href="../../assets/css/student/profile.css">
+<link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/student/profile.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout student-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School">
+
+            <div class="brand-text">
+                <h1>Success</h1>
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="my-appointment.html" class="nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>My Appointment</span>
+
+            </a>
+
+            <a href="feedback-support.html" class="nav-item">
+
+                <i data-lucide="message-circle-question"></i>
+
+                <span>Feedback and Support</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden></div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Profile</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages"
+                   title="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications"
+                   title="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="student-notification-badge"
+                          id="studentNotificationBadge"
+                          hidden></span>
+
+                </a>
+
+<!-- =====================================
+     STUDENT PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Student</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item"
+           aria-current="page">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <a href="feedback-support.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </a>
+
+        <!-- PURCHASE HISTORY -->
+
+<a href="purchase-history.html"
+   class="profile-dropdown-item">
+
+    <i data-lucide="receipt"></i>
+
+    <span>Purchase History</span>
+
+</a>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             PROFILE PAGE
+        ====================================== -->
+
+        <main class="dashboard-content student-profile-page">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <p class="page-label">MY ACCOUNT</p>
+
+                    <h2>My Profile</h2>
+
+                    <p class="page-description">
+
+                        View your personal information
+                        and student account details.
+
+                    </p>
+
+                </div>
+
+                <div class="current-date">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span id="currentDate">--</span>
+
+                </div>
+
+            </section>
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <span>
+
+                    Preview mode. Profile information is
+                    displayed using sample student records.
+
+                </span>
+
+            </div>
+
+            <!-- =====================================
+                 PROFILE OVERVIEW
+            ====================================== -->
+
+            <section class="dashboard-card student-profile-overview">
+
+                <div class="student-profile-cover">
+
+                    <div class="profile-cover-decoration"></div>
+
+                    <div class="profile-cover-content">
+
+                        <span>SUCCESS DRIVING SCHOOL</span>
+
+                        <h3>My Student Account</h3>
+
+                        <p>Smart Scheduling. Seamless Driving.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="student-profile-overview-body">
+
+                    <div class="student-profile-identity">
+
+                        <div class="student-profile-avatar">
+
+                            <span id="profileStudentInitials">
+                                ST
+                            </span>
+
+                        </div>
+
+                        <div class="student-profile-name">
+
+                            <div class="profile-name-heading">
+
+                                <h3 id="profileStudentName">
+                                    Student Name
+                                </h3>
+
+                                <span class="student-account-badge"
+                                      id="profileAccountBadge">
+
+                                    Student
+
+                                </span>
+
+                            </div>
+
+                            <p id="profileStudentEmail">--</p>
+
+                            <div class="student-profile-meta">
+
+                                <span>
+
+                                    <i data-lucide="id-card"></i>
+
+                                    <span id="profileHeaderStudentId">
+                                        --
+                                    </span>
+
+                                </span>
+
+                                <span>
+
+                                    <i data-lucide="user-round"></i>
+
+                                    <span id="profileHeaderAccountType">
+                                        --
+                                    </span>
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <a href="settings.html#account"
+                       class="student-primary-btn profile-edit-btn">
+
+                        <i data-lucide="pencil"></i>
+
+                        Edit Profile
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 PERSONAL AND ACCOUNT INFORMATION
+            ====================================== -->
+
+            <div class="student-profile-information-grid">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <section class="dashboard-card student-profile-card">
+
+                    <div class="student-profile-card-header">
+
+                        <div class="student-profile-section-icon">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Personal Information</h3>
+
+                            <p>Your registered personal details.</p>
+
+                        </div>
+
+                    </div>
+
+                    <dl class="student-profile-details">
+
+                        <div class="student-profile-field">
+
+                            <dt>First Name</dt>
+
+                            <dd id="profileFirstName">--</dd>
+
+                        </div>
+
+                        <div class="student-profile-field">
+
+                            <dt>Last Name</dt>
+
+                            <dd id="profileLastName">--</dd>
+
+                        </div>
+
+                        <div class="student-profile-field full-width">
+
+                            <dt>Full Name</dt>
+
+                            <dd id="profileFullName">--</dd>
+
+                        </div>
+
+                        <div class="student-profile-field full-width">
+
+                            <dt>Email Address</dt>
+
+                            <dd id="profileEmailAddress">--</dd>
+
+                        </div>
+
+                        <div class="student-profile-field full-width">
+
+                            <dt>Contact Number</dt>
+
+                            <dd id="profileContactNumber">--</dd>
+
+                        </div>
+
+                    </dl>
+
+                    <div class="student-profile-card-footer">
+
+                        <a href="settings.html#account"
+                           class="student-text-link">
+
+                            Update Personal Information
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- ACCOUNT INFORMATION -->
+
+                <section class="dashboard-card student-profile-card">
+
+                    <div class="student-profile-card-header">
+
+                        <div class="student-profile-section-icon">
+
+                            <i data-lucide="id-card"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Account Information</h3>
+
+                            <p>Your NexSlot account details.</p>
+
+                        </div>
+
+                    </div>
+
+                    <dl class="student-profile-details">
+
+                        <div class="student-profile-field">
+
+                            <dt>Student ID</dt>
+
+                            <dd id="profileStudentId">--</dd>
+
+                        </div>
+
+                        <div class="student-profile-field">
+
+                            <dt>Account Role</dt>
+
+                            <dd id="profileAccountRole">--</dd>
+
+                        </div>
+
+                        <div class="student-profile-field">
+
+                            <dt>Account Type</dt>
+
+                            <dd id="profileAccountType">--</dd>
+
+                        </div>
+
+                        <div class="student-profile-field">
+
+                            <dt>Account Status</dt>
+
+                            <dd>
+
+                                <span class="student-profile-status"
+                                      id="profileAccountStatus">
+
+                                    --
+
+                                </span>
+
+                            </dd>
+
+                        </div>
+
+                        <div class="student-profile-field full-width">
+
+                            <dt>Driving School</dt>
+
+                            <dd>Success Driving School</dd>
+
+                        </div>
+
+                    </dl>
+
+                    <div class="student-profile-card-footer">
+
+                        <a href="settings.html"
+                           class="student-text-link">
+
+                            Manage Account Settings
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- =====================================
+                 ENROLLED COURSES
+            ====================================== -->
+
+            <section class="dashboard-card student-profile-card student-profile-courses">
+
+                <div class="student-profile-card-header">
+
+                    <div class="student-profile-section-icon">
+
+                        <i data-lucide="book-open"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>My Driving Courses</h3>
+
+                        <p>
+
+                            Courses associated with your
+                            appointment records.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="student-profile-course-list"
+                     id="profileStudentCourseList">
+
+                    <!-- Generated by JavaScript -->
+
+                </div>
+
+                <div class="student-profile-empty"
+                     id="profileStudentCourseEmpty">
+
+                    <i data-lucide="book-open"></i>
+
+                    <h4>No Course Records</h4>
+
+                    <p>
+
+                        Your driving courses will appear
+                        here when you have appointment records.
+
+                    </p>
+
+                </div>
+
+                <div class="student-profile-card-footer">
+
+                    <a href="my-appointment.html"
+                       class="student-text-link">
+
+                        View My Appointments
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 ACCOUNT ACCESS
+            ====================================== -->
+
+            <section class="dashboard-card student-profile-card">
+
+                <div class="student-profile-card-header">
+
+                    <div class="student-profile-section-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Student Account Access</h3>
+
+                        <p>
+
+                            Features available to registered students.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="student-profile-access-grid">
+
+                    <article class="student-profile-access-item">
+
+                        <i data-lucide="calendar-plus"></i>
+
+                        <div>
+
+                            <h4>Appointment Booking</h4>
+
+                            <p>
+
+                                Request appointments for
+                                available driving courses.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="student-profile-access-item">
+
+                        <i data-lucide="calendar-clock"></i>
+
+                        <div>
+
+                            <h4>Reschedule Appointment</h4>
+
+                            <p>
+
+                                Request a replacement schedule
+                                for eligible appointments.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="student-profile-access-item">
+
+                        <i data-lucide="calendar-x"></i>
+
+                        <div>
+
+                            <h4>Cancel Appointment</h4>
+
+                            <p>
+
+                                Cancel eligible appointments
+                                subject to the No Refund Policy.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="student-profile-access-item">
+
+                        <i data-lucide="calendar-sync"></i>
+
+                        <div>
+
+                            <h4>Standby Recovery</h4>
+
+                            <p>
+
+                                Select alternative schedules
+                                and review eligible recovery offers.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="student-profile-access-item">
+
+                        <i data-lucide="history"></i>
+
+                        <div>
+
+                            <h4>Appointment History</h4>
+
+                            <p>
+
+                                Review previous and current
+                                appointment records.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="student-profile-access-item">
+
+                        <i data-lucide="headset"></i>
+
+                        <div>
+
+                            <h4>Feedback and Support</h4>
+
+                            <p>
+
+                                Submit feedback and request
+                                assistance from the driving school.
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 SECURITY AND PREFERENCES
+            ====================================== -->
+
+            <section class="dashboard-card student-profile-card student-profile-security">
+
+                <div class="student-profile-card-header">
+
+                    <div class="student-profile-section-icon">
+
+                        <i data-lucide="lock-keyhole"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Security and Preferences</h3>
+
+                        <p>
+
+                            Manage your account preferences
+                            and privacy settings.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="student-profile-security-list">
+
+                    <!-- PASSWORD AND SECURITY -->
+
+                    <a href="settings.html#security"
+                       class="student-profile-security-item">
+
+                        <div class="profile-security-icon">
+
+                            <i data-lucide="key-round"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Password and Security</h4>
+
+                            <p>
+
+                                View account security settings.
+
+                            </p>
+
+                        </div>
+
+                        <i class="profile-security-arrow"
+                           data-lucide="chevron-right"></i>
+
+                    </a>
+
+                    <!-- NOTIFICATION PREFERENCES -->
+
+                    <a href="settings.html#notifications"
+                       class="student-profile-security-item">
+
+                        <div class="profile-security-icon">
+
+                            <i data-lucide="bell"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Notification Preferences</h4>
+
+                            <p>
+
+                                Manage your notification preferences.
+
+                            </p>
+
+                        </div>
+
+                        <i class="profile-security-arrow"
+                           data-lucide="chevron-right"></i>
+
+                    </a>
+
+                    <!-- APPEARANCE -->
+
+                    <a href="settings.html#appearance"
+                       class="student-profile-security-item">
+
+                        <div class="profile-security-icon">
+
+                            <i data-lucide="palette"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Appearance</h4>
+
+                            <p>
+
+                                Choose light, dark, or system theme.
+
+                            </p>
+
+                        </div>
+
+                        <i class="profile-security-arrow"
+                           data-lucide="chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 PRIVACY NOTICE
+            ====================================== -->
+
+            <section class="student-profile-privacy-notice">
+
+                <i data-lucide="shield-check"></i>
+
+                <div>
+
+                    <h4>Your Account Privacy</h4>
+
+                    <p>
+
+                        Keep your contact information updated
+                        and never share your password or
+                        verification codes with anyone.
+
+                        Account authentication and secure
+                        data storage will be implemented
+                        during backend integration.
+
+                    </p>
+
+                    <a href="feedback-support.html"
+                       class="student-text-link">
+
+                        Contact Support
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+
+                </p>
+
+                <p>Student Portal</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

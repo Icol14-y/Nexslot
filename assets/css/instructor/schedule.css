@@ -1,0 +1,1181 @@
+
+/* =========================================
+   NEXSLOT - INSTRUCTOR MY SCHEDULE
+   WHITE AND BLUE THEME
+========================================= */
+
+.instructor-schedule-page,
+#instructorAvailabilityModal,
+#instructorScheduleDetailsModal {
+    --sch-available-bg: #f0fdf4;
+    --sch-available-text: #15803d;
+    --sch-confirmed-bg: #eff6ff;
+    --sch-confirmed-text: #2563eb;
+    --sch-urgent-bg: #fff7ed;
+    --sch-urgent-text: #c2410c;
+    --sch-completed-bg: #f1f5f9;
+    --sch-completed-text: #475569;
+    --sch-unavailable-bg: #f1f5f9;
+    --sch-unavailable-text: #94a3b8;
+}
+
+.instructor-schedule-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   SHARED SCHEDULE CARDS
+========================================= */
+
+.default-availability-card,
+.instructor-calendar-card,
+.instructor-daily-overview,
+.instructor-selected-schedule,
+.instructor-adjustments-card {
+    min-width: 0;
+    padding: 24px;
+
+    background: var(--ins-surface);
+    border: 1px solid var(--ins-border);
+    border-radius: 17px;
+
+    box-shadow: 0 4px 15px rgba(16, 33, 61, 0.03);
+}
+
+/* =========================================
+   DEFAULT AVAILABILITY
+========================================= */
+
+.default-availability-card {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.availability-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-bottom: 24px;
+}
+
+.default-availability-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.availability-info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background: var(--ins-background);
+    border: 1px solid var(--ins-border);
+    border-radius: 11px;
+}
+
+.availability-info-item > svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    color: var(--ins-primary);
+    stroke-width: 1.7;
+}
+
+.availability-info-item span {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--ins-muted);
+    font-size: 11px;
+}
+
+.availability-info-item strong {
+    display: block;
+
+    color: var(--ins-heading);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.instructor-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 42px;
+    padding: 11px 17px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-primary-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.instructor-primary-btn:not(:disabled):hover {
+    background: #1d4ed8;
+}
+
+/* =========================================
+   CALENDAR AND DAILY OVERVIEW GRID
+========================================= */
+
+.instructor-schedule-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+    gap: 22px;
+
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   CALENDAR HEADER
+========================================= */
+
+.instructor-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 24px;
+}
+
+.instructor-calendar-header h3,
+.instructor-daily-header h3 {
+    margin-bottom: 7px;
+
+    color: var(--ins-heading);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.instructor-calendar-header p,
+.instructor-daily-header p {
+    color: var(--ins-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CALENDAR NAVIGATION
+========================================= */
+
+.instructor-calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.instructor-calendar-navigation h4 {
+    color: var(--ins-heading);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.instructor-calendar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--ins-surface);
+    color: var(--ins-primary);
+
+    border: 1px solid var(--ins-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-calendar-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.instructor-calendar-btn:not(:disabled):hover {
+    background: var(--ins-light-blue);
+    border-color: var(--ins-primary);
+}
+
+/* =========================================
+   CALENDAR WEEKDAYS
+========================================= */
+
+.instructor-calendar-weekdays,
+.instructor-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.instructor-calendar-weekdays {
+    margin-bottom: 10px;
+}
+
+.instructor-calendar-weekdays span {
+    padding: 8px 0;
+
+    color: var(--ins-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================================
+   CALENDAR DATE CELLS
+========================================= */
+
+.instructor-calendar-day {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 3px;
+
+    background: var(--ins-surface);
+    color: var(--ins-heading);
+
+    border: 1px solid var(--ins-border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-calendar-day:hover {
+    border-color: var(--ins-primary);
+}
+
+.instructor-calendar-day.empty {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* AVAILABLE DATE */
+
+.instructor-calendar-day.available {
+    background: var(--sch-available-bg);
+    color: var(--sch-available-text);
+}
+
+/* CONFIRMED DATE */
+
+.instructor-calendar-day.confirmed {
+    background: var(--sch-confirmed-bg);
+    color: var(--sch-confirmed-text);
+}
+
+/* URGENT DATE */
+
+.instructor-calendar-day.urgent {
+    background: var(--sch-urgent-bg);
+    color: var(--sch-urgent-text);
+}
+
+/* COMPLETED DATE */
+
+.instructor-calendar-day.completed {
+    background: var(--sch-completed-bg);
+    color: var(--sch-completed-text);
+}
+
+/* UNAVAILABLE DATE */
+
+.instructor-calendar-day.unavailable {
+    background: var(--sch-unavailable-bg);
+    color: var(--sch-unavailable-text);
+}
+
+/* CURRENT DATE */
+
+.instructor-calendar-day.today {
+    border: 2px solid var(--ins-primary);
+}
+
+/* SELECTED DATE */
+
+.instructor-calendar-day.selected {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.18);
+}
+
+/* =========================================
+   CALENDAR STATUS DOTS
+========================================= */
+
+.calendar-day-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    min-height: 6px;
+}
+
+.calendar-day-dot,
+.legend-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+.calendar-day-dot.available,
+.legend-dot.available {
+    background: #22c55e;
+}
+
+.calendar-day-dot.confirmed,
+.legend-dot.confirmed {
+    background: #2563eb;
+}
+
+.calendar-day-dot.urgent,
+.legend-dot.urgent {
+    background: #f97316;
+}
+
+.calendar-day-dot.completed,
+.legend-dot.completed {
+    background: #64748b;
+}
+
+.calendar-day-dot.unavailable,
+.legend-dot.unavailable {
+    background: #cbd5e1;
+}
+
+.instructor-calendar-day.selected
+.calendar-day-dot {
+    outline: 1px solid #ffffff;
+}
+
+/* =========================================
+   CALENDAR LEGEND
+========================================= */
+
+.instructor-calendar-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 22px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--ins-border);
+}
+
+.calendar-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--ins-muted);
+    font-size: 10px;
+}
+
+/* =========================================
+   DAILY OVERVIEW
+========================================= */
+
+.instructor-daily-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 22px;
+}
+
+/* WORKING HOURS */
+
+.daily-working-hours {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    margin-bottom: 20px;
+    padding: 17px;
+
+    background: var(--ins-light-blue);
+    border: 1px solid var(--ins-border);
+    border-radius: 11px;
+}
+
+.daily-working-hours > span:first-child {
+    color: var(--ins-muted);
+    font-size: 11px;
+}
+
+.daily-working-hours strong {
+    color: var(--ins-heading);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.daily-availability-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    background: var(--ins-surface);
+    color: var(--ins-primary);
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.daily-availability-badge.available {
+    background: var(--sch-available-bg);
+    color: var(--sch-available-text);
+}
+
+.daily-availability-badge.unavailable {
+    background: var(--sch-unavailable-bg);
+    color: var(--ins-muted);
+}
+
+/* =========================================
+   DAILY OVERVIEW ITEMS
+========================================= */
+
+.daily-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.daily-overview-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 13px;
+
+    background: var(--ins-background);
+    border: 1px solid var(--ins-border);
+    border-radius: 11px;
+}
+
+.daily-overview-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border-radius: 9px;
+}
+
+.daily-overview-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.8;
+}
+
+.daily-overview-label {
+    flex: 1;
+    min-width: 0;
+}
+
+.daily-overview-label h4 {
+    margin-bottom: 5px;
+
+    color: var(--ins-heading);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.daily-overview-label p {
+    color: var(--ins-muted);
+    font-size: 10px;
+}
+
+.daily-overview-item > strong {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* AVAILABLE OVERVIEW */
+
+.daily-overview-item.available .daily-overview-icon {
+    background: var(--sch-available-bg);
+    color: var(--sch-available-text);
+}
+
+.daily-overview-item.available > strong {
+    color: var(--sch-available-text);
+}
+
+/* CONFIRMED OVERVIEW */
+
+.daily-overview-item.confirmed .daily-overview-icon {
+    background: var(--sch-confirmed-bg);
+    color: var(--sch-confirmed-text);
+}
+
+.daily-overview-item.confirmed > strong {
+    color: var(--sch-confirmed-text);
+}
+
+/* URGENT OVERVIEW */
+
+.daily-overview-item.urgent .daily-overview-icon {
+    background: var(--sch-urgent-bg);
+    color: var(--sch-urgent-text);
+}
+
+.daily-overview-item.urgent > strong {
+    color: var(--sch-urgent-text);
+}
+
+/* COMPLETED OVERVIEW */
+
+.daily-overview-item.completed .daily-overview-icon {
+    background: var(--sch-completed-bg);
+    color: var(--sch-completed-text);
+}
+
+.daily-overview-item.completed > strong {
+    color: var(--sch-completed-text);
+}
+
+/* =========================================
+   DAILY SCHEDULE TABLE
+========================================= */
+
+.instructor-selected-schedule,
+.instructor-adjustments-card {
+    margin-bottom: 24px;
+}
+
+.instructor-selected-schedule
+.instructor-filter-group {
+    min-width: 170px;
+}
+
+.instructor-schedule-table,
+.instructor-adjustments-table {
+    width: 100%;
+    min-width: 760px;
+
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.instructor-schedule-table th,
+.instructor-adjustments-table th {
+    padding: 12px 14px;
+
+    color: var(--ins-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.instructor-schedule-table td,
+.instructor-adjustments-table td {
+    padding: 15px 14px;
+
+    color: var(--ins-text);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.instructor-schedule-table td:first-child,
+.instructor-adjustments-table td:first-child {
+    border-radius: 10px 0 0 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instructor-schedule-table td:last-child,
+.instructor-adjustments-table td:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+/* =========================================
+   ADDITIONAL SCHEDULE ROW COLORS
+========================================= */
+
+.instructor-layout .instructor-schedule-table
+.available-row > td {
+    background: var(--sch-available-bg);
+}
+
+.instructor-layout .instructor-schedule-table
+.unavailable-row > td {
+    background: var(--sch-unavailable-bg);
+}
+
+.instructor-layout .instructor-schedule-table
+.status-badge.available {
+    background: var(--sch-available-bg);
+    color: var(--sch-available-text);
+    border: 1px solid currentColor;
+}
+
+.instructor-layout .instructor-schedule-table
+.status-badge.unavailable {
+    background: var(--ins-gray-bg);
+    color: var(--ins-muted);
+}
+
+/* =========================================
+   AVAILABILITY ADJUSTMENT TABLE
+========================================= */
+
+.instructor-adjustments-table tbody td {
+    background: var(--ins-background);
+}
+
+.instructor-adjustments-table td:nth-child(4) {
+    min-width: 180px;
+    max-width: 300px;
+
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.adjustment-type-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    background: var(--ins-light-blue);
+    color: var(--ins-primary);
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.adjustment-type-badge.unavailable {
+    background: var(--sch-urgent-bg);
+    color: var(--sch-urgent-text);
+}
+
+.adjustment-type-badge.additional-day {
+    background: var(--sch-available-bg);
+    color: var(--sch-available-text);
+}
+
+/* =========================================
+   ADJUSTMENT ACTION BUTTONS
+========================================= */
+
+.adjustment-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.adjustment-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--ins-surface);
+    color: var(--ins-primary);
+
+    border: 1px solid var(--ins-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.adjustment-action-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.adjustment-action-btn:not(:disabled):hover {
+    background: var(--ins-light-blue);
+    border-color: var(--ins-primary);
+}
+
+.adjustment-action-btn.remove {
+    color: #dc2626;
+}
+
+.adjustment-action-btn.remove:not(:disabled):hover {
+    background: #fff1f2;
+    border-color: #fda4af;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+#instructorScheduleEmpty,
+#instructorAdjustmentsEmpty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 210px;
+    padding: 30px;
+
+    text-align: center;
+}
+
+#instructorScheduleEmpty > svg,
+#instructorAdjustmentsEmpty > svg {
+    width: 44px;
+    height: 44px;
+
+    color: var(--ins-muted);
+    stroke-width: 1.5;
+}
+
+#instructorScheduleEmpty h3,
+#instructorAdjustmentsEmpty h3 {
+    color: var(--ins-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#instructorScheduleEmpty p,
+#instructorAdjustmentsEmpty p {
+    color: var(--ins-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   AVAILABILITY ADJUSTMENT MODAL
+========================================= */
+
+#instructorAvailabilityModal {
+    width: min(620px, calc(100% - 32px));
+}
+
+#instructorAvailabilityModal form {
+    margin: 0;
+}
+
+.availability-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 19px;
+}
+
+.availability-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.availability-form-field label {
+    color: var(--ins-heading);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.required-mark {
+    color: #dc2626;
+}
+
+.availability-form-field input,
+.availability-form-field select,
+.availability-form-field textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+
+    background: var(--ins-surface);
+    color: var(--ins-text);
+
+    border: 1px solid var(--ins-border);
+    border-radius: 9px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    transition: 0.2s ease;
+}
+
+.availability-form-field input,
+.availability-form-field select {
+    min-height: 44px;
+}
+
+.availability-form-field textarea {
+    min-height: 95px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.availability-form-field input:focus,
+.availability-form-field select:focus,
+.availability-form-field textarea:focus {
+    border-color: var(--ins-primary);
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.availability-form-field textarea::placeholder {
+    color: var(--ins-muted);
+}
+
+.availability-form-field small {
+    color: var(--ins-muted);
+    font-size: 10px;
+}
+
+/* =========================================
+   START AND END TIME FIELDS
+========================================= */
+
+.availability-working-hours-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    padding: 16px;
+
+    background: var(--ins-background);
+    border: 1px solid var(--ins-border);
+    border-radius: 11px;
+}
+
+/* =========================================
+   AVAILABILITY WARNING
+========================================= */
+
+.availability-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    background: var(--sch-urgent-bg);
+    color: var(--sch-urgent-text);
+
+    border: 1px solid currentColor;
+    border-radius: 10px;
+}
+
+.availability-warning svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.availability-warning p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   FORM VALIDATION MESSAGES
+========================================= */
+
+.availability-form-message {
+    margin-top: 15px;
+    padding: 12px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.availability-form-message.error {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.availability-form-message.success {
+    background: var(--sch-available-bg);
+    color: var(--sch-available-text);
+    border: 1px solid currentColor;
+}
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+#instructorAvailabilityModal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#instructorAvailabilityModal
+.modal-footer .instructor-outline-btn {
+    min-height: 42px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .instructor-schedule-page,
+html[data-theme="dark"] #instructorAvailabilityModal,
+html[data-theme="dark"] #instructorScheduleDetailsModal {
+    --sch-available-bg: #153b2c;
+    --sch-available-text: #86efac;
+    --sch-confirmed-bg: #172d50;
+    --sch-confirmed-text: #93c5fd;
+    --sch-urgent-bg: #382719;
+    --sch-urgent-text: #fdba74;
+    --sch-completed-bg: #334155;
+    --sch-completed-text: #cbd5e1;
+    --sch-unavailable-bg: #263449;
+    --sch-unavailable-text: #94a3b8;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .default-availability-card,
+html[data-theme="dark"] .instructor-calendar-card,
+html[data-theme="dark"] .instructor-daily-overview,
+html[data-theme="dark"] .instructor-selected-schedule,
+html[data-theme="dark"] .instructor-adjustments-card {
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .adjustment-action-btn.remove {
+    color: #fda4af;
+}
+
+html[data-theme="dark"]
+.adjustment-action-btn.remove:not(:disabled):hover {
+    background: #4c2333;
+    border-color: #be123c;
+}
+
+html[data-theme="dark"]
+.availability-form-message.error {
+    background: #4c2333;
+    color: #fda4af;
+    border-color: #9f1239;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.instructor-schedule-page [hidden],
+#instructorAvailabilityModal [hidden],
+#instructorScheduleDetailsModal [hidden] {
+    display: none !important;
+}
+
+.instructor-calendar-day:focus-visible,
+.adjustment-action-btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1400px) {
+
+    .default-availability-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-schedule-grid {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .instructor-schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-calendar-day {
+        min-height: 55px;
+    }
+
+    .daily-overview-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .default-availability-card,
+    .instructor-calendar-card,
+    .instructor-daily-overview,
+    .instructor-selected-schedule,
+    .instructor-adjustments-card {
+        padding: 18px;
+    }
+
+    .availability-info-item {
+        padding: 13px;
+    }
+
+    .instructor-calendar-weekdays,
+    .instructor-calendar-days {
+        gap: 4px;
+    }
+
+    .instructor-calendar-day {
+        min-height: 45px;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .default-availability-grid,
+    .daily-overview-list {
+        grid-template-columns: 1fr;
+    }
+
+    .availability-card-header {
+        align-items: flex-start;
+    }
+
+    .availability-card-header
+    .instructor-primary-btn {
+        width: 100%;
+    }
+
+    .instructor-calendar-header h3,
+    .instructor-daily-header h3 {
+        font-size: 15px;
+    }
+
+    .instructor-calendar-navigation h4 {
+        font-size: 13px;
+    }
+
+    .instructor-calendar-day {
+        min-height: 39px;
+        padding: 6px 2px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+
+    .instructor-calendar-weekdays span {
+        font-size: 10px;
+    }
+
+    .calendar-day-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .instructor-calendar-legend {
+        gap: 10px;
+    }
+
+    .instructor-selected-schedule
+    .instructor-filter-group {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .availability-working-hours-fields {
+        grid-template-columns: 1fr;
+    }
+
+    #instructorAvailabilityModal .modal-footer {
+        flex-wrap: wrap;
+    }
+
+    #instructorAvailabilityModal .modal-footer button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instructor-schedule-page *,
+    #instructorAvailabilityModal * {
+        transition: none !important;
+    }
+}

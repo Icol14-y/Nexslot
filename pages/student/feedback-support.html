@@ -1,0 +1,1534 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback and Support | NexSlot</title>
+
+<link rel="stylesheet"
+      href="../../assets/css/admin/admin.css">
+
+<link rel="stylesheet"
+      href="../../assets/css/student/feedback-support.css">
+
+<link rel="stylesheet"
+      href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+<script src="../../assets/js/shared/auth.js"
+        defer></script>
+
+<script src="../../assets/js/shared/profile-dropdown.js"
+        defer></script>
+
+<script src="../../assets/js/student/feedback-support.js"
+        defer></script>
+
+<script src="../../assets/js/shared/session-timeout.js"
+        defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout student-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School">
+
+            <div class="brand-text">
+
+                <h1>Success</h1>
+
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html"
+               class="nav-item">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="my-appointment.html"
+               class="nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>My Appointment</span>
+
+            </a>
+
+            <a href="feedback-support.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <i data-lucide="message-circle-question"></i>
+
+                <span>Feedback and Support</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden></div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Feedback and Support</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages"
+                   title="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications"
+                   title="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="student-notification-badge"
+                          id="studentNotificationBadge"
+                          hidden></span>
+
+                </a>
+
+<!-- =====================================
+     STUDENT PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Student</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <a href="feedback-support.html"
+           class="profile-dropdown-item"
+           aria-current="page">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </a>
+
+        <!-- PURCHASE HISTORY -->
+
+<a href="purchase-history.html"
+   class="profile-dropdown-item">
+
+    <i data-lucide="receipt"></i>
+
+    <span>Purchase History</span>
+
+</a>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             PAGE CONTENT
+        ====================================== -->
+
+        <main class="dashboard-content student-feedback-page">
+
+            <!-- PROTOTYPE NOTICE -->
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <span>
+                    Preview mode. Feedback and support requests
+                    are not yet sent to the driving school.
+                </span>
+
+            </div>
+
+            <!-- =====================================
+                 WELCOME BANNER
+            ====================================== -->
+
+            <section class="feedback-welcome-banner">
+
+                <div class="feedback-welcome-content">
+
+                    <span class="feedback-banner-label">
+
+                        <i data-lucide="headset"></i>
+
+                        STUDENT ASSISTANCE
+
+                    </span>
+
+                    <h2>How can we help you?</h2>
+
+                    <p>
+                        Your feedback helps us improve our services.
+                        Let us know about your experience or any
+                        concerns regarding your appointments.
+                    </p>
+
+                </div>
+
+                <div class="feedback-banner-icon">
+
+                    <i data-lucide="messages-square"></i>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 STATISTIC CARDS
+            ====================================== -->
+
+            <section class="feedback-statistics"
+                     aria-label="Feedback and support statistics">
+
+                <article class="feedback-stat-card">
+
+                    <div class="feedback-stat-icon blue">
+
+                        <i data-lucide="message-square-text"></i>
+
+                    </div>
+
+                    <div>
+
+                        <p>Submitted Feedback</p>
+
+                        <h3 id="submittedFeedbackCount">0</h3>
+
+                        <small>Your submitted reviews</small>
+
+                    </div>
+
+                </article>
+
+                <article class="feedback-stat-card">
+
+                    <div class="feedback-stat-icon orange">
+
+                        <i data-lucide="clock"></i>
+
+                    </div>
+
+                    <div>
+
+                        <p>Open Requests</p>
+
+                        <h3 id="openSupportCount">0</h3>
+
+                        <small>Awaiting assistance</small>
+
+                    </div>
+
+                </article>
+
+                <article class="feedback-stat-card">
+
+                    <div class="feedback-stat-icon green">
+
+                        <i data-lucide="circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <p>Resolved Requests</p>
+
+                        <h3 id="resolvedSupportCount">0</h3>
+
+                        <small>Completed assistance</small>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- =====================================
+                 FEEDBACK AND SUPPORT FORMS
+            ====================================== -->
+
+            <div class="feedback-form-grid">
+
+                <!-- SUBMIT FEEDBACK -->
+
+                <section class="dashboard-card feedback-form-card">
+
+                    <div class="feedback-card-heading">
+
+                        <div class="feedback-heading-icon">
+
+                            <i data-lucide="star"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Submit Feedback</h3>
+
+                            <p>Tell us about your driving experience.</p>
+
+                        </div>
+
+                    </div>
+
+                    <form id="studentFeedbackForm">
+
+                        <!-- COMPLETED APPOINTMENT -->
+
+                        <div class="feedback-field">
+
+                            <label for="feedbackAppointment">
+                                Completed Appointment
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            <select id="feedbackAppointment"
+                                    name="appointment"
+                                    required
+                                    disabled>
+
+                                <option value="">
+                                    Select a completed appointment
+                                </option>
+
+                            </select>
+
+                            <small>
+                                Only completed appointments can
+                                receive lesson feedback.
+                            </small>
+
+                        </div>
+
+                        <!-- RATING -->
+
+                        <fieldset class="feedback-rating-field">
+
+                            <legend>
+                                Overall Experience
+                                <span class="required-mark">*</span>
+                            </legend>
+
+                            <div class="feedback-star-rating"
+                                 id="feedbackStarRating">
+
+                                <button type="button"
+                                        data-rating="1"
+                                        aria-label="1 star"
+                                        aria-pressed="false"
+                                        disabled>
+
+                                    <i data-lucide="star"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        data-rating="2"
+                                        aria-label="2 stars"
+                                        aria-pressed="false"
+                                        disabled>
+
+                                    <i data-lucide="star"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        data-rating="3"
+                                        aria-label="3 stars"
+                                        aria-pressed="false"
+                                        disabled>
+
+                                    <i data-lucide="star"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        data-rating="4"
+                                        aria-label="4 stars"
+                                        aria-pressed="false"
+                                        disabled>
+
+                                    <i data-lucide="star"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        data-rating="5"
+                                        aria-label="5 stars"
+                                        aria-pressed="false"
+                                        disabled>
+
+                                    <i data-lucide="star"></i>
+
+                                </button>
+
+                            </div>
+
+                            <input type="hidden"
+                                   id="feedbackRating"
+                                   name="rating"
+                                   value="0">
+
+                            <small id="feedbackRatingLabel">
+                                Select your rating
+                            </small>
+
+                        </fieldset>
+
+                        <!-- CATEGORY -->
+
+                        <div class="feedback-field">
+
+                            <label for="feedbackCategory">
+                                Feedback Category
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            <select id="feedbackCategory"
+                                    name="category"
+                                    required
+                                    disabled>
+
+                                <option value="">
+                                    Select a category
+                                </option>
+
+                                <option value="instructor">
+                                    Instructor Performance
+                                </option>
+
+                                <option value="lesson">
+                                    Driving Lesson Experience
+                                </option>
+
+                                <option value="scheduling">
+                                    Appointment Scheduling
+                                </option>
+
+                                <option value="facilities">
+                                    Facilities and Equipment
+                                </option>
+
+                                <option value="service">
+                                    Overall Service
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- COMMENTS -->
+
+                        <div class="feedback-field">
+
+                            <label for="feedbackComment">
+                                Comments
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            <textarea id="feedbackComment"
+                                      name="comment"
+                                      rows="5"
+                                      maxlength="1000"
+                                      placeholder="Share your experience with us..."
+                                      required
+                                      disabled></textarea>
+
+                            <div class="feedback-character-count">
+
+                                <span id="feedbackCommentCount">0</span>
+
+                                / 1000 characters
+
+                            </div>
+
+                        </div>
+
+                        <div class="feedback-form-message"
+                             id="feedbackFormMessage"
+                             role="status"
+                             aria-live="polite"
+                             hidden></div>
+
+                        <button type="submit"
+                                class="student-primary-btn feedback-submit-btn"
+                                id="submitFeedbackBtn"
+                                disabled>
+
+                            <i data-lucide="send"></i>
+
+                            Submit Feedback
+
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- =====================================
+                     SUPPORT REQUEST
+                ====================================== -->
+
+                <section class="dashboard-card feedback-form-card">
+
+                    <div class="feedback-card-heading">
+
+                        <div class="feedback-heading-icon">
+
+                            <i data-lucide="headset"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Request Support</h3>
+
+                            <p>Need help? Send us your concern.</p>
+
+                        </div>
+
+                    </div>
+
+                    <form id="studentSupportForm">
+
+                        <!-- SUPPORT CATEGORY -->
+
+                        <div class="feedback-field">
+
+                            <label for="supportCategory">
+                                Concern Category
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            <select id="supportCategory"
+                                    name="category"
+                                    required
+                                    disabled>
+
+                                <option value="">
+                                    Select your concern
+                                </option>
+
+                                <option value="appointment">
+                                    Appointment Concern
+                                </option>
+
+                                <option value="rescheduling">
+                                    Rescheduling Concern
+                                </option>
+
+                                <option value="cancellation">
+                                    Cancellation Concern
+                                </option>
+
+                                <option value="payment">
+                                    Payment Concern
+                                </option>
+
+                                <option value="instructor">
+                                    Instructor Concern
+                                </option>
+
+                                <option value="standby">
+                                    Standby Recovery Concern
+                                </option>
+
+                                <option value="account">
+                                    Account Concern
+                                </option>
+
+                                <option value="technical">
+                                    Technical Issue
+                                </option>
+
+                                <option value="other">
+                                    Other Concern
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- RELATED APPOINTMENT -->
+
+                        <div class="feedback-field">
+
+                            <label for="supportAppointment">
+                                Related Appointment
+                            </label>
+
+                            <select id="supportAppointment"
+                                    name="appointment"
+                                    disabled>
+
+                                <option value="">
+                                    No related appointment
+                                </option>
+
+                            </select>
+
+                            <small>
+                                Select an appointment if your
+                                concern is related to a booking.
+                            </small>
+
+                        </div>
+
+                        <!-- SUBJECT -->
+
+                        <div class="feedback-field">
+
+                            <label for="supportSubject">
+                                Subject
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="supportSubject"
+                                   name="subject"
+                                   maxlength="100"
+                                   placeholder="Briefly describe your concern"
+                                   required
+                                   disabled>
+
+                        </div>
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="feedback-field">
+
+                            <label for="supportDescription">
+                                Description
+                                <span class="required-mark">*</span>
+                            </label>
+
+                            <textarea id="supportDescription"
+                                      name="description"
+                                      rows="5"
+                                      maxlength="1500"
+                                      placeholder="Provide details about your concern..."
+                                      required
+                                      disabled></textarea>
+
+                            <div class="feedback-character-count">
+
+                                <span id="supportDescriptionCount">0</span>
+
+                                / 1500 characters
+
+                            </div>
+
+                        </div>
+
+                        <div class="feedback-information-notice">
+
+                            <i data-lucide="info"></i>
+
+                            <p>
+                                Please do not include passwords,
+                                verification codes, or sensitive
+                                payment information.
+                            </p>
+
+                        </div>
+
+                        <div class="feedback-form-message"
+                             id="supportFormMessage"
+                             role="status"
+                             aria-live="polite"
+                             hidden></div>
+
+                        <button type="submit"
+                                class="student-primary-btn feedback-submit-btn"
+                                id="submitSupportBtn"
+                                disabled>
+
+                            <i data-lucide="send"></i>
+
+                            Submit Support Request
+
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <!-- =====================================
+                 FEEDBACK AND SUPPORT HISTORY
+            ====================================== -->
+
+            <section class="dashboard-card feedback-history-card">
+
+                <div class="feedback-card-heading">
+
+                    <div class="feedback-heading-icon">
+
+                        <i data-lucide="history"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Feedback and Support History</h3>
+
+                        <p>
+                            View your previous feedback and
+                            track your support requests.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- HISTORY TABS -->
+
+                <div class="feedback-history-tabs">
+
+                    <button type="button"
+                            class="feedback-history-tab active"
+                            data-view="feedback"
+                            aria-pressed="true"
+                            disabled>
+
+                        <i data-lucide="star"></i>
+
+                        My Feedback
+
+                        <span id="feedbackHistoryCount">0</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="feedback-history-tab"
+                            data-view="support"
+                            aria-pressed="false"
+                            disabled>
+
+                        <i data-lucide="headset"></i>
+
+                        Support Requests
+
+                        <span id="supportHistoryCount">0</span>
+
+                    </button>
+
+                </div>
+
+                <!-- HISTORY FILTERS -->
+
+                <div class="feedback-history-filters">
+
+                    <div class="feedback-search-field">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="feedbackHistorySearch"
+                               aria-label="Search history"
+                               placeholder="Search records..."
+                               disabled>
+
+                    </div>
+
+                    <select id="feedbackHistoryStatus"
+                            aria-label="Filter by status"
+                            disabled>
+
+                        <option value="all">All Statuses</option>
+
+                    </select>
+
+                    <button type="button"
+                            class="student-outline-btn"
+                            id="resetFeedbackFilters"
+                            disabled>
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+                <!-- FEEDBACK TABLE -->
+
+                <div id="feedbackHistoryPanel">
+
+                    <div class="feedback-table-wrapper">
+
+                        <table class="appointments-table feedback-history-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Reference</th>
+
+                                    <th>Appointment</th>
+
+                                    <th>Category</th>
+
+                                    <th>Rating</th>
+
+                                    <th>Date Submitted</th>
+
+                                    <th>Status</th>
+
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="feedbackHistoryBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="feedbackHistoryEmpty">
+
+                        <i data-lucide="message-square"></i>
+
+                        <h4>No Feedback Records</h4>
+
+                        <p>
+                            Your submitted feedback will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- SUPPORT TABLE -->
+
+                <div id="supportHistoryPanel" hidden>
+
+                    <div class="feedback-table-wrapper">
+
+                        <table class="appointments-table feedback-history-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Ticket ID</th>
+
+                                    <th>Subject</th>
+
+                                    <th>Category</th>
+
+                                    <th>Date Submitted</th>
+
+                                    <th>Last Updated</th>
+
+                                    <th>Status</th>
+
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="supportHistoryBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="supportHistoryEmpty">
+
+                        <i data-lucide="inbox"></i>
+
+                        <h4>No Support Requests</h4>
+
+                        <p>
+                            Your submitted support requests
+                            will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- PAGINATION -->
+
+                <div class="feedback-pagination">
+
+                    <p id="feedbackRecordCount">
+                        Showing 0 records
+                    </p>
+
+                    <div class="feedback-pagination-controls">
+
+                        <button type="button"
+                                id="feedbackPreviousPage"
+                                aria-label="Previous page"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <span id="feedbackPageNumber">
+                            Page 1 of 1
+                        </span>
+
+                        <button type="button"
+                                id="feedbackNextPage"
+                                aria-label="Next page"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 SUPPORT STATUS GUIDE
+            ====================================== -->
+
+            <section class="dashboard-card feedback-status-guide">
+
+                <div class="feedback-card-heading">
+
+                    <div class="feedback-heading-icon">
+
+                        <i data-lucide="info"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Support Request Status Guide</h3>
+
+                        <p>Understand the status of your concern.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="feedback-status-grid">
+
+                    <div class="feedback-status-item">
+
+                        <span class="feedback-status-badge pending">
+                            Pending
+                        </span>
+
+                        <p>
+                            Your request is awaiting review.
+                        </p>
+
+                    </div>
+
+                    <div class="feedback-status-item">
+
+                        <span class="feedback-status-badge in_progress">
+                            In Progress
+                        </span>
+
+                        <p>
+                            Your concern is being reviewed.
+                        </p>
+
+                    </div>
+
+                    <div class="feedback-status-item">
+
+                        <span class="feedback-status-badge resolved">
+                            Resolved
+                        </span>
+
+                        <p>
+                            Your concern has been addressed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 HELP AND POLICY NOTICE
+            ====================================== -->
+
+            <section class="feedback-help-notice">
+
+                <i data-lucide="shield-check"></i>
+
+                <div>
+
+                    <h4>Important Reminder</h4>
+
+                    <p>
+                        Submitting a support request does not
+                        automatically cancel or reschedule your
+                        appointment. Please use My Appointment
+                        to manage your booking. The driving
+                        school's No Refund Policy still applies.
+                    </p>
+
+                    <a href="my-appointment.html"
+                       class="student-text-link">
+
+                        Go to My Appointment
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+                <p>Student Portal</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     FEEDBACK DETAILS MODAL
+====================================== -->
+
+<dialog class="appointment-modal student-details-modal feedback-details-modal"
+        id="feedbackDetailsModal"
+        aria-labelledby="feedbackDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="feedbackDetailsTitle">
+                Feedback Details
+            </h3>
+
+            <p>View your submitted feedback.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeFeedbackDetails"
+                aria-label="Close feedback details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <div class="feedback-detail-summary">
+
+            <div>
+
+                <small>Feedback Reference</small>
+
+                <h3 id="feedbackDetailReference">--</h3>
+
+            </div>
+
+            <span class="feedback-status-badge submitted"
+                  id="feedbackDetailStatus">
+
+                Submitted
+
+            </span>
+
+        </div>
+
+        <dl class="appointment-details">
+
+            <div class="detail-item">
+
+                <dt>Appointment Reference</dt>
+
+                <dd id="feedbackDetailAppointment">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Course</dt>
+
+                <dd id="feedbackDetailCourse">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Instructor</dt>
+
+                <dd id="feedbackDetailInstructor">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Category</dt>
+
+                <dd id="feedbackDetailCategory">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Date Submitted</dt>
+
+                <dd id="feedbackDetailDate">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Rating</dt>
+
+                <dd id="feedbackDetailRating">--</dd>
+
+            </div>
+
+        </dl>
+
+        <div class="feedback-detail-message">
+
+            <h4>Your Feedback</h4>
+
+            <p id="feedbackDetailComment">--</p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="modal-done-btn"
+                id="feedbackDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- =====================================
+     SUPPORT REQUEST DETAILS MODAL
+====================================== -->
+
+<dialog class="appointment-modal student-details-modal feedback-details-modal"
+        id="supportDetailsModal"
+        aria-labelledby="supportDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="supportDetailsTitle">
+                Support Request Details
+            </h3>
+
+            <p>Track your submitted concern.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeSupportDetails"
+                aria-label="Close support details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <div class="feedback-detail-summary">
+
+            <div>
+
+                <small>Support Ticket</small>
+
+                <h3 id="supportDetailReference">--</h3>
+
+            </div>
+
+            <span class="feedback-status-badge pending"
+                  id="supportDetailStatus">
+
+                Pending
+
+            </span>
+
+        </div>
+
+        <dl class="appointment-details">
+
+            <div class="detail-item">
+
+                <dt>Subject</dt>
+
+                <dd id="supportDetailSubject">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Category</dt>
+
+                <dd id="supportDetailCategory">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Related Appointment</dt>
+
+                <dd id="supportDetailAppointment">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Date Submitted</dt>
+
+                <dd id="supportDetailDate">--</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Last Updated</dt>
+
+                <dd id="supportDetailUpdated">--</dd>
+
+            </div>
+
+        </dl>
+
+        <div class="feedback-detail-message">
+
+            <h4>Your Concern</h4>
+
+            <p id="supportDetailDescription">--</p>
+
+        </div>
+
+        <div class="feedback-admin-response">
+
+            <div class="feedback-response-heading">
+
+                <i data-lucide="message-circle"></i>
+
+                <h4>Administrator Response</h4>
+
+            </div>
+
+            <p id="supportDetailResponse">
+                No response yet.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="modal-done-btn"
+                id="supportDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- =====================================
+     FEEDBACK AND SUPPORT TOAST
+====================================== -->
+
+<div class="feedback-toast"
+     id="feedbackToast"
+     role="status"
+     aria-live="polite"
+     hidden>
+
+    <div class="feedback-toast-icon"
+         id="feedbackToastIcon">
+
+        <i data-lucide="circle-check"></i>
+
+    </div>
+
+    <div>
+
+        <strong id="feedbackToastTitle"></strong>
+
+        <p id="feedbackToastMessage"></p>
+
+    </div>
+
+    <button type="button"
+            id="closeFeedbackToast"
+            aria-label="Dismiss notification">
+
+        <i data-lucide="x"></i>
+
+    </button>
+
+</div>
+
+</body>
+
+</html>

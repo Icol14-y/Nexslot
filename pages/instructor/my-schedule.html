@@ -1,0 +1,1189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Schedule | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/instructor/schedule.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/instructor/schedule.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout instructor-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+                <h1>Success</h1>
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Instructor navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-schedule.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <i data-lucide="calendar-days"></i>
+                <span>My Schedule</span>
+
+            </a>
+
+            <a href="my-appointments.html" class="nav-item">
+                <i data-lucide="calendar-check"></i>
+                <span>My Appointments</span>
+            </a>
+
+            <a href="my-students.html" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>My Students</span>
+            </a>
+
+            <a href="appointment-history.html" class="nav-item">
+                <i data-lucide="history"></i>
+                <span>Appointment History</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <div class="main-content">
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Schedule</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Instructor</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <main class="dashboard-content instructor-schedule-page">
+
+
+            <!-- =====================================
+                 DEFAULT AVAILABILITY CARD
+            ====================================== -->
+
+            <section class="dashboard-card default-availability-card">
+
+                <div class="availability-card-header">
+
+                    <div class="instructor-history-heading">
+
+                        <div class="instructor-section-icon">
+
+                            <i data-lucide="clock"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Default Availability</h3>
+
+                            <p>Your regular working schedule.</p>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="instructor-primary-btn"
+                            id="adjustInstructorAvailability"
+                            disabled>
+
+                        <i data-lucide="calendar-cog"></i>
+
+                        Adjust Availability
+
+                    </button>
+
+                </div>
+
+                <div class="default-availability-grid">
+
+                    <article class="availability-info-item">
+
+                        <i data-lucide="calendar-range"></i>
+
+                        <div>
+
+                            <span>Working Days</span>
+
+                            <strong id="defaultWorkingDays">
+                                Monday - Friday
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <article class="availability-info-item">
+
+                        <i data-lucide="clock"></i>
+
+                        <div>
+
+                            <span>Working Hours</span>
+
+                            <strong id="defaultWorkingHours">
+                                8:00 AM - 5:00 PM
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <article class="availability-info-item">
+
+                        <i data-lucide="timer"></i>
+
+                        <div>
+
+                            <span>Lesson Duration</span>
+
+                            <strong id="defaultLessonDuration">
+                                2 Hours
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                    <article class="availability-info-item">
+
+                        <i data-lucide="calendar-x"></i>
+
+                        <div>
+
+                            <span>Regular Days Off</span>
+
+                            <strong id="defaultDaysOff">
+                                Saturday - Sunday
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 CALENDAR AND DAILY OVERVIEW
+            ====================================== -->
+
+            <div class="instructor-schedule-grid">
+
+                <!-- MONTHLY CALENDAR -->
+
+                <section class="dashboard-card instructor-calendar-card">
+
+                    <div class="instructor-calendar-header">
+
+                        <div>
+
+                            <h3>Schedule Calendar</h3>
+
+                            <p>Select a date to view your schedule.</p>
+
+                        </div>
+
+                        <button type="button"
+                                class="instructor-outline-btn"
+                                id="instructorScheduleToday"
+                                disabled>
+
+                            Today
+
+                        </button>
+
+                    </div>
+
+                    <div class="instructor-calendar-navigation">
+
+                        <button type="button"
+                                class="instructor-calendar-btn"
+                                id="instructorSchedulePrev"
+                                aria-label="Previous month"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <h4 id="instructorScheduleMonthYear">
+                            Month and Year
+                        </h4>
+
+                        <button type="button"
+                                class="instructor-calendar-btn"
+                                id="instructorScheduleNext"
+                                aria-label="Next month"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="instructor-calendar-weekdays">
+
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+
+                    </div>
+
+                    <div class="instructor-calendar-days"
+                         id="instructorScheduleCalendarDays">
+
+                        <!-- Generated by JavaScript -->
+
+                    </div>
+
+                    <div class="instructor-calendar-legend">
+
+                        <div class="calendar-legend-item">
+                            <span class="legend-dot available"></span>
+                            Available
+                        </div>
+
+                        <div class="calendar-legend-item">
+                            <span class="legend-dot confirmed"></span>
+                            Confirmed
+                        </div>
+
+                        <div class="calendar-legend-item">
+                            <span class="legend-dot urgent"></span>
+                            Urgent
+                        </div>
+
+                        <div class="calendar-legend-item">
+                            <span class="legend-dot completed"></span>
+                            Completed
+                        </div>
+
+                        <div class="calendar-legend-item">
+                            <span class="legend-dot unavailable"></span>
+                            Unavailable
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- DAILY SCHEDULE OVERVIEW -->
+
+                <section class="dashboard-card instructor-daily-overview">
+
+                    <div class="instructor-daily-header">
+
+                        <div class="instructor-section-icon">
+                            <i data-lucide="calendar-clock"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Daily Overview</h3>
+
+                            <p id="instructorDailyOverviewDate">
+                                Selected Date
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="daily-working-hours">
+
+                        <span>Working Hours</span>
+
+                        <strong id="selectedWorkingHours">
+                            Not selected
+                        </strong>
+
+                        <span class="daily-availability-badge"
+                              id="selectedAvailabilityStatus">
+
+                            Select a date
+
+                        </span>
+
+                    </div>
+
+                    <div class="daily-overview-list">
+
+                        <article class="daily-overview-item available">
+
+                            <div class="daily-overview-icon">
+                                <i data-lucide="calendar-plus"></i>
+                            </div>
+
+                            <div class="daily-overview-label">
+                                <h4>Available Slots</h4>
+                                <p>Open time slots</p>
+                            </div>
+
+                            <strong id="instructorAvailableCount">0</strong>
+
+                        </article>
+
+                        <article class="daily-overview-item confirmed">
+
+                            <div class="daily-overview-icon">
+                                <i data-lucide="calendar-check"></i>
+                            </div>
+
+                            <div class="daily-overview-label">
+                                <h4>Confirmed Appointments</h4>
+                                <p>Assigned bookings</p>
+                            </div>
+
+                            <strong id="instructorScheduleConfirmedCount">
+                                0
+                            </strong>
+
+                        </article>
+
+                        <article class="daily-overview-item urgent">
+
+                            <div class="daily-overview-icon">
+                                <i data-lucide="alert-circle"></i>
+                            </div>
+
+                            <div class="daily-overview-label">
+                                <h4>Urgent Vacancies</h4>
+                                <p>Slots awaiting recovery</p>
+                            </div>
+
+                            <strong id="instructorUrgentCount">0</strong>
+
+                        </article>
+
+                        <article class="daily-overview-item completed">
+
+                            <div class="daily-overview-icon">
+                                <i data-lucide="circle-check"></i>
+                            </div>
+
+                            <div class="daily-overview-label">
+                                <h4>Completed Appointments</h4>
+                                <p>Finished appointments</p>
+                            </div>
+
+                            <strong id="instructorScheduleCompletedCount">
+                                0
+                            </strong>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- =====================================
+                 SELECTED DATE SCHEDULE
+            ====================================== -->
+
+            <section class="dashboard-card instructor-selected-schedule">
+
+                <div class="instructor-history-header">
+
+                    <div class="instructor-history-heading">
+
+                        <div class="instructor-section-icon">
+                            <i data-lucide="list-checks"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Daily Schedule</h3>
+
+                            <p id="instructorSelectedScheduleDate">
+                                Select a date from the calendar.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="instructor-filter-group">
+
+                        <label for="instructorScheduleStatusFilter">
+                            Schedule Status
+                        </label>
+
+                        <select id="instructorScheduleStatusFilter"
+                                disabled>
+
+                            <option value="all">All Statuses</option>
+                            <option value="available">Available</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="completed">Completed</option>
+                            <option value="unavailable">Unavailable</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="instructor-table-wrapper">
+
+                    <table class="appointments-table instructor-schedule-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Time Slot</th>
+                                <th scope="col">Reference</th>
+                                <th scope="col">Student Name</th>
+                                <th scope="col">Course</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="instructorScheduleTableBody">
+
+                            <!-- Generated by JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="instructorScheduleEmpty"
+                     hidden>
+
+                    <i data-lucide="calendar-search"></i>
+
+                    <h3>No matching schedules</h3>
+
+                    <p>Try selecting another date or status.</p>
+
+                </div>
+
+                <div class="instructor-table-footer">
+
+                    <p id="instructorScheduleRecordCount"
+                       role="status">
+
+                        No schedule selected
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 AVAILABILITY ADJUSTMENT HISTORY
+            ====================================== -->
+
+            <section class="dashboard-card instructor-adjustments-card">
+
+                <div class="instructor-history-header">
+
+                    <div class="instructor-history-heading">
+
+                        <div class="instructor-section-icon">
+                            <i data-lucide="history"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Availability Adjustments</h3>
+
+                            <p>
+                                Review your temporary working
+                                schedule changes.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="instructor-table-wrapper">
+
+                    <table class="appointments-table instructor-adjustments-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Date</th>
+                                <th scope="col">Adjustment Type</th>
+                                <th scope="col">Working Hours</th>
+                                <th scope="col">Reason</th>
+                                <th scope="col">Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="instructorAdjustmentsBody">
+
+                            <!-- Generated by JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="instructorAdjustmentsEmpty">
+
+                    <i data-lucide="calendar-cog"></i>
+
+                    <h3>No availability adjustments</h3>
+
+                    <p>
+                        Your default working schedule is currently applied.
+                    </p>
+
+                </div>
+
+                <div class="instructor-table-footer">
+
+                    <p id="instructorAdjustmentsCount">
+                        0 adjustment records
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 AVAILABILITY POLICY
+            ====================================== -->
+
+            <section class="instructor-policy-notice">
+
+                <div class="instructor-policy-icon">
+
+                    <i data-lucide="shield-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Availability Adjustment Policy</h4>
+
+                    <p>
+                        Availability adjustments must not conflict
+                        with existing confirmed appointments.
+                        Instructors cannot cancel student appointments
+                        through schedule adjustments. Approved schedule
+                        changes must be reflected in the appointment
+                        booking system.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+                <span>Instructor Portal</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     ADJUST AVAILABILITY MODAL
+========================================== -->
+
+<dialog class="appointment-modal instructor-details-modal"
+        id="instructorAvailabilityModal"
+        aria-labelledby="instructorAvailabilityTitle">
+
+    <form id="instructorAvailabilityForm">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="instructorAvailabilityTitle">
+                    Adjust Availability
+                </h3>
+
+                <p>
+                    Modify your working schedule for a specific date.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeInstructorAvailability"
+                    aria-label="Close availability form">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <input type="hidden"
+                   id="editInstructorAdjustmentId">
+
+            <div class="availability-form-grid">
+
+                <!-- DATE -->
+
+                <div class="availability-form-field">
+
+                    <label for="instructorAdjustmentDate">
+                        Adjustment Date
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="date"
+                           id="instructorAdjustmentDate"
+                           required>
+
+                </div>
+
+                <!-- ADJUSTMENT TYPE -->
+
+                <div class="availability-form-field">
+
+                    <label for="instructorAdjustmentType">
+                        Adjustment Type
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <select id="instructorAdjustmentType"
+                            required>
+
+                        <option value="">
+                            Select adjustment type
+                        </option>
+
+                        <option value="custom-hours">
+                            Modify Working Hours
+                        </option>
+
+                        <option value="additional-day">
+                            Additional Working Day
+                        </option>
+
+                        <option value="unavailable">
+                            Unavailable for the Entire Day
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- WORKING HOURS -->
+
+                <div class="availability-working-hours-fields"
+                     id="instructorAdjustmentHours"
+                     hidden>
+
+                    <div class="availability-form-field">
+
+                        <label for="instructorAdjustmentStart">
+                            Start Time
+                        </label>
+
+                        <input type="time"
+                               id="instructorAdjustmentStart"
+                               value="08:00"
+                               disabled>
+
+                    </div>
+
+                    <div class="availability-form-field">
+
+                        <label for="instructorAdjustmentEnd">
+                            End Time
+                        </label>
+
+                        <input type="time"
+                               id="instructorAdjustmentEnd"
+                               value="17:00"
+                               disabled>
+
+                    </div>
+
+                </div>
+
+                <!-- REASON -->
+
+                <div class="availability-form-field">
+
+                    <label for="instructorAdjustmentReason">
+                        Reason for Adjustment
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <textarea id="instructorAdjustmentReason"
+                              rows="4"
+                              maxlength="250"
+                              placeholder="Enter a brief reason..."
+                              required></textarea>
+
+                    <small>
+                        Maximum of 250 characters.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="availability-warning">
+
+                <i data-lucide="alert-circle"></i>
+
+                <p>
+                    Schedule changes cannot remove or overlap
+                    existing confirmed appointments.
+                </p>
+
+            </div>
+
+            <p class="availability-form-message"
+               id="instructorAvailabilityMessage"
+               role="alert"
+               hidden>
+            </p>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="instructor-outline-btn"
+                    id="closeInstructorAvailabilityForm">
+
+                Close
+
+            </button>
+
+            <button type="submit"
+                    class="modal-done-btn"
+                    id="saveInstructorAvailability"
+                    disabled>
+
+                Save Adjustment
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- =========================================
+     SCHEDULE DETAILS MODAL
+========================================== -->
+
+<dialog class="appointment-modal instructor-details-modal"
+        id="instructorScheduleDetailsModal"
+        aria-labelledby="instructorScheduleDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="instructorScheduleDetailsTitle">
+                Schedule Details
+            </h3>
+
+            <p>View information about the selected time slot.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeInstructorScheduleDetails"
+                aria-label="Close schedule details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <dl class="appointment-details">
+
+            <div class="detail-item">
+
+                <dt>Reference</dt>
+
+                <dd id="scheduleDetailReference">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Instructor</dt>
+
+                <dd id="scheduleDetailInstructor">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Student Name</dt>
+
+                <dd id="scheduleDetailStudent">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Course</dt>
+
+                <dd id="scheduleDetailCourse">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Schedule Date</dt>
+
+                <dd id="scheduleDetailDate">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Time Slot</dt>
+
+                <dd id="scheduleDetailTime">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Schedule Status</dt>
+
+                <dd id="scheduleDetailStatus">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Student Type</dt>
+
+                <dd id="scheduleDetailStudentType">—</dd>
+
+            </div>
+
+        </dl>
+
+        <div class="instructor-detail-notes">
+
+            <h4>Schedule Information</h4>
+
+            <p id="scheduleDetailRemarks">
+                No additional information.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="modal-done-btn"
+                id="instructorScheduleDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

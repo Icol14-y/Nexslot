@@ -1,0 +1,1319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Appointments | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/appointments.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/appointments.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School Logo">
+
+                <div class="brand-text">
+
+                    <h1>Success</h1>
+
+                </div>
+
+            </a>
+
+            <nav class="sidebar-nav"
+                 aria-label="Admin navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="dashboard.html"
+                   class="nav-item">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="appointments.html"
+                   class="nav-item active"
+                   aria-current="page">
+
+                    <i data-lucide="calendar-check"></i>
+
+                    <span>Appointments</span>
+
+                </a>
+
+                <a href="schedules.html"
+                   class="nav-item">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <a href="students.html"
+                   class="nav-item">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>Students</span>
+
+                </a>
+
+                <a href="instructors.html"
+                   class="nav-item">
+
+                    <i data-lucide="users"></i>
+
+                    <span>Instructors</span>
+
+                </a>
+
+                <a href="standby-recovery.html"
+                   class="nav-item">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    <span>Standby Recovery</span>
+
+                </a>
+
+                <a href="reports.html"
+                   class="nav-item">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a href="../login.html"
+                    class="nav-item logout-link"
+                    data-logout>
+
+                        <i data-lucide="log-out"></i>
+
+                        <span>Log Out</span>
+
+                </a>
+
+                <p>&copy; 2026 NexSlot</p>
+
+            </div>
+
+        </aside>
+
+        <!-- MOBILE OVERLAY -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <div class="main-content">
+
+            <!-- TOP NAVIGATION BAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div class="breadcrumb">
+
+    <strong>Appointments</strong>
+
+</div>
+
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <a href="messages.html"
+                       class="topbar-icon"
+                       aria-label="Messages"
+                       title="Messages">
+
+                        <i data-lucide="mail"></i>
+
+                    </a>
+
+                    <a href="notifications.html"
+                       class="topbar-icon"
+                       aria-label="Notifications"
+                       title="Notifications">
+
+                        <i data-lucide="bell"></i>
+
+                    </a>
+
+                    <!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+                </div>
+
+            </header>
+
+            <!-- =====================================
+                 APPOINTMENT MANAGEMENT CONTENT
+            ====================================== -->
+
+            <main class="dashboard-content appointments-page">
+
+
+                
+
+                <!-- PROTOTYPE NOTICE -->
+
+                <div class="prototype-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+
+                        Appointment management preview.
+                        All records and payment information
+                        displayed are sample data.
+
+                    </p>
+
+                </div>
+
+                <!-- =====================================
+                     SEARCH AND FILTER SECTION
+                ====================================== -->
+
+                <dialog class="appointment-modal filter-modal"
+        id="appointmentFilterModal"
+        aria-labelledby="filterModalTitle">
+
+                    <!-- FILTER MODAL HEADER -->
+
+<div class="modal-header">
+
+    <div>
+
+        <h3 id="filterModalTitle">
+            Search and Filter
+        </h3>
+
+        <p>Find appointment records.</p>
+
+    </div>
+
+    <button type="button"
+            class="modal-close"
+            id="closeFilterModal"
+            aria-label="Close search and filter">
+
+        <i data-lucide="x"></i>
+
+    </button>
+
+</div>
+
+<!-- FILTER MODAL BODY -->
+
+<div class="modal-body">
+
+                    <!-- SEARCH BAR -->
+
+                    <div class="appointment-search">
+
+                        <label for="appointmentSearch">
+                            Search Appointments
+                        </label>
+
+                        <div class="search-input-wrapper">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="appointmentSearch"
+                                   placeholder="Search student name or reference number..."
+                                   autocomplete="off"
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FILTER OPTIONS -->
+
+                    <div class="appointment-filter-grid">
+
+                        <!-- STATUS FILTER -->
+
+                        <div class="filter-group">
+
+                            <label for="statusFilter">
+                                Appointment Status
+                            </label>
+
+                            <select id="statusFilter" disabled>
+
+                                <option value="all">
+                                    All Statuses
+                                </option>
+
+                                <option value="pending">
+                                    Pending
+                                </option>
+
+                                <option value="confirmed">
+                                    Confirmed
+                                </option>
+
+                                <option value="urgent">
+                                    Urgent Vacancy
+                                </option>
+
+                                <option value="completed">
+                                    Completed
+                                </option>
+
+                                <option value="rescheduled">
+                                    Rescheduled
+                                </option>
+
+                                <option value="canceled">
+                                    Canceled
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- COURSE FILTER -->
+
+                        <div class="filter-group">
+
+                            <label for="courseFilter">
+                                Driving Course
+                            </label>
+
+                            <select id="courseFilter" disabled>
+
+                                <option value="all">
+                                    All Courses
+                                </option>
+
+                                <option value="TDC">
+                                    Theoretical Driving Course
+                                </option>
+
+                                <option value="PDC - Manual">
+                                    PDC - Manual
+                                </option>
+
+                                <option value="PDC - Automatic">
+                                    PDC - Automatic
+                                </option>
+
+                                <option value="PDC - Motorcycle">
+                                    PDC - Motorcycle
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- INSTRUCTOR FILTER -->
+
+                        <div class="filter-group">
+
+                            <label for="instructorFilter">
+                                Instructor
+                            </label>
+
+                            <select id="instructorFilter"
+                                    disabled>
+
+                                <option value="all">
+                                    All Instructors
+                                </option>
+
+                                <option value="Instructor A">
+                                    Instructor A
+                                </option>
+
+                                <option value="Instructor B">
+                                    Instructor B
+                                </option>
+
+                                <option value="Instructor C">
+                                    Instructor C
+                                </option>
+
+                                <option value="Unassigned">
+                                    Unassigned
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- DATE FILTER -->
+
+                        <div class="filter-group">
+
+                            <label for="dateFilter">
+                                Appointment Date
+                            </label>
+
+                            <input type="date"
+                                   id="dateFilter"
+                                   disabled>
+
+                        </div>
+
+                        <!-- STUDENT TYPE FILTER -->
+
+                        <div class="filter-group">
+
+                            <label for="studentTypeFilter">
+                                Student Type
+                            </label>
+
+                            <select id="studentTypeFilter"
+                                    disabled>
+
+                                <option value="all">
+                                    All Student Types
+                                </option>
+
+                                <option value="registered">
+                                    Registered Student
+                                </option>
+
+                                <option value="guest">
+                                    Guest Student
+                                </option>
+
+                            </select>
+
+                        </div>
+
+</div>
+
+</div>
+<!-- END FILTER MODAL BODY -->
+
+<!-- FILTER MODAL FOOTER -->
+
+<div class="modal-footer filter-modal-footer">
+
+    <button type="button"
+            class="reset-filter-btn"
+            id="resetFilters"
+            disabled>
+
+        <i data-lucide="rotate-ccw"></i>
+
+        Reset Filters
+
+    </button>
+
+    <button type="button"
+            class="modal-done-btn"
+            id="applyFilters">
+
+        Apply Filters
+
+    </button>
+
+</div>
+
+</dialog>
+
+<!-- =====================================
+     APPOINTMENT RECORDS
+====================================== -->
+
+<section class="dashboard-card records-card">
+
+    <div class="card-heading">
+
+        <div>
+
+            <h3>Appointment Records</h3>
+
+            <p id="recordsSummary"
+               role="status">
+
+                Sample appointment records
+
+            </p>
+
+        </div>
+
+        <!-- SEARCH AND FILTER BUTTON -->
+
+        <button type="button"
+                class="open-filter-btn"
+                id="openFilterModal"
+                aria-haspopup="dialog"
+                aria-controls="appointmentFilterModal">
+
+            <i data-lucide="sliders-horizontal"></i>
+
+            <span>Search &amp; Filter</span>
+
+        </button>
+
+    </div>
+
+                    <!-- STATUS LEGEND -->
+
+                    <div class="appointment-status-legend">
+
+                        <div class="legend-item">
+
+                            <span class="calendar-dot confirmed">
+                            </span>
+
+                            <span>Confirmed</span>
+
+                        </div>
+
+                        <div class="legend-item">
+
+                            <span class="calendar-dot urgent">
+                            </span>
+
+                            <span>Urgent Vacancy</span>
+
+                        </div>
+
+                        <div class="legend-item">
+
+                            <span class="calendar-dot completed">
+                            </span>
+
+                            <span>Completed</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- APPOINTMENT TABLE -->
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table
+                                      management-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Reference No.
+                                    </th>
+
+                                    <th scope="col">
+                                        Student
+                                    </th>
+
+                                    <th scope="col">
+                                        Course
+                                    </th>
+
+                                    <th scope="col">
+                                        Instructor
+                                    </th>
+
+                                    <th scope="col">
+                                        Date and Time
+                                    </th>
+
+                                    <th scope="col">
+                                        Payment
+                                    </th>
+
+                                    <th scope="col">
+                                        Status
+                                    </th>
+
+                                    <th scope="col">
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="recordsTableBody">
+
+                                <!-- CONFIRMED RECORD -->
+
+                                <tr class="appointment-row
+                                           confirmed-row">
+
+                                    <td>APT-001</td>
+
+                                    <td>
+
+                                        <div class="student-cell">
+
+                                            <div class="student-avatar">
+                                                JD
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    Juan Dela Cruz
+                                                </strong>
+
+                                                <span>
+                                                    Registered Student
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>PDC - Manual</td>
+
+                                    <td>Instructor A</td>
+
+                                    <td>
+
+                                        <div class="schedule-cell">
+
+                                            <strong>
+                                                Nov 24, 2026
+                                            </strong>
+
+                                            <span>
+                                                8:00 AM - 10:00 AM
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="payment-cell">
+
+                                            <span class="payment-badge paid">
+                                                Paid
+                                            </span>
+
+                                            <small>Cash</small>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="status-badge confirmed">
+                                            Confirmed
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                aria-label="View APT-001"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- URGENT VACANCY -->
+
+                                <tr class="appointment-row
+                                           urgent-row">
+
+                                    <td>VAC-001</td>
+
+                                    <td>
+
+                                        <div class="student-cell">
+
+                                            <div class="student-avatar
+                                                        vacancy-avatar">
+
+                                                <i data-lucide="user-round-x">
+                                                </i>
+
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    Vacant Schedule
+                                                </strong>
+
+                                                <span>
+                                                    Student Cancellation
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>PDC - Automatic</td>
+
+                                    <td>Instructor B</td>
+
+                                    <td>
+
+                                        <div class="schedule-cell">
+
+                                            <strong>
+                                                Nov 24, 2026
+                                            </strong>
+
+                                            <span>
+                                                10:00 AM - 12:00 PM
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="payment-cell">
+
+                                            <span class="payment-badge
+                                                         not-applicable">
+
+                                                N/A
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="status-badge urgent">
+
+                                            Urgent Vacancy
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                aria-label="View VAC-001"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- COMPLETED RECORD -->
+
+                                <tr class="appointment-row
+                                           completed-row">
+
+                                    <td>APT-003</td>
+
+                                    <td>
+
+                                        <div class="student-cell">
+
+                                            <div class="student-avatar
+                                                        completed-avatar">
+
+                                                MS
+
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    Maria Santos
+                                                </strong>
+
+                                                <span>
+                                                    Guest Student
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>PDC - Manual</td>
+
+                                    <td>Instructor C</td>
+
+                                    <td>
+
+                                        <div class="schedule-cell">
+
+                                            <strong>
+                                                Nov 23, 2026
+                                            </strong>
+
+                                            <span>
+                                                8:00 AM - 10:00 AM
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="payment-cell">
+
+                                            <span class="payment-badge paid">
+                                                Paid
+                                            </span>
+
+                                            <small>GCash</small>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="status-badge completed">
+
+                                            Completed
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                aria-label="View APT-003"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-state"
+                         id="recordsEmptyState"
+                         hidden>
+
+                        <i data-lucide="search-x"></i>
+
+                        <h3>No Appointments Found</h3>
+
+                        <p>
+
+                            No records match your search
+                            or selected filters.
+
+                        </p>
+
+                    </div>
+
+ <!-- SEE ALL APPOINTMENT RECORDS -->
+
+<div class="records-expand" id="recordsExpand" hidden>
+
+    <button type="button"
+            class="see-all-btn"
+            id="seeAllRecords"
+            aria-expanded="false"
+            aria-controls="recordsTableBody">
+
+        <span>See All</span>
+
+        <i data-lucide="chevron-down"></i>
+
+    </button>
+
+</div>
+
+                </section>  
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         APPOINTMENT DETAILS MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal"
+            id="recordDetailsModal"
+            aria-labelledby="recordModalTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="recordModalTitle">
+                    Appointment Details
+                </h3>
+
+                <p>
+                    View complete appointment information.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeRecordModal"
+                    aria-label="Close appointment details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <!-- STUDENT INFORMATION -->
+
+            <section class="details-section">
+
+                <h4>
+
+                    <i data-lucide="user-round"></i>
+
+                    Student Information
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Reference Number</dt>
+
+                        <dd id="recordReference">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Student Name</dt>
+
+                        <dd id="recordStudent">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Student Type</dt>
+
+                        <dd id="recordStudentType">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Contact Number</dt>
+
+                        <dd id="recordContact">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Email Address</dt>
+
+                        <dd id="recordEmail">—</dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- APPOINTMENT INFORMATION -->
+
+            <section class="details-section">
+
+                <h4>
+
+                    <i data-lucide="calendar-days"></i>
+
+                    Appointment Information
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Driving Course</dt>
+
+                        <dd id="recordCourse">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Assigned Instructor</dt>
+
+                        <dd id="recordInstructor">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Appointment Date</dt>
+
+                        <dd id="recordDate">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Appointment Time</dt>
+
+                        <dd id="recordTime">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Appointment Status</dt>
+
+                        <dd id="recordStatus">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Alternative Schedule</dt>
+
+                        <dd id="recordAlternative">—</dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- PAYMENT INFORMATION -->
+
+            <section class="details-section">
+
+                <h4>
+
+                    <i data-lucide="wallet"></i>
+
+                    Payment Information
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Total Amount</dt>
+
+                        <dd id="recordAmount">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Payment Method</dt>
+
+                        <dd id="recordPaymentMethod">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Payment Status</dt>
+
+                        <dd id="recordPaymentStatus">—</dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- APPOINTMENT HISTORY -->
+
+            <section class="details-section">
+
+                <h4>
+
+                    <i data-lucide="history"></i>
+
+                    Appointment History
+
+                </h4>
+
+                <div class="record-history"
+                     id="recordHistory">
+
+                    <p>No history available.</p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- MODAL FOOTER -->
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="modal-done-btn"
+                    id="recordModalDone">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

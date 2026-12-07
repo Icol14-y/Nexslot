@@ -1,0 +1,1557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Students | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/students.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/students.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School Logo">
+
+                <div class="brand-text">
+
+                    <h1>Success</h1>
+
+
+                </div>
+
+            </a>
+
+            <nav class="sidebar-nav"
+                 aria-label="Admin navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="dashboard.html"
+                   class="nav-item">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="appointments.html"
+                   class="nav-item">
+
+                    <i data-lucide="calendar-check"></i>
+
+                    <span>Appointments</span>
+
+                </a>
+
+                <a href="schedules.html"
+                   class="nav-item">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <a href="students.html"
+                   class="nav-item active"
+                   aria-current="page">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>Students</span>
+
+                </a>
+
+                <a href="instructors.html"
+                   class="nav-item">
+
+                    <i data-lucide="users"></i>
+
+                    <span>Instructors</span>
+
+                </a>
+
+                <a href="standby-recovery.html"
+                   class="nav-item">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    <span>Standby Recovery</span>
+
+                </a>
+
+                <a href="reports.html"
+                   class="nav-item">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a href="../login.html"
+                    class="nav-item logout-link"
+                    data-logout>
+
+                        <i data-lucide="log-out"></i>
+
+                        <span>Log Out</span>
+
+                </a>
+
+                <p>&copy; 2026 NexSlot</p>
+
+            </div>
+
+        </aside>
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+<div class="breadcrumb">
+
+    <strong>Students</strong>
+
+</div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <a href="messages.html"
+                       class="topbar-icon"
+                       aria-label="Messages"
+                       title="Messages">
+
+                        <i data-lucide="mail"></i>
+
+                    </a>
+
+                    <a href="notifications.html"
+                       class="topbar-icon"
+                       aria-label="Notifications"
+                       title="Notifications">
+
+                        <i data-lucide="bell"></i>
+
+                    </a>
+
+                   <!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+                </div>
+
+            </header>
+
+            <!-- =====================================
+                 STUDENT MANAGEMENT
+            ====================================== -->
+
+            <main class="dashboard-content students-page">
+
+
+                <!-- PROTOTYPE NOTICE -->
+
+                <div class="prototype-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+
+                        Student management preview.
+                        All student information and
+                        appointment records are sample data.
+
+                    </p>
+
+                </div>
+
+                <!-- =====================================
+                     STUDENT STATISTICS
+                ====================================== -->
+
+                <section class="student-statistics-grid">
+
+                    <!-- TOTAL STUDENTS -->
+
+                    <article class="student-stat-card">
+
+                        <div class="student-stat-header">
+
+                            <div class="student-stat-icon total">
+
+                                <i data-lucide="users"></i>
+
+                            </div>
+
+                            <span class="student-stat-period">
+
+                                All Time
+
+                            </span>
+
+                        </div>
+
+                        <p>Total Students</p>
+
+                        <h3 id="totalStudentCount">
+
+                            10
+
+                        </h3>
+
+                        <span class="student-stat-description">
+
+                            All recorded students
+
+                        </span>
+
+                    </article>
+
+                    <!-- REGISTERED STUDENTS -->
+
+                    <article class="student-stat-card">
+
+                        <div class="student-stat-header">
+
+                            <div class="student-stat-icon registered">
+
+                                <i data-lucide="user-round-check"></i>
+
+                            </div>
+
+                            <span class="student-stat-period">
+
+                                All Time
+
+                            </span>
+
+                        </div>
+
+                        <p>Registered Students</p>
+
+                        <h3 id="registeredStudentCount">
+
+                            6
+
+                        </h3>
+
+                        <span class="student-stat-description">
+
+                            Students with an account
+
+                        </span>
+
+                    </article>
+
+                    <!-- GUEST STUDENTS -->
+
+                    <article class="student-stat-card">
+
+                        <div class="student-stat-header">
+
+                            <div class="student-stat-icon guest">
+
+                                <i data-lucide="user-round"></i>
+
+                            </div>
+
+                            <span class="student-stat-period">
+
+                                All Time
+
+                            </span>
+
+                        </div>
+
+                        <p>Guest Students</p>
+
+                        <h3 id="guestStudentCount">
+
+                            4
+
+                        </h3>
+
+                        <span class="student-stat-description">
+
+                            Students without an account
+
+                        </span>
+
+                    </article>
+
+                </section>
+
+                <!-- =====================================
+                     SEARCH AND FILTER
+                ====================================== -->
+
+                <section class="dashboard-card student-filter-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Search and Filter</h3>
+
+                            <p>
+
+                                Find specific student records.
+
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="student-reset-btn"
+                                id="resetStudentFilters"
+                                disabled>
+
+                            <i data-lucide="rotate-ccw"></i>
+
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+                    <!-- SEARCH INPUT -->
+
+                    <div class="student-search-group">
+
+                        <label for="studentSearch">
+
+                            Search Students
+
+                        </label>
+
+                        <div class="student-search-wrapper">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="studentSearch"
+                                   placeholder="Search name, email, or student ID..."
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FILTERS -->
+
+                    <div class="student-filter-grid">
+
+                        <!-- STUDENT TYPE -->
+
+                        <div class="student-form-group">
+
+                            <label for="studentTypeFilter">
+
+                                Student Type
+
+                            </label>
+
+                            <select id="studentTypeFilter"
+                                    disabled>
+
+                                <option value="all">
+
+                                    All Student Types
+
+                                </option>
+
+                                <option value="registered">
+
+                                    Registered Student
+
+                                </option>
+
+                                <option value="guest">
+
+                                    Guest Student
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- DRIVING COURSE -->
+
+                        <div class="student-form-group">
+
+                            <label for="studentCourseFilter">
+
+                                Driving Course
+
+                            </label>
+
+                            <select id="studentCourseFilter"
+                                    disabled>
+
+                                <option value="all">
+
+                                    All Courses
+
+                                </option>
+
+                                <option value="TDC">
+
+                                    Theoretical Driving Course
+
+                                </option>
+
+                                <option value="PDC - Manual">
+
+                                    PDC - Manual
+
+                                </option>
+
+                                <option value="PDC - Automatic">
+
+                                    PDC - Automatic
+
+                                </option>
+
+                                <option value="PDC - Motorcycle">
+
+                                    PDC - Motorcycle
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- =====================================
+                     STUDENT RECORDS TABLE
+                ====================================== -->
+
+                <section class="dashboard-card student-records-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Student Records</h3>
+
+                            <p id="studentRecordsSummary">
+
+                                Registered and guest students
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table
+                                      student-management-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+
+                                        Student ID
+
+                                    </th>
+
+                                    <th scope="col">
+
+                                        Student Name
+
+                                    </th>
+
+                                    <th scope="col">
+
+                                        Contact Information
+
+                                    </th>
+
+                                    <th scope="col">
+
+                                        Student Type
+
+                                    </th>
+
+                                    <th scope="col">
+
+                                        Latest Course
+
+                                    </th>
+
+                                    <th scope="col">
+
+                                        Appointments
+
+                                    </th>
+
+                                    <th scope="col">
+
+                                        Action
+
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="studentTableBody">
+
+                                <!-- SAMPLE REGISTERED STUDENT -->
+
+                                <tr class="student-record-row">
+
+                                    <td>STU-001</td>
+
+                                    <td>
+
+                                        <div class="student-cell">
+
+                                            <div class="student-avatar">
+
+                                                JD
+
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+
+                                                    Juan Dela Cruz
+
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="student-contact-cell">
+
+                                            <strong>
+
+                                                juan@example.com
+
+                                            </strong>
+
+                                            <span>
+
+                                                Sample contact
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="student-type-badge registered">
+
+                                            Registered
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>PDC - Manual</td>
+
+                                    <td>
+
+                                        <span class="student-appointment-count">
+
+                                            1
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                aria-label="View Juan Dela Cruz"
+                                                title="View Student Details"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- SAMPLE GUEST STUDENT -->
+
+                                <tr class="student-record-row">
+
+                                    <td>GST-001</td>
+
+                                    <td>
+
+                                        <div class="student-cell">
+
+                                            <div class="student-avatar guest-avatar">
+
+                                                MS
+
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+
+                                                    Maria Santos
+
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="student-contact-cell">
+
+                                            <strong>
+
+                                                maria@example.com
+
+                                            </strong>
+
+                                            <span>
+
+                                                Sample contact
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="student-type-badge guest">
+
+                                            Guest
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>PDC - Manual</td>
+
+                                    <td>
+
+                                        <span class="student-appointment-count">
+
+                                            1
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                aria-label="View Maria Santos"
+                                                title="View Student Details"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- SAMPLE REGISTERED STUDENT -->
+
+                                <tr class="student-record-row">
+
+                                    <td>STU-002</td>
+
+                                    <td>
+
+                                        <div class="student-cell">
+
+                                            <div class="student-avatar">
+
+                                                AR
+
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+
+                                                    Alex Reyes
+
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="student-contact-cell">
+
+                                            <strong>
+
+                                                alex@example.com
+
+                                            </strong>
+
+                                            <span>
+
+                                                Sample contact
+
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="student-type-badge registered">
+
+                                            Registered
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>PDC - Motorcycle</td>
+
+                                    <td>
+
+                                        <span class="student-appointment-count">
+
+                                            1
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="table-action"
+                                                aria-label="View Alex Reyes"
+                                                title="View Student Details"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-state"
+                         id="studentsEmptyState"
+                         hidden>
+
+                        <i data-lucide="user-round-search"></i>
+
+                        <h3>No Students Found</h3>
+
+                        <p>
+
+                            No student records match
+                            your search and filters.
+
+                        </p>
+
+                    </div>
+
+                    <!-- TABLE FOOTER -->
+
+                    <div class="student-records-footer">
+
+                        <p id="studentRecordCount"
+                           role="status">
+
+                            Showing 3 sample records
+
+                        </p>
+
+                        <div class="student-pagination">
+
+                            <button type="button"
+                                    class="student-pagination-btn"
+                                    id="studentPreviousPage"
+                                    aria-label="Previous page"
+                                    disabled>
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </button>
+
+                            <span class="student-page-number"
+                                  id="studentPageNumber">
+
+                                1
+
+                            </span>
+
+                            <button type="button"
+                                    class="student-pagination-btn"
+                                    id="studentNextPage"
+                                    aria-label="Next page"
+                                    disabled>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <p>
+
+                        &copy; 2026 NexSlot |
+                        Success Driving School
+
+                    </p>
+
+             
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         STUDENT DETAILS MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal student-details-modal"
+            id="studentDetailsModal"
+            aria-labelledby="studentDetailsTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="studentDetailsTitle">
+
+                    Student Details
+
+                </h3>
+
+                <p>
+
+                    View student information and
+                    appointment records.
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeStudentDetails"
+                    aria-label="Close student details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <!-- =====================================
+                 STUDENT PROFILE
+            ====================================== -->
+
+            <section class="student-profile-summary">
+
+                <div class="student-profile-avatar"
+                     id="detailStudentAvatar">
+
+                    —
+
+                </div>
+
+                <div class="student-profile-information">
+
+                    <h3 id="detailStudentName">
+
+                        Student Name
+
+                    </h3>
+
+                    <p id="detailStudentId">
+
+                        Student ID
+
+                    </p>
+
+                    <span class="student-type-badge"
+                          id="detailStudentType">
+
+                        Student Type
+
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 PERSONAL INFORMATION
+            ====================================== -->
+
+            <section class="student-detail-section">
+
+                <h4>
+
+                    <i data-lucide="user-round"></i>
+
+                    Personal Information
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Full Name</dt>
+
+                        <dd id="detailFullName">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Email Address</dt>
+
+                        <dd id="detailStudentEmail">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Contact Number</dt>
+
+                        <dd id="detailStudentContact">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Student Type</dt>
+
+                        <dd id="detailStudentCategory">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>First Recorded Date</dt>
+
+                        <dd id="detailFirstRecordedDate">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Account Status</dt>
+
+                        <dd id="detailAccountStatus">—</dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- =====================================
+                 APPOINTMENT SUMMARY
+            ====================================== -->
+
+            <section class="student-detail-section">
+
+                <h4>
+
+                    <i data-lucide="calendar-check"></i>
+
+                    Appointment Summary
+
+                </h4>
+
+                <div class="student-appointment-summary">
+
+                    <div class="student-summary-card total">
+
+                        <p>Total Appointments</p>
+
+                        <strong id="detailTotalAppointments">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="student-summary-card confirmed">
+
+                        <p>Confirmed</p>
+
+                        <strong id="detailConfirmedAppointments">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="student-summary-card completed">
+
+                        <p>Completed</p>
+
+                        <strong id="detailCompletedAppointments">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="student-summary-card pending">
+
+                        <p>Pending</p>
+
+                        <strong id="detailPendingAppointments">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="student-summary-card rescheduled">
+
+                        <p>Rescheduled</p>
+
+                        <strong id="detailRescheduledAppointments">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div class="student-summary-card canceled">
+
+                        <p>Canceled</p>
+
+                        <strong id="detailCanceledAppointments">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 APPOINTMENT HISTORY
+            ====================================== -->
+
+            <section class="student-detail-section">
+
+                <h4>
+
+                    <i data-lucide="history"></i>
+
+                    Appointment History
+
+                </h4>
+
+                <div class="table-wrapper">
+
+                    <table class="appointments-table
+                                  student-history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+
+                                    Reference No.
+
+                                </th>
+
+                                <th scope="col">
+
+                                    Course
+
+                                </th>
+
+                                <th scope="col">
+
+                                    Date and Time
+
+                                </th>
+
+                                <th scope="col">
+
+                                    Instructor
+
+                                </th>
+
+                                <th scope="col">
+
+                                    Payment Status
+
+                                </th>
+
+                                <th scope="col">
+
+                                    Appointment Status
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentHistoryBody">
+
+                            <!-- Generated using students.js -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="studentHistoryEmptyState">
+
+                    <i data-lucide="calendar-off"></i>
+
+                    <h3>No Appointment Records</h3>
+
+                    <p>
+
+                        Appointment records for this
+                        student will appear here.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 PAYMENT INFORMATION
+            ====================================== -->
+
+            <section class="student-detail-section">
+
+                <h4>
+
+                    <i data-lucide="wallet"></i>
+
+                    Payment Information
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Total Recorded Payments</dt>
+
+                        <dd id="detailTotalPaid">
+
+                            ₱0.00
+
+                        </dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Outstanding Amount</dt>
+
+                        <dd id="detailOutstandingAmount">
+
+                            ₱0.00
+
+                        </dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Latest Payment Method</dt>
+
+                        <dd id="detailLatestPaymentMethod">
+
+                            —
+
+                        </dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Latest Payment Status</dt>
+
+                        <dd id="detailLatestPaymentStatus">
+
+                            —
+
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- =====================================
+                 GUEST STUDENT INFORMATION
+            ====================================== -->
+
+            <section class="guest-student-notice"
+                     id="guestStudentNotice"
+                     hidden>
+
+                <i data-lucide="info"></i>
+
+                <div>
+
+                    <strong>
+
+                        Guest Student
+
+                    </strong>
+
+                    <p>
+
+                        This student booked an appointment
+                        without creating an account.
+
+                        Appointment confirmation and secure
+                        appointment management links will be
+                        provided through email once the
+                        backend is connected.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 SCHOOL POLICY
+            ====================================== -->
+
+            <section class="student-policy-notice">
+
+                <i data-lucide="shield-check"></i>
+
+                <div>
+
+                    <strong>
+
+                        Appointment Management Policy
+
+                    </strong>
+
+                    <p>
+
+                        Only students may initiate appointment
+                        cancellations. Payments already made
+                        remain subject to the driving school's
+                        No Refund Policy.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="modal-done-btn"
+                    id="studentDetailsDone">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

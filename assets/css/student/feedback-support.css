@@ -1,0 +1,1547 @@
+
+/* =========================================
+   NEXSLOT - STUDENT FEEDBACK AND SUPPORT
+   WHITE AND BLUE THEME
+========================================= */
+
+/* =========================================
+   COLOR VARIABLES
+========================================= */
+
+.student-feedback-page,
+.feedback-details-modal,
+.feedback-toast {
+    --fb-primary: #2563eb;
+    --fb-primary-hover: #1d4ed8;
+    --fb-surface: #ffffff;
+    --fb-background: #f8fbff;
+    --fb-heading: #10213d;
+    --fb-text: #172b4d;
+    --fb-muted: #64748b;
+    --fb-border: #dce7f5;
+    --fb-light-blue: #eff6ff;
+    --fb-icon-blue: #dbeafe;
+
+    --fb-orange: #c2410c;
+    --fb-orange-bg: #fff7ed;
+
+    --fb-green: #15803d;
+    --fb-green-bg: #f0fdf4;
+
+    --fb-red: #be123c;
+    --fb-red-bg: #fff1f2;
+
+    --fb-star: #f59e0b;
+    --fb-star-empty: #cbd5e1;
+
+    --fb-gray-bg: #f1f5f9;
+    --fb-gray-text: #475569;
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.feedback-welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 32px;
+    margin-bottom: 24px;
+
+    background: linear-gradient(
+        115deg,
+        #ffffff 0%,
+        #eff6ff 55%,
+        #dbeafe 100%
+    );
+
+    border: 1px solid var(--fb-border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.feedback-welcome-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.feedback-banner-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--fb-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+
+    margin-bottom: 14px;
+}
+
+.feedback-banner-label svg {
+    width: 17px;
+    height: 17px;
+}
+
+.feedback-welcome-content h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--fb-heading);
+    margin-bottom: 12px;
+}
+
+.feedback-welcome-content p {
+    color: var(--fb-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.feedback-banner-icon {
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    border-radius: 50%;
+
+    margin-right: 15px;
+}
+
+.feedback-banner-icon svg {
+    width: 65px;
+    height: 65px;
+    color: var(--fb-primary);
+    stroke-width: 1.4;
+}
+
+/* =========================================
+   STATISTIC CARDS
+========================================= */
+
+.feedback-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.feedback-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 22px;
+
+    background: var(--fb-surface);
+    border: 1px solid var(--fb-border);
+    border-radius: 16px;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.feedback-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.feedback-stat-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+}
+
+.feedback-stat-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.8;
+}
+
+.feedback-stat-icon.blue {
+    background: var(--fb-icon-blue);
+    color: var(--fb-primary);
+}
+
+.feedback-stat-icon.orange {
+    background: var(--fb-orange-bg);
+    color: var(--fb-orange);
+}
+
+.feedback-stat-icon.green {
+    background: var(--fb-green-bg);
+    color: var(--fb-green);
+}
+
+.feedback-stat-card p {
+    color: var(--fb-muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.feedback-stat-card h3 {
+    color: var(--fb-heading);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.feedback-stat-card small {
+    color: var(--fb-muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   FEEDBACK AND SUPPORT FORM GRID
+========================================= */
+
+.feedback-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.feedback-form-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.student-feedback-page .dashboard-card {
+    background: var(--fb-surface);
+    border: 1px solid var(--fb-border);
+    border-radius: 17px;
+}
+
+.feedback-form-card form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 20px;
+}
+
+/* =========================================
+   CARD HEADINGS
+========================================= */
+
+.feedback-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 24px;
+}
+
+.feedback-heading-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--fb-light-blue);
+    color: var(--fb-primary);
+    border-radius: 12px;
+}
+
+.feedback-heading-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.8;
+}
+
+.feedback-card-heading h3 {
+    color: var(--fb-heading);
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.feedback-card-heading p {
+    color: var(--fb-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.feedback-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.feedback-field label,
+.feedback-rating-field legend {
+    color: var(--fb-heading);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.student-feedback-page .required-mark {
+    color: var(--fb-red);
+}
+
+.feedback-field input,
+.feedback-field select,
+.feedback-field textarea,
+.feedback-history-filters select,
+.feedback-search-field input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px 14px;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: var(--fb-text);
+    background: var(--fb-surface);
+
+    border: 1px solid var(--fb-border);
+    border-radius: 9px;
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.feedback-field input,
+.feedback-field select {
+    min-height: 44px;
+}
+
+.feedback-field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.feedback-field input:focus,
+.feedback-field select:focus,
+.feedback-field textarea:focus,
+.feedback-history-filters select:focus,
+.feedback-search-field input:focus {
+    border-color: var(--fb-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.feedback-field input::placeholder,
+.feedback-field textarea::placeholder,
+.feedback-search-field input::placeholder {
+    color: var(--fb-muted);
+    opacity: 0.8;
+}
+
+.feedback-field small,
+.feedback-rating-field small {
+    color: var(--fb-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.feedback-field input[aria-invalid="true"],
+.feedback-field select[aria-invalid="true"],
+.feedback-field textarea[aria-invalid="true"] {
+    border-color: var(--fb-red);
+    box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.08);
+}
+
+.student-feedback-page input:disabled,
+.student-feedback-page select:disabled,
+.student-feedback-page textarea:disabled {
+    background: var(--fb-background);
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* =========================================
+   FIVE-STAR RATING
+========================================= */
+
+.feedback-rating-field {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.feedback-rating-field legend {
+    margin-bottom: 10px;
+}
+
+.feedback-star-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.feedback-star-rating button {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--fb-star-empty);
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.15s ease,
+        transform 0.15s ease,
+        background 0.15s ease;
+}
+
+.feedback-star-rating button svg {
+    width: 30px;
+    height: 30px;
+    fill: transparent;
+    stroke-width: 1.7;
+}
+
+.feedback-star-rating button:hover:not(:disabled),
+.feedback-star-rating button.active,
+.feedback-star-rating button.selected,
+.feedback-star-rating button.is-hovered {
+    color: var(--fb-star);
+}
+
+.feedback-star-rating button:hover:not(:disabled) {
+    transform: scale(1.1);
+    background: var(--fb-orange-bg);
+}
+
+.feedback-star-rating button.active svg,
+.feedback-star-rating button.selected svg,
+.feedback-star-rating button.is-hovered svg,
+.feedback-star-rating button:hover:not(:disabled) svg {
+    fill: var(--fb-star);
+}
+
+.feedback-star-rating button:focus-visible {
+    outline: 2px solid var(--fb-primary);
+    outline-offset: 2px;
+}
+
+.feedback-star-rating button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+#feedbackRatingLabel {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* =========================================
+   CHARACTER COUNTER
+========================================= */
+
+.feedback-character-count {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+
+    color: var(--fb-muted);
+    font-size: 11px;
+}
+
+.feedback-character-count.limit-reached {
+    color: var(--fb-red);
+}
+
+/* =========================================
+   INFORMATION NOTICE
+========================================= */
+
+.feedback-information-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px 14px;
+
+    background: var(--fb-light-blue);
+    border: 1px solid var(--fb-border);
+    border-radius: 9px;
+}
+
+.feedback-information-notice svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--fb-primary);
+}
+
+.feedback-information-notice p {
+    color: var(--fb-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   FORM FEEDBACK MESSAGES
+========================================= */
+
+.feedback-form-message {
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    border: 1px solid transparent;
+    border-radius: 9px;
+}
+
+.feedback-form-message.error {
+    background: var(--fb-red-bg);
+    color: var(--fb-red);
+    border-color: currentColor;
+}
+
+.feedback-form-message.success {
+    background: var(--fb-green-bg);
+    color: var(--fb-green);
+    border-color: currentColor;
+}
+
+.feedback-form-message.info {
+    background: var(--fb-light-blue);
+    color: var(--fb-primary);
+    border-color: var(--fb-border);
+}
+
+/* =========================================
+   SUBMIT BUTTONS
+========================================= */
+
+.feedback-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 46px;
+
+    margin-top: auto;
+    padding: 12px 18px;
+
+    background: var(--fb-primary);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.feedback-submit-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.feedback-submit-btn:hover:not(:disabled) {
+    background: var(--fb-primary-hover);
+}
+
+.feedback-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   HISTORY CARD
+========================================= */
+
+.feedback-history-card {
+    min-width: 0;
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   HISTORY TABS
+========================================= */
+
+.feedback-history-tabs {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--fb-border);
+
+    overflow-x: auto;
+}
+
+.feedback-history-tab {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 5px 15px;
+
+    background: transparent;
+    color: var(--fb-muted);
+
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.feedback-history-tab svg {
+    width: 17px;
+    height: 17px;
+}
+
+.feedback-history-tab span {
+    min-width: 23px;
+    padding: 3px 7px;
+
+    background: var(--fb-gray-bg);
+    color: var(--fb-gray-text);
+
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+
+    border-radius: 20px;
+}
+
+.feedback-history-tab.active {
+    color: var(--fb-primary);
+    border-bottom-color: var(--fb-primary);
+}
+
+.feedback-history-tab.active span {
+    color: var(--fb-primary);
+    background: var(--fb-icon-blue);
+}
+
+.feedback-history-tab:hover:not(:disabled) {
+    color: var(--fb-primary);
+}
+
+/* =========================================
+   HISTORY FILTERS
+========================================= */
+
+.feedback-history-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px auto;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+.feedback-search-field {
+    position: relative;
+    min-width: 0;
+}
+
+.feedback-search-field > svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+
+    width: 17px;
+    height: 17px;
+
+    color: var(--fb-muted);
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.feedback-search-field input {
+    padding-left: 40px;
+    min-height: 43px;
+}
+
+.feedback-history-filters select {
+    min-height: 43px;
+}
+
+.feedback-history-filters .student-outline-btn {
+    min-height: 43px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   HISTORY TABLES
+========================================= */
+
+.feedback-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.feedback-history-table {
+    width: 100%;
+    min-width: 800px;
+
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.feedback-history-table thead th {
+    padding: 12px 14px;
+
+    color: var(--fb-muted);
+    background: transparent;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.feedback-history-table tbody td {
+    padding: 15px 14px;
+
+    color: var(--fb-text);
+    background: var(--fb-background);
+
+    font-size: 12px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+
+    border-top: 1px solid var(--fb-border);
+    border-bottom: 1px solid var(--fb-border);
+}
+
+.feedback-history-table tbody td:first-child {
+    color: var(--fb-heading);
+    font-weight: 700;
+
+    border-left: 1px solid var(--fb-border);
+    border-radius: 9px 0 0 9px;
+}
+
+.feedback-history-table tbody td:last-child {
+    border-right: 1px solid var(--fb-border);
+    border-radius: 0 9px 9px 0;
+}
+
+.feedback-history-table tbody tr:hover td {
+    background: var(--fb-light-blue);
+}
+
+.feedback-history-table .table-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--fb-surface);
+    color: var(--fb-primary);
+
+    border: 1px solid var(--fb-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.feedback-history-table .table-action:hover {
+    color: #ffffff;
+    background: var(--fb-primary);
+}
+
+.feedback-history-table .table-action svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* =========================================
+   TABLE RATING
+========================================= */
+
+.feedback-table-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--fb-star);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.feedback-table-rating svg {
+    width: 15px;
+    height: 15px;
+    fill: var(--fb-star);
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.feedback-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.4;
+    white-space: nowrap;
+
+    border-radius: 20px;
+}
+
+.feedback-status-badge.submitted {
+    background: var(--fb-light-blue);
+    color: var(--fb-primary);
+}
+
+.feedback-status-badge.pending {
+    background: var(--fb-orange-bg);
+    color: var(--fb-orange);
+}
+
+.feedback-status-badge.in_progress {
+    background: var(--fb-icon-blue);
+    color: var(--fb-primary);
+}
+
+.feedback-status-badge.resolved {
+    background: var(--fb-green-bg);
+    color: var(--fb-green);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.feedback-history-card .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 190px;
+    padding: 30px 20px;
+
+    text-align: center;
+}
+
+.feedback-history-card .empty-state > svg {
+    width: 40px;
+    height: 40px;
+
+    color: var(--fb-primary);
+    opacity: 0.6;
+
+    margin-bottom: 14px;
+    stroke-width: 1.4;
+}
+
+.feedback-history-card .empty-state h4 {
+    color: var(--fb-heading);
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.feedback-history-card .empty-state p {
+    color: var(--fb-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.feedback-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-top: 20px;
+    margin-top: 12px;
+
+    border-top: 1px solid var(--fb-border);
+}
+
+.feedback-pagination p {
+    color: var(--fb-muted);
+    font-size: 12px;
+}
+
+.feedback-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feedback-pagination-controls span {
+    color: var(--fb-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.feedback-pagination-controls button {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--fb-surface);
+    color: var(--fb-primary);
+
+    border: 1px solid var(--fb-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.feedback-pagination-controls button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.feedback-pagination-controls button:hover:not(:disabled) {
+    background: var(--fb-light-blue);
+    border-color: var(--fb-primary);
+}
+
+.feedback-pagination-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   SUPPORT STATUS GUIDE
+========================================= */
+
+.feedback-status-guide {
+    margin-bottom: 24px;
+}
+
+.feedback-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.feedback-status-item {
+    padding: 18px;
+
+    background: var(--fb-background);
+    border: 1px solid var(--fb-border);
+    border-radius: 12px;
+}
+
+.feedback-status-item p {
+    margin-top: 12px;
+
+    color: var(--fb-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   IMPORTANT REMINDER
+========================================= */
+
+.feedback-help-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 20px;
+    margin-bottom: 24px;
+
+    background: var(--fb-light-blue);
+    border: 1px solid var(--fb-border);
+    border-left: 4px solid var(--fb-primary);
+    border-radius: 12px;
+}
+
+.feedback-help-notice > svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    color: var(--fb-primary);
+}
+
+.feedback-help-notice h4 {
+    color: var(--fb-heading);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.feedback-help-notice p {
+    color: var(--fb-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.feedback-help-notice .student-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--fb-primary);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.feedback-help-notice .student-text-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* =========================================
+   DETAILS MODALS
+========================================= */
+
+.feedback-details-modal {
+    width: min(640px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+
+    background: var(--fb-surface);
+    color: var(--fb-text);
+
+    border: 1px solid var(--fb-border);
+    border-radius: 18px;
+    overflow-y: auto;
+}
+
+.feedback-details-modal::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.feedback-details-modal .modal-header,
+.feedback-details-modal .modal-footer {
+    background: var(--fb-surface);
+    border-color: var(--fb-border);
+}
+
+.feedback-details-modal .modal-header h3 {
+    color: var(--fb-heading);
+}
+
+.feedback-details-modal .modal-header p {
+    color: var(--fb-muted);
+}
+
+/* =========================================
+   MODAL SUMMARY
+========================================= */
+
+.feedback-detail-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 18px;
+    margin-bottom: 20px;
+
+    background: var(--fb-light-blue);
+    border: 1px solid var(--fb-border);
+    border-radius: 12px;
+}
+
+.feedback-detail-summary small {
+    color: var(--fb-muted);
+    font-size: 11px;
+}
+
+.feedback-detail-summary h3 {
+    color: var(--fb-heading);
+    font-size: 19px;
+    margin-top: 5px;
+}
+
+.feedback-details-modal .detail-item {
+    min-width: 0;
+}
+
+.feedback-details-modal .detail-item dt {
+    color: var(--fb-muted);
+}
+
+.feedback-details-modal .detail-item dd {
+    color: var(--fb-text);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FEEDBACK AND SUPPORT MESSAGES
+========================================= */
+
+.feedback-detail-message,
+.feedback-admin-response {
+    padding: 18px;
+    margin-top: 18px;
+
+    background: var(--fb-background);
+    border: 1px solid var(--fb-border);
+    border-radius: 12px;
+}
+
+.feedback-detail-message h4,
+.feedback-admin-response h4 {
+    color: var(--fb-heading);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.feedback-detail-message p,
+.feedback-admin-response p {
+    color: var(--fb-text);
+    font-size: 13px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.feedback-admin-response {
+    background: var(--fb-light-blue);
+}
+
+.feedback-response-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.feedback-response-heading h4 {
+    margin: 0;
+}
+
+.feedback-response-heading svg {
+    width: 18px;
+    height: 18px;
+    color: var(--fb-primary);
+}
+
+/* =========================================
+   TOAST NOTIFICATION
+========================================= */
+
+.feedback-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3000;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: min(400px, calc(100% - 32px));
+    padding: 17px;
+
+    background: var(--fb-surface);
+    color: var(--fb-text);
+
+    border: 1px solid var(--fb-border);
+    border-left: 4px solid var(--fb-primary);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.15);
+
+    animation: feedbackToastIn 0.25s ease;
+}
+
+.feedback-toast.success {
+    border-left-color: var(--fb-green);
+}
+
+.feedback-toast.error {
+    border-left-color: var(--fb-red);
+}
+
+.feedback-toast.warning {
+    border-left-color: var(--fb-orange);
+}
+
+.feedback-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: var(--fb-light-blue);
+    color: var(--fb-primary);
+    border-radius: 10px;
+}
+
+.feedback-toast.success .feedback-toast-icon {
+    background: var(--fb-green-bg);
+    color: var(--fb-green);
+}
+
+.feedback-toast.error .feedback-toast-icon {
+    background: var(--fb-red-bg);
+    color: var(--fb-red);
+}
+
+.feedback-toast.warning .feedback-toast-icon {
+    background: var(--fb-orange-bg);
+    color: var(--fb-orange);
+}
+
+.feedback-toast-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.feedback-toast strong {
+    display: block;
+    color: var(--fb-heading);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.feedback-toast p {
+    color: var(--fb-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.feedback-toast > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+
+    margin-left: auto;
+
+    background: transparent;
+    color: var(--fb-muted);
+    border: none;
+
+    cursor: pointer;
+}
+
+.feedback-toast > button svg {
+    width: 17px;
+    height: 17px;
+}
+
+@keyframes feedbackToastIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.student-feedback-page button:focus-visible,
+.feedback-details-modal button:focus-visible,
+.feedback-toast button:focus-visible {
+    outline: 2px solid var(--fb-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .student-feedback-page,
+html[data-theme="dark"] .feedback-details-modal,
+html[data-theme="dark"] .feedback-toast {
+    --fb-primary: #60a5fa;
+    --fb-primary-hover: #3b82f6;
+
+    --fb-surface: #1e293b;
+    --fb-background: #172033;
+    --fb-heading: #f8fafc;
+    --fb-text: #e2e8f0;
+    --fb-muted: #94a3b8;
+    --fb-border: #334155;
+
+    --fb-light-blue: #172d50;
+    --fb-icon-blue: #1e3a5f;
+
+    --fb-orange: #fdba74;
+    --fb-orange-bg: #422b1c;
+
+    --fb-green: #86efac;
+    --fb-green-bg: #17392c;
+
+    --fb-red: #fda4af;
+    --fb-red-bg: #48212e;
+
+    --fb-star: #fbbf24;
+    --fb-star-empty: #64748b;
+
+    --fb-gray-bg: #334155;
+    --fb-gray-text: #cbd5e1;
+}
+
+html[data-theme="dark"] .feedback-welcome-banner {
+    background: linear-gradient(
+        115deg,
+        #1e293b 0%,
+        #172d50 60%,
+        #1e3a5f 100%
+    );
+}
+
+html[data-theme="dark"] .feedback-submit-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .feedback-submit-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+html[data-theme="dark"] .feedback-banner-icon {
+    background: rgba(96, 165, 250, 0.08);
+    border-color: rgba(96, 165, 250, 0.15);
+}
+
+/* =========================================
+   RESPONSIVE - SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .feedback-stat-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .feedback-stat-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .feedback-stat-card h3 {
+        font-size: 26px;
+    }
+
+    .feedback-form-grid {
+        gap: 18px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .feedback-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-statistics {
+        gap: 12px;
+    }
+
+    .feedback-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .feedback-welcome-banner {
+        padding: 25px;
+    }
+
+    .feedback-banner-icon {
+        width: 100px;
+        height: 100px;
+        margin-right: 0;
+    }
+
+    .feedback-banner-icon svg {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+
+    .feedback-welcome-banner {
+        padding: 22px;
+    }
+
+    .feedback-banner-icon {
+        display: none;
+    }
+
+    .feedback-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-stat-card {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .feedback-form-grid {
+        gap: 18px;
+    }
+
+    .student-feedback-page .dashboard-card {
+        padding: 18px;
+    }
+
+    .feedback-card-heading {
+        align-items: flex-start;
+    }
+
+    .feedback-card-heading h3 {
+        font-size: 15px;
+    }
+
+    .feedback-history-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feedback-search-field {
+        grid-column: 1 / -1;
+    }
+
+    .feedback-history-tabs {
+        gap: 14px;
+    }
+
+    .feedback-history-tab {
+        font-size: 12px;
+    }
+
+    .feedback-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-pagination {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .feedback-star-rating {
+        gap: 5px;
+    }
+
+    .feedback-star-rating button {
+        width: 39px;
+        height: 39px;
+    }
+
+    .feedback-star-rating button svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .feedback-toast {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .feedback-details-modal .appointment-details {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .student-feedback-page *,
+    .feedback-details-modal *,
+    .feedback-toast {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .feedback-stat-card:hover,
+    .feedback-star-rating button:hover {
+        transform: none;
+    }
+
+}

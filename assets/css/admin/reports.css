@@ -1,0 +1,1104 @@
+
+/* =========================================
+   NEXSLOT - REPORTS AND ANALYTICS
+   WHITE AND BLUE THEME
+========================================= */
+
+.reports-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   REPORT FILTER CARD
+========================================= */
+
+.report-filter-card {
+    margin-bottom: 26px;
+}
+
+.report-filter-grid,
+.report-date-range {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.report-date-range {
+    margin-top: 20px;
+}
+
+.report-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.report-form-group label {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-form-group select,
+.report-form-group input {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+
+    padding: 12px 14px;
+
+    background: #ffffff;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition: 0.2s ease;
+}
+
+.report-form-group select {
+    appearance: none;
+    padding-right: 36px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+
+    cursor: pointer;
+}
+
+.report-form-group select:focus,
+.report-form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+/* =========================================
+   REPORT BUTTONS
+========================================= */
+
+.report-export-btn,
+.report-apply-btn,
+.report-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 11px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.report-export-btn,
+.report-apply-btn {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.report-export-btn:not(:disabled):hover,
+.report-apply-btn:not(:disabled):hover {
+    background: var(--primary-hover);
+}
+
+.report-reset-btn {
+    background: #ffffff;
+    color: var(--primary);
+    border-color: var(--border);
+}
+
+.report-reset-btn:not(:disabled):hover {
+    background: #eff6ff;
+    border-color: var(--primary);
+}
+
+.report-export-btn svg,
+.report-apply-btn svg,
+.report-reset-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.report-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.report-filter-message {
+    margin-top: 15px;
+    padding: 12px 15px;
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.report-filter-message.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+/* =========================================
+   REPORT SUMMARY SECTION
+========================================= */
+
+.report-summary-section {
+    margin-bottom: 25px;
+}
+
+.report-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 17px;
+}
+
+.report-section-heading h3 {
+    margin-bottom: 6px;
+
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.report-section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   STATISTIC CARDS
+========================================= */
+
+.report-statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.report-stat-card {
+    --report-accent: #2563eb;
+    --report-tint: #dbeafe;
+    --report-surface: #eff6ff;
+
+    min-width: 0;
+    padding: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff 45%,
+        var(--report-surface) 100%
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: 0 3px 12px rgba(16, 33, 61, 0.03);
+
+    transition: 0.2s ease;
+}
+
+.report-stat-card.gray {
+    --report-accent: #475569;
+    --report-tint: #e5e7eb;
+    --report-surface: #f8fafc;
+}
+
+.report-stat-card.orange {
+    --report-accent: #c2410c;
+    --report-tint: #ffedd5;
+    --report-surface: #fff7ed;
+}
+
+.report-stat-card.purple {
+    --report-accent: #7c3aed;
+    --report-tint: #ede9fe;
+    --report-surface: #f5f3ff;
+}
+
+.report-stat-card:hover {
+    border-color: var(--report-accent);
+    box-shadow: 0 5px 16px rgba(37, 99, 235, 0.06);
+}
+
+.report-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 18px;
+
+    background: var(--report-tint);
+    color: var(--report-accent);
+
+    border-radius: 11px;
+}
+
+.report-stat-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+.report-stat-card > p {
+    margin-bottom: 10px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-stat-card > h3 {
+    margin-bottom: 9px;
+
+    color: var(--report-accent);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.report-stat-card > span {
+    display: block;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CHARTS
+========================================= */
+
+.report-chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+.report-chart-card {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.report-chart-container {
+    position: relative;
+
+    width: 100%;
+    height: 290px;
+    min-width: 0;
+
+    margin-top: 20px;
+}
+
+.report-chart-container canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.report-chart-fallback {
+    padding: 12px;
+
+    background: #f8fafc;
+    color: var(--muted);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* =========================================
+   REPORT SECTION CARDS
+========================================= */
+
+.recovery-report-card,
+.instructor-report-card,
+.payment-report-card,
+.detailed-report-card {
+    min-width: 0;
+    margin-bottom: 24px;
+}
+
+.report-view-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.report-view-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+.report-view-link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* =========================================
+   STANDBY RECOVERY PERFORMANCE
+========================================= */
+
+.recovery-report-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-top: 20px;
+    margin-bottom: 24px;
+}
+
+.recovery-report-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 20px 17px;
+
+    background: #f8fbff;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.recovery-report-item > span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.recovery-report-item > strong {
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+#reportSuccessfulRecovery {
+    color: #2563eb;
+}
+
+#reportExpiredVacancies {
+    color: #64748b;
+}
+
+#reportActiveVacancies {
+    color: #c2410c;
+}
+
+/* =========================================
+   RECOVERY SUCCESS RATE
+========================================= */
+
+.recovery-rate-section {
+    padding: 22px;
+
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.recovery-rate-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.recovery-rate-heading h4 {
+    margin-bottom: 7px;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.recovery-rate-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+#reportRecoveryRate {
+    color: var(--primary);
+    font-size: 29px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.recovery-rate-track {
+    width: 100%;
+    height: 12px;
+
+    background: #dbeafe;
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.recovery-rate-fill {
+    width: 0;
+    max-width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #60a5fa
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+.recovery-rate-note {
+    margin-top: 12px;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   REPORT TABLES
+========================================= */
+
+.instructor-report-table,
+.payment-report-table,
+.detailed-report-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.instructor-report-table {
+    min-width: 760px;
+}
+
+.payment-report-table {
+    min-width: 480px;
+}
+
+.detailed-report-table {
+    min-width: 800px;
+}
+
+.reports-page .appointments-table th {
+    padding: 14px 15px;
+
+    background: #f8fafc;
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.reports-page .appointments-table td {
+    padding: 17px 15px;
+
+    color: var(--text);
+
+    font-size: 12px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.reports-page .appointments-table tbody tr {
+    background: #f8fafc;
+}
+
+.reports-page .appointments-table td:first-child {
+    color: var(--navy);
+    font-weight: 700;
+    border-radius: 9px 0 0 9px;
+}
+
+.reports-page .appointments-table td:last-child {
+    border-radius: 0 9px 9px 0;
+}
+
+.instructor-report-table th:not(:first-child),
+.instructor-report-table td:not(:first-child) {
+    text-align: center;
+}
+
+.payment-report-table th:not(:first-child),
+.payment-report-table td:not(:first-child) {
+    text-align: right;
+}
+
+/* =========================================
+   APPOINTMENT STATUS ROWS
+========================================= */
+
+.reports-page .confirmed-row,
+.reports-page .confirmed-row td {
+    background: #dbeafe;
+}
+
+.reports-page .completed-row,
+.reports-page .completed-row td {
+    background: #e5e7eb;
+}
+
+.reports-page .urgent-row,
+.reports-page .urgent-row td {
+    background: #ffedd5;
+}
+
+.reports-page .canceled-row,
+.reports-page .canceled-row td {
+    background: #fef2f2;
+}
+
+.reports-page .rescheduled-row,
+.reports-page .rescheduled-row td {
+    background: #f5f3ff;
+}
+
+.reports-page .pending-row,
+.reports-page .pending-row td {
+    background: #fffbeb;
+}
+
+.reports-page .recovered-row,
+.reports-page .recovered-row td {
+    background: #dbeafe;
+}
+
+.reports-page .expired-row,
+.reports-page .expired-row td {
+    background: #e5e7eb;
+}
+
+/* =========================================
+   REPORT STATUS BADGES
+========================================= */
+
+.report-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 7px 11px;
+
+    background: #f1f5f9;
+    color: #475569;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.report-status-badge::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.report-status-badge.confirmed,
+.report-status-badge.recovered,
+.report-status-badge.paid {
+    background: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.report-status-badge.completed,
+.report-status-badge.expired {
+    background: #d1d5db;
+    color: #475569;
+}
+
+.report-status-badge.urgent {
+    background: #fed7aa;
+    color: #c2410c;
+}
+
+.report-status-badge.canceled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.report-status-badge.rescheduled {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.report-status-badge.pending,
+.report-status-badge.verification {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.report-status-badge.unpaid {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* =========================================
+   PAYMENT REPORT
+========================================= */
+
+.payment-report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-top: 20px;
+    margin-bottom: 26px;
+}
+
+.payment-report-item {
+    min-width: 0;
+    padding: 20px;
+
+    background: #f8fbff;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.payment-report-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    margin-bottom: 16px;
+
+    border-radius: 10px;
+}
+
+.payment-report-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.payment-report-icon.orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.payment-report-icon.gray {
+    background: #e5e7eb;
+    color: #475569;
+}
+
+.payment-report-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.payment-report-item > p {
+    margin-bottom: 12px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.payment-report-item > h3 {
+    color: var(--navy);
+    font-size: clamp(20px, 2vw, 27px);
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+#reportTotalPayments {
+    color: #2563eb;
+}
+
+#reportPendingPayments {
+    color: #c2410c;
+}
+
+#reportUnpaidPayments {
+    color: #475569;
+}
+
+.payment-breakdown {
+    margin-bottom: 22px;
+}
+
+.payment-breakdown > h4 {
+    margin-bottom: 15px;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================================
+   NO REFUND POLICY NOTICE
+========================================= */
+
+.report-policy-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 17px;
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+}
+
+.report-policy-notice > svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.report-policy-notice strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.report-policy-notice p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+#instructorReportEmpty,
+#detailedReportEmpty {
+    min-height: 180px;
+    padding: 25px 15px;
+}
+
+.reports-page .empty-state > svg {
+    width: 40px;
+    height: 40px;
+    color: #94a3b8;
+}
+
+/* =========================================
+   TABLE FOOTER AND PAGINATION
+========================================= */
+
+.report-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 18px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+}
+
+.report-table-footer > p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.report-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.report-pagination-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: #ffffff;
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.report-pagination-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.report-pagination-btn:not(:disabled):hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+#reportPageNumber {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TABLE SCROLLBAR
+========================================= */
+
+.reports-page .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #bfdbfe #f1f5f9;
+}
+
+.reports-page .table-wrapper::-webkit-scrollbar {
+    height: 7px;
+}
+
+.reports-page .table-wrapper::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.reports-page .table-wrapper::-webkit-scrollbar-thumb {
+    background: #bfdbfe;
+    border-radius: 10px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.reports-page [hidden] {
+    display: none !important;
+}
+
+.reports-page button:disabled,
+.reports-page select:disabled,
+.reports-page input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.reports-page button:focus-visible,
+.reports-page a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1250px) {
+
+    .report-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recovery-report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-stat-card {
+        padding: 18px;
+    }
+
+    .payment-report-item {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .report-statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .payment-report-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .report-chart-container {
+        height: 260px;
+    }
+
+    .report-stat-card > h3 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .report-filter-grid,
+    .report-date-range {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .report-filter-card .card-heading,
+    .recovery-report-card .card-heading,
+    .instructor-report-card .card-heading {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .report-export-btn {
+        width: 100%;
+    }
+
+    .report-filter-actions > button {
+        flex: 1;
+    }
+
+    .report-stat-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .report-stat-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 14px;
+    }
+
+    .report-stat-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .report-stat-card > p {
+        font-size: 11px;
+    }
+
+    .report-stat-card > h3 {
+        font-size: 27px;
+    }
+
+    .report-stat-card > span {
+        font-size: 10px;
+    }
+
+    .report-chart-container {
+        height: 230px;
+    }
+
+    .recovery-report-grid {
+        gap: 10px;
+    }
+
+    .recovery-report-item {
+        padding: 14px;
+    }
+
+    .recovery-report-item > strong {
+        font-size: 24px;
+    }
+
+    .recovery-rate-section {
+        padding: 15px;
+    }
+
+    #reportRecoveryRate {
+        font-size: 24px;
+    }
+
+    .recovery-rate-heading h4 {
+        font-size: 12px;
+    }
+
+    .report-policy-notice {
+        padding: 13px;
+    }
+
+    .report-table-footer {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .report-statistics-grid,
+    .recovery-report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-chart-container {
+        height: 200px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reports-page * {
+        transition: none !important;
+    }
+}

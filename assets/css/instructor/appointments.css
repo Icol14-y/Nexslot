@@ -1,0 +1,1076 @@
+
+/* NEXSLOT - INSTRUCTOR APPOINTMENTS */
+
+.instructor-appointments-page,
+#myAppointmentDetailsModal {
+    --ap-surface: var(--ins-surface, var(--white));
+    --ap-background: var(--ins-background, #f8fbff);
+    --ap-heading: var(--ins-heading, var(--navy));
+    --ap-text: var(--ins-text, var(--text));
+    --ap-muted: var(--ins-muted, var(--muted));
+    --ap-border: var(--ins-border, var(--border));
+    --ap-primary: var(--ins-primary, var(--primary));
+    --ap-blue-bg: #eff6ff;
+    --ap-blue-text: #2563eb;
+    --ap-blue-border: #bfdbfe;
+    --ap-orange-bg: #fff7ed;
+    --ap-orange-text: #c2410c;
+    --ap-orange-border: #fed7aa;
+    --ap-gray-bg: #f1f5f9;
+    --ap-gray-text: #475569;
+    --ap-gray-border: #e2e8f0;
+}
+
+.instructor-appointments-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Statistics */
+
+.instructor-appointment-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.instructor-appointment-statistics .instructor-stat-card {
+    min-width: 0;
+    padding: 22px;
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(16, 33, 61, 0.03);
+}
+
+.instructor-appointment-statistics .instructor-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.instructor-appointment-statistics .instructor-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+}
+
+.instructor-appointment-statistics .instructor-stat-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+.instructor-appointment-statistics .instructor-stat-period {
+    padding: 5px 9px;
+    background: var(--ap-background);
+    color: var(--ap-muted);
+    border: 1px solid var(--ap-border);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.instructor-appointment-statistics .instructor-stat-card p {
+    margin-bottom: 9px;
+    color: var(--ap-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.instructor-appointment-statistics .instructor-stat-card h3 {
+    margin-bottom: 10px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.instructor-appointment-statistics .instructor-stat-description {
+    color: var(--ap-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Confirmed statistics */
+
+.instructor-appointment-statistics .confirmed-card {
+    background: linear-gradient(
+        135deg, var(--ap-surface), var(--ap-blue-bg)
+    );
+    border-color: var(--ap-blue-border);
+}
+
+.instructor-appointment-statistics .confirmed-card .instructor-stat-icon {
+    background: var(--ap-blue-bg);
+    color: var(--ap-blue-text);
+}
+
+.instructor-appointment-statistics .confirmed-card h3 {
+    color: var(--ap-blue-text);
+}
+
+/* Urgent statistics */
+
+.instructor-appointment-statistics .urgent-card {
+    background: linear-gradient(
+        135deg, var(--ap-surface), var(--ap-orange-bg)
+    );
+    border-color: var(--ap-orange-border);
+}
+
+.instructor-appointment-statistics .urgent-card .instructor-stat-icon {
+    background: var(--ap-orange-bg);
+    color: var(--ap-orange-text);
+}
+
+.instructor-appointment-statistics .urgent-card h3 {
+    color: var(--ap-orange-text);
+}
+
+/* Completed statistics */
+
+.instructor-appointment-statistics .completed-card {
+    background: linear-gradient(
+        135deg, var(--ap-surface), var(--ap-gray-bg)
+    );
+    border-color: var(--ap-gray-border);
+}
+
+.instructor-appointment-statistics .completed-card .instructor-stat-icon {
+    background: var(--ap-gray-bg);
+    color: var(--ap-gray-text);
+}
+
+.instructor-appointment-statistics .completed-card h3 {
+    color: var(--ap-gray-text);
+}
+
+/* Urgent vacancy notice */
+
+.instructor-urgent-notice {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+    padding: 18px;
+    background: var(--ap-orange-bg);
+    border: 1px solid var(--ap-orange-border);
+    border-radius: 13px;
+}
+
+.urgent-notice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--ap-surface);
+    color: var(--ap-orange-text);
+    border-radius: 10px;
+}
+
+.urgent-notice-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.instructor-urgent-notice > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.instructor-urgent-notice h4 {
+    margin-bottom: 6px;
+    color: var(--ap-orange-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.instructor-urgent-notice p {
+    color: var(--ap-orange-text);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.instructor-urgent-notice .instructor-outline-btn {
+    background: var(--ap-surface);
+    color: var(--ap-orange-text);
+    border-color: var(--ap-orange-border);
+}
+
+/* Shared cards */
+
+.instructor-appointments-card,
+.instructor-status-guide,
+.instructor-history-shortcut {
+    min-width: 0;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border);
+    border-radius: 17px;
+    box-shadow: 0 4px 15px rgba(16, 33, 61, 0.03);
+}
+
+/* Appointment tabs */
+
+.instructor-appointment-tabs {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--ap-border);
+    overflow-x: auto;
+}
+
+.instructor-appointment-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px 5px 16px;
+    background: transparent;
+    color: var(--ap-muted);
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-appointment-tab:not(:disabled):hover {
+    color: var(--ap-primary);
+}
+
+.instructor-appointment-tab.active {
+    color: var(--ap-primary);
+    border-bottom-color: var(--ap-primary);
+}
+
+.instructor-appointment-tab span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 3px 6px;
+    background: var(--ap-blue-bg);
+    color: var(--ap-blue-text);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.instructor-appointment-tab[data-status="urgent"].active {
+    color: var(--ap-orange-text);
+    border-bottom-color: var(--ap-orange-text);
+}
+
+/* Search and filters */
+
+.instructor-appointment-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1.6fr)
+        repeat(3, minmax(120px, 1fr))
+        auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.instructor-appointments-page .instructor-search-wrapper {
+    position: relative;
+    min-width: 0;
+}
+
+.instructor-appointments-page .instructor-search-wrapper > svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    width: 17px;
+    height: 17px;
+    color: var(--ap-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.instructor-appointments-page .instructor-search-wrapper input {
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px 11px 39px;
+    background: var(--ap-surface);
+    color: var(--ap-text);
+    border: 1px solid var(--ap-border);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.instructor-appointments-page .instructor-search-wrapper input::placeholder {
+    color: var(--ap-muted);
+}
+
+.instructor-appointments-page .instructor-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.instructor-appointments-page .instructor-filter-group label {
+    color: var(--ap-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.instructor-appointments-page .instructor-filter-group select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    background: var(--ap-surface);
+    color: var(--ap-text);
+    border: 1px solid var(--ap-border);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.instructor-appointments-page .instructor-search-wrapper input:focus,
+.instructor-appointments-page .instructor-filter-group select:focus {
+    border-color: var(--ap-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+#resetMyAppointmentFilters {
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+/* Appointment table */
+
+.instructor-appointments-page .instructor-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.instructor-appointments-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.instructor-appointments-table th {
+    padding: 12px 14px;
+    color: var(--ap-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.instructor-appointments-table td {
+    padding: 15px 14px;
+    color: var(--ap-text);
+    font-size: 12px;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+.instructor-appointments-table td:first-child {
+    border-radius: 10px 0 0 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instructor-appointments-table td:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+.instructor-appointments-table td:nth-child(4),
+.instructor-appointments-table td:nth-child(5) {
+    white-space: nowrap;
+}
+
+/* Appointment row status colors */
+
+.instructor-layout .instructor-appointments-table .confirmed-row > td {
+    background: var(--ap-blue-bg);
+    border-top: 1px solid var(--ap-blue-border);
+    border-bottom: 1px solid var(--ap-blue-border);
+}
+
+.instructor-layout .instructor-appointments-table .urgent-row > td {
+    background: var(--ap-orange-bg);
+    border-top: 1px solid var(--ap-orange-border);
+    border-bottom: 1px solid var(--ap-orange-border);
+}
+
+.instructor-layout .instructor-appointments-table .completed-row > td {
+    background: var(--ap-gray-bg);
+    border-top: 1px solid var(--ap-gray-border);
+    border-bottom: 1px solid var(--ap-gray-border);
+}
+
+.instructor-appointments-table .confirmed-row > td:first-child {
+    border-left: 3px solid var(--ap-blue-text);
+}
+
+.instructor-appointments-table .urgent-row > td:first-child {
+    border-left: 3px solid var(--ap-orange-text);
+}
+
+.instructor-appointments-table .completed-row > td:first-child {
+    border-left: 3px solid var(--ap-gray-text);
+}
+
+/* Student information */
+
+.instructor-appointments-table .student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructor-appointments-table .student-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--ap-surface);
+    color: var(--ap-primary);
+    border: 1px solid var(--ap-border);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.instructor-appointments-table .student-info strong {
+    display: block;
+    color: var(--ap-heading);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.instructor-appointments-table .student-info small {
+    display: block;
+    margin-top: 3px;
+    color: var(--ap-muted);
+    font-size: 10px;
+}
+
+.instructor-appointments-table .urgent-row .student-avatar {
+    color: var(--ap-orange-text);
+    border-color: var(--ap-orange-border);
+}
+
+/* Status badges */
+
+.instructor-appointments-table .status-badge,
+#myAppointmentDetailsModal .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instructor-appointments-table .status-badge.confirmed,
+#myAppointmentDetailsModal .status-badge.confirmed {
+    background: var(--ap-blue-bg);
+    color: var(--ap-blue-text);
+    border-color: var(--ap-blue-border);
+}
+
+.instructor-appointments-table .status-badge.urgent,
+#myAppointmentDetailsModal .status-badge.urgent {
+    background: var(--ap-orange-bg);
+    color: var(--ap-orange-text);
+    border-color: var(--ap-orange-border);
+}
+
+.instructor-appointments-table .status-badge.completed,
+#myAppointmentDetailsModal .status-badge.completed {
+    background: var(--ap-gray-bg);
+    color: var(--ap-gray-text);
+    border-color: var(--ap-gray-border);
+}
+
+/* Table action */
+
+.instructor-appointments-table .table-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: var(--ap-surface);
+    color: var(--ap-primary);
+    border: 1px solid var(--ap-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-appointments-table .table-action svg {
+    width: 17px;
+    height: 17px;
+}
+
+.instructor-appointments-table .table-action:hover {
+    background: var(--ap-blue-bg);
+    border-color: var(--ap-primary);
+}
+
+/* Empty state */
+
+.instructor-appointment-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 240px;
+    padding: 30px;
+    text-align: center;
+}
+
+.instructor-appointment-empty > svg {
+    width: 45px;
+    height: 45px;
+    color: var(--ap-muted);
+    stroke-width: 1.5;
+}
+
+.instructor-appointment-empty h3 {
+    color: var(--ap-heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.instructor-appointment-empty p {
+    color: var(--ap-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Pagination */
+
+.instructor-appointments-page .instructor-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ap-border);
+}
+
+#myAppointmentRecordCount {
+    color: var(--ap-muted);
+    font-size: 12px;
+}
+
+.instructor-appointments-page .instructor-pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#myAppointmentPageNumber {
+    color: var(--ap-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.instructor-appointments-page .instructor-pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--ap-surface);
+    color: var(--ap-primary);
+    border: 1px solid var(--ap-border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.instructor-appointments-page .instructor-pagination-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.instructor-appointments-page .instructor-pagination-btn:not(:disabled):hover {
+    background: var(--ap-blue-bg);
+    border-color: var(--ap-primary);
+}
+
+/* Appointment status guide */
+
+.instructor-status-guide > h3 {
+    margin-bottom: 20px;
+    color: var(--ap-heading);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.instructor-status-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.status-guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid var(--ap-border);
+    border-radius: 12px;
+}
+
+.status-guide-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--ap-surface);
+    border-radius: 9px;
+}
+
+.status-guide-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.status-guide-item h4 {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-guide-item p {
+    color: var(--ap-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.status-guide-item.confirmed {
+    background: var(--ap-blue-bg);
+    color: var(--ap-blue-text);
+    border-color: var(--ap-blue-border);
+}
+
+.status-guide-item.urgent {
+    background: var(--ap-orange-bg);
+    color: var(--ap-orange-text);
+    border-color: var(--ap-orange-border);
+}
+
+.status-guide-item.completed {
+    background: var(--ap-gray-bg);
+    color: var(--ap-gray-text);
+    border-color: var(--ap-gray-border);
+}
+
+/* Appointment history shortcut */
+
+.instructor-history-shortcut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.instructor-history-shortcut .instructor-outline-btn {
+    flex-shrink: 0;
+}
+
+/* Appointment details modal */
+
+#myAppointmentDetailsModal {
+    width: min(680px, calc(100% - 32px));
+    background: var(--ap-surface);
+    color: var(--ap-text);
+}
+
+#myAppointmentDetailsModal .modal-header,
+#myAppointmentDetailsModal .modal-footer {
+    background: var(--ap-surface);
+    border-color: var(--ap-border);
+}
+
+#myAppointmentDetailsModal .modal-header h3 {
+    color: var(--ap-heading);
+}
+
+#myAppointmentDetailsModal .modal-header p {
+    color: var(--ap-muted);
+}
+
+/* Modal student summary */
+
+.appointment-student-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+    padding: 18px;
+    background: var(--ap-blue-bg);
+    border: 1px solid var(--ap-blue-border);
+    border-radius: 12px;
+}
+
+.appointment-student-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    background: var(--ap-surface);
+    color: var(--ap-blue-text);
+    border: 1px solid var(--ap-blue-border);
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.appointment-student-summary > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.appointment-student-summary h3 {
+    margin-bottom: 6px;
+    color: var(--ap-heading);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.appointment-student-summary p {
+    color: var(--ap-muted);
+    font-size: 11px;
+}
+
+.appointment-student-summary.urgent {
+    background: var(--ap-orange-bg);
+    border-color: var(--ap-orange-border);
+}
+
+.appointment-student-summary.completed {
+    background: var(--ap-gray-bg);
+    border-color: var(--ap-gray-border);
+}
+
+/* Appointment detail fields */
+
+.appointment-detail-section-title {
+    margin-top: 22px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    color: var(--ap-heading);
+    border-bottom: 1px solid var(--ap-border);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#myAppointmentDetailsModal .appointment-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#myAppointmentDetailsModal .detail-item {
+    min-width: 0;
+    padding: 13px;
+    background: var(--ap-background);
+    border: 1px solid var(--ap-border);
+    border-radius: 9px;
+}
+
+#myAppointmentDetailsModal .detail-item dt {
+    margin-bottom: 7px;
+    color: var(--ap-muted);
+    font-size: 11px;
+}
+
+#myAppointmentDetailsModal .detail-item dd {
+    margin: 0;
+    color: var(--ap-heading);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Standby recovery and vacancy information */
+
+.appointment-vacancy-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 17px;
+    background: var(--ap-orange-bg);
+    color: var(--ap-orange-text);
+    border: 1px solid var(--ap-orange-border);
+    border-radius: 11px;
+}
+
+.appointment-vacancy-information > svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.appointment-vacancy-information h4 {
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.appointment-vacancy-information p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Appointment notes */
+
+#myAppointmentDetailsModal .instructor-detail-notes {
+    margin-top: 22px;
+    padding: 16px;
+    background: var(--ap-background);
+    border: 1px solid var(--ap-border);
+    border-radius: 10px;
+}
+
+#myAppointmentDetailsModal .instructor-detail-notes h4 {
+    margin-bottom: 8px;
+    color: var(--ap-heading);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#myAppointmentDetailsModal .instructor-detail-notes p {
+    color: var(--ap-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .instructor-appointments-page,
+html[data-theme="dark"] #myAppointmentDetailsModal {
+    --ap-surface: #1e293b;
+    --ap-background: #0f172a;
+    --ap-heading: #f8fafc;
+    --ap-text: #e2e8f0;
+    --ap-muted: #94a3b8;
+    --ap-border: #334155;
+    --ap-primary: #60a5fa;
+    --ap-blue-bg: #172d50;
+    --ap-blue-text: #93c5fd;
+    --ap-blue-border: #294b7a;
+    --ap-orange-bg: #382719;
+    --ap-orange-text: #fdba74;
+    --ap-orange-border: #75451f;
+    --ap-gray-bg: #263449;
+    --ap-gray-text: #cbd5e1;
+    --ap-gray-border: #475569;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .instructor-appointment-statistics .instructor-stat-card,
+html[data-theme="dark"] .instructor-appointments-card,
+html[data-theme="dark"] .instructor-status-guide,
+html[data-theme="dark"] .instructor-history-shortcut {
+    box-shadow: none;
+}
+
+/* Accessibility */
+
+.instructor-appointments-page [hidden],
+#myAppointmentDetailsModal [hidden] {
+    display: none !important;
+}
+
+.instructor-appointments-page button:disabled,
+.instructor-appointments-page input:disabled,
+.instructor-appointments-page select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.instructor-appointments-page button:focus-visible,
+.instructor-appointments-page a:focus-visible,
+#myAppointmentDetailsModal button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1400px) {
+
+    .instructor-appointment-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .instructor-appointment-filters .instructor-search-wrapper {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .instructor-appointment-statistics {
+        gap: 14px;
+    }
+
+    .instructor-appointment-statistics .instructor-stat-card {
+        padding: 18px;
+    }
+
+    .instructor-status-guide-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .instructor-appointment-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-appointment-statistics .completed-card {
+        grid-column: 1 / -1;
+    }
+
+    .instructor-appointments-card,
+    .instructor-status-guide,
+    .instructor-history-shortcut {
+        padding: 18px;
+    }
+
+    .instructor-appointment-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-appointment-filters .instructor-search-wrapper {
+        grid-column: 1 / -1;
+    }
+
+    .instructor-urgent-notice {
+        flex-wrap: wrap;
+    }
+
+    .instructor-urgent-notice .instructor-outline-btn {
+        width: 100%;
+    }
+
+    .instructor-history-shortcut {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .instructor-history-shortcut .instructor-outline-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .instructor-appointment-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-appointment-statistics .instructor-stat-card {
+        padding: 18px;
+    }
+
+    .instructor-appointment-statistics .instructor-stat-card h3 {
+        font-size: 29px;
+    }
+
+    .instructor-appointment-tabs {
+        gap: 16px;
+    }
+
+    .instructor-appointment-tab {
+        font-size: 11px;
+    }
+
+    .instructor-appointment-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-appointment-filters .instructor-search-wrapper {
+        grid-column: auto;
+    }
+
+    #resetMyAppointmentFilters {
+        width: 100%;
+    }
+
+    .instructor-appointments-page .instructor-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #myAppointmentDetailsModal .appointment-details {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-student-summary {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .appointment-student-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 14px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instructor-appointments-page *,
+    #myAppointmentDetailsModal * {
+        transition: none !important;
+    }
+}
+
+

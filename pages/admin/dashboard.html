@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+    <!-- LUCIDE ICONS -->
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <script src="../../assets/js/admin/admin.js" defer></script>
+    <script src="../../assets/js/shared/auth.js" defer></script>
+    <script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+    <script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body class="admin-dashboard-page">
+
+    <div class="admin-layout">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- BRAND -->
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School Logo">
+
+                <div class="brand-text">
+
+                    <h1>Success</h1>
+
+                </div>
+
+            </a>
+
+            <!-- SIDEBAR NAVIGATION -->
+
+            <nav class="sidebar-nav"
+                 aria-label="Admin navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="dashboard.html"
+                   class="nav-item active"
+                   aria-current="page">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="appointments.html"
+                   class="nav-item">
+
+                    <i data-lucide="calendar-check"></i>
+
+                    <span>Appointments</span>
+
+                </a>
+
+                <a href="schedules.html"
+                   class="nav-item">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <a href="students.html"
+                   class="nav-item">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>Students</span>
+
+                </a>
+
+                <a href="instructors.html"
+                   class="nav-item">
+
+                    <i data-lucide="users"></i>
+
+                    <span>Instructors</span>
+
+                </a>
+
+                <a href="standby-recovery.html"
+                   class="nav-item">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    <span>Standby Recovery</span>
+
+                </a>
+
+                <a href="reports.html"
+                   class="nav-item">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+                </a>
+
+                <p>&copy; 2026 NexSlot</p>
+
+            </div>
+
+        </aside>
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <div class="main-content">
+
+            <!-- =====================================
+                 TOP NAVIGATION BAR
+            ====================================== -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+<div class="breadcrumb">
+
+    <strong>Dashboard</strong>
+
+</div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <!-- MESSAGES -->
+
+                    <a href="messages.html"
+                       class="topbar-icon"
+                       aria-label="Messages"
+                       title="Messages">
+
+                        <i data-lucide="mail"></i>
+
+                    </a>
+
+                    <!-- NOTIFICATIONS -->
+
+                    <a href="notifications.html"
+                       class="topbar-icon"
+                       aria-label="Notifications"
+                       title="Notifications">
+
+                        <i data-lucide="bell"></i>
+
+                    </a>
+
+
+                    <!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+        </div>
+
+
+</div>
+
+
+
+            </header>
+
+            <!-- =====================================
+                 DASHBOARD CONTENT
+            ====================================== -->
+
+            <main class="dashboard-content">
+
+
+                <!-- PROTOTYPE NOTICE -->
+
+                <div class="prototype-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+
+                        Dashboard preview. All statistics,
+                        schedules, and appointment records
+                        are sample data.
+
+                    </p>
+
+                </div>
+
+                <!-- =====================================
+     STATISTIC CARDS
+====================================== -->
+
+<section class="statistics-grid revised-statistics"
+         aria-label="Appointment statistics">
+
+    <!-- CONFIRMED APPOINTMENTS -->
+
+    <a href="appointments.html?status=confirmed"
+       class="stat-card confirmed-card">
+
+        <p class="stat-label">
+            Confirmed Appointments
+        </p>
+
+        <h3 class="stat-value" id="confirmedCount">
+            0
+        </h3>
+
+        <p class="stat-description">
+            Upcoming appointments
+        </p>
+
+    </a>
+
+    <!-- URGENT VACANCIES -->
+
+    <a href="standby-recovery.html"
+       class="stat-card urgent-card">
+
+        <p class="stat-label">
+            Urgent Vacancies
+        </p>
+
+        <h3 class="stat-value" id="urgentCount">
+            0
+        </h3>
+
+        <p class="stat-description">
+            Requires recovery
+        </p>
+
+    </a>
+
+    <!-- COMPLETED APPOINTMENTS -->
+
+    <a href="appointments.html?status=completed"
+       class="stat-card completed-card">
+
+        <p class="stat-label">
+            Completed Appointments
+        </p>
+
+        <h3 class="stat-value" id="completedCount">
+            0
+        </h3>
+
+        <p class="stat-description">
+            This month
+        </p>
+
+    </a>
+
+</section>
+
+                <!-- =====================================
+                     APPOINTMENT CALENDAR
+                ====================================== -->
+
+                <section class="dashboard-card calendar-card">
+
+    <!-- CALENDAR HEADING -->
+
+    <div class="card-heading">
+
+        <h3>Appointment Calendar</h3>
+
+        <button type="button"
+                class="calendar-today-btn"
+                id="todayBtn"
+                disabled>
+            Today
+        </button>
+
+    </div>
+
+    <!-- CALENDAR NAVIGATION -->
+
+    <div class="calendar-navigation">
+
+        <button type="button"
+                class="calendar-nav-btn"
+                id="prevMonth"
+                aria-label="Previous month"
+                disabled>
+
+            <i data-lucide="chevron-left"></i>
+
+        </button>
+
+        <h3 id="calendarMonthYear">
+            Month and Year
+        </h3>
+
+        <button type="button"
+                class="calendar-nav-btn"
+                id="nextMonth"
+                aria-label="Next month"
+                disabled>
+
+            <i data-lucide="chevron-right"></i>
+
+        </button>
+
+    </div>
+
+    <!-- CALENDAR WEEKDAYS -->
+
+    <div class="calendar-weekdays">
+
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+
+    </div>
+
+    <!-- CALENDAR DATES -->
+
+    <div class="calendar-days"
+         id="calendarDays"
+         aria-label="Calendar dates">
+    </div>
+
+    <!-- CALENDAR LEGEND -->
+
+    <div class="calendar-legend">
+
+        <div class="legend-item">
+
+            <span class="calendar-dot confirmed"></span>
+            <span>Confirmed</span>
+
+        </div>
+
+        <div class="legend-item">
+
+            <span class="calendar-dot urgent"></span>
+            <span>Urgent Vacancy</span>
+
+        </div>
+
+        <div class="legend-item">
+
+            <span class="calendar-dot completed"></span>
+            <span>Completed</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     STANDBY RECOVERY REMINDER
+====================================== -->
+
+<section class="recovery-reminder"
+         id="recoveryReminder"
+         aria-label="Standby Recovery reminder"
+         hidden>
+
+    <div class="recovery-reminder-content">
+
+        <i data-lucide="alert-circle"
+           aria-hidden="true"></i>
+
+        <p id="recoveryMessage" role="status">
+            Checking urgent vacancies...
+        </p>
+
+    </div>
+
+    <a href="standby-recovery.html"
+       class="recovery-link">
+
+        View Recovery
+
+        <i data-lucide="chevron-right"
+           aria-hidden="true"></i>
+
+    </a>
+
+</section>
+
+                <!-- =====================================
+                     APPOINTMENT SCHEDULE
+                ====================================== -->
+<section class="dashboard-card appointments-card">
+
+    <!-- APPOINTMENT HEADING -->
+
+    <div class="card-heading">
+
+        <div>
+
+            <h3 id="appointmentHeading">
+                Today's Appointments
+            </h3>
+
+            <p id="selectedDate">
+                Current Date
+            </p>
+
+        </div>
+
+        <a href="appointments.html"
+           class="view-all-link">
+            View All
+        </a>
+
+    </div>
+
+    <!-- APPOINTMENT FILTERS -->
+
+    <div class="appointment-filters"
+         aria-label="Filter appointment status">
+
+        <button type="button"
+                class="filter-btn active"
+                data-filter="all"
+                aria-pressed="true"
+                disabled>
+            All
+        </button>
+
+        <button type="button"
+                class="filter-btn"
+                data-filter="confirmed"
+                aria-pressed="false"
+                disabled>
+            Confirmed
+        </button>
+
+        <button type="button"
+                class="filter-btn"
+                data-filter="urgent"
+                aria-pressed="false"
+                disabled>
+            Urgent
+        </button>
+
+        <button type="button"
+                class="filter-btn"
+                data-filter="completed"
+                aria-pressed="false"
+                disabled>
+            Completed
+        </button>
+
+    </div>
+
+    <!-- APPOINTMENT TABLE -->
+
+    <div class="table-wrapper">
+
+        <table class="appointments-table">
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Course</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="appointmentTableBody">
+                <!-- Generated by admin.js -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state"
+         id="appointmentEmptyState"
+         hidden>
+
+        <h3>No Appointments Found</h3>
+
+        <p>
+            No matching appointments for this date.
+        </p>
+
+    </div>
+
+    <!-- TABLE FOOTER -->
+
+    <div class="table-footer">
+
+        <p id="appointmentCount"
+           role="status">
+            Loading appointments...
+        </p>
+
+    </div>
+
+</section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         APPOINTMENT DETAILS MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal"
+            id="appointmentModal"
+            aria-labelledby="modalTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="modalTitle">
+                    Appointment Details
+                </h3>
+
+                <p>View appointment information.</p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeAppointmentModal"
+                    aria-label="Close appointment details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Reference Number</dt>
+
+                    <dd id="detailReference">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Student Name</dt>
+
+                    <dd id="detailStudent">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Student Type</dt>
+
+                    <dd id="detailStudentType">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Driving Course</dt>
+
+                    <dd id="detailCourse">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Assigned Instructor</dt>
+
+                    <dd id="detailInstructor">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Appointment Date</dt>
+
+                    <dd id="detailDate">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Appointment Time</dt>
+
+                    <dd id="detailTime">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Payment Method</dt>
+
+                    <dd id="detailPaymentMethod">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Payment Status</dt>
+
+                    <dd id="detailPaymentStatus">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Appointment Status</dt>
+
+                    <dd id="detailStatus">—</dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="modal-done-btn"
+                    id="modalDoneBtn">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

@@ -1,0 +1,1082 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/reports.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"
+        defer></script>
+
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/reports.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School Logo">
+
+                <div class="brand-text">
+                    <h1>Success</h1>
+                </div>
+
+            </a>
+
+            <nav class="sidebar-nav"
+                 aria-label="Admin navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="dashboard.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="appointments.html" class="nav-item">
+                    <i data-lucide="calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+
+                <a href="schedules.html" class="nav-item">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Schedules</span>
+                </a>
+
+                <a href="students.html" class="nav-item">
+                    <i data-lucide="graduation-cap"></i>
+                    <span>Students</span>
+                </a>
+
+                <a href="instructors.html" class="nav-item">
+                    <i data-lucide="users"></i>
+                    <span>Instructors</span>
+                </a>
+
+                <a href="standby-recovery.html" class="nav-item">
+                    <i data-lucide="refresh-cw"></i>
+                    <span>Standby Recovery</span>
+                </a>
+
+                <a href="reports.html"
+                   class="nav-item active"
+                   aria-current="page">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Reports</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a href="../login.html"
+                    class="nav-item logout-link"
+                    data-logout>
+
+                        <i data-lucide="log-out"></i>
+
+                        <span>Log Out</span>
+
+                </a>
+
+                <p>&copy; 2026 NexSlot</p>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+<div class="breadcrumb">
+
+    <strong>Reports</strong>
+
+</div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <a href="messages.html"
+                       class="topbar-icon"
+                       aria-label="Messages">
+
+                        <i data-lucide="mail"></i>
+
+                    </a>
+
+                    <a href="notifications.html"
+                       class="topbar-icon"
+                       aria-label="Notifications">
+
+                        <i data-lucide="bell"></i>
+
+                    </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+                </div>
+
+            </header>
+
+            <!-- MAIN CONTENT -->
+
+            <main class="dashboard-content reports-page">
+
+                <!-- PROTOTYPE NOTICE -->
+
+                <div class="prototype-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Reports preview. All statistics, charts,
+                        and financial records use sample data.
+                    </p>
+
+                </div>
+
+                <!-- REPORT FILTERS -->
+
+                <section class="dashboard-card report-filter-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Report Filters</h3>
+
+                            <p>
+                                Select a reporting period and report type.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="report-export-btn"
+                                id="exportReportBtn"
+                                disabled>
+
+                            <i data-lucide="download"></i>
+                            Export CSV
+
+                        </button>
+
+                    </div>
+
+                    <div class="report-filter-grid">
+
+                        <div class="report-form-group">
+
+                            <label for="reportPeriod">
+                                Reporting Period
+                            </label>
+
+                            <select id="reportPeriod" disabled>
+
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+
+                                <option value="month" selected>
+                                    This Month
+                                </option>
+
+                                <option value="year">This Year</option>
+                                <option value="all">All Time</option>
+                                <option value="custom">Custom Date Range</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="report-form-group">
+
+                            <label for="reportType">
+                                Report Type
+                            </label>
+
+                            <select id="reportType" disabled>
+
+                                <option value="overview">Overview</option>
+                                <option value="appointments">Appointments</option>
+                                <option value="cancellations">Cancellations</option>
+                                <option value="rescheduling">Rescheduling</option>
+                                <option value="instructors">Instructors</option>
+                                <option value="recovery">Standby Recovery</option>
+                                <option value="payments">Payments</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CUSTOM DATE RANGE -->
+
+                    <div class="report-date-range"
+                         id="customDateRange"
+                         hidden>
+
+                        <div class="report-form-group">
+
+                            <label for="reportStartDate">
+                                Start Date
+                            </label>
+
+                            <input type="date"
+                                   id="reportStartDate"
+                                   disabled>
+
+                        </div>
+
+                        <div class="report-form-group">
+
+                            <label for="reportEndDate">
+                                End Date
+                            </label>
+
+                            <input type="date"
+                                   id="reportEndDate"
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                    <div class="report-filter-actions">
+
+                        <button type="button"
+                                class="report-reset-btn"
+                                id="resetReportFilters"
+                                disabled>
+
+                            <i data-lucide="rotate-ccw"></i>
+                            Reset
+
+                        </button>
+
+                        <button type="button"
+                                class="report-apply-btn"
+                                id="applyReportFilters"
+                                disabled>
+
+                            <i data-lucide="filter"></i>
+                            Apply Filters
+
+                        </button>
+
+                    </div>
+
+                    <p class="report-filter-message"
+                       id="reportFilterMessage"
+                       role="status"
+                       hidden>
+                    </p>
+
+                </section>
+
+                <!-- REPORT SUMMARY -->
+
+                <section class="report-summary-section">
+
+                    <div class="report-section-heading">
+
+                        <div>
+
+                            <h3>Report Overview</h3>
+
+                            <p id="reportPeriodLabel">
+                                This Month
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="report-statistics-grid">
+
+                        <!-- TOTAL APPOINTMENTS -->
+
+                        <article class="report-stat-card blue">
+
+                            <div class="report-stat-icon">
+                                <i data-lucide="calendar-days"></i>
+                            </div>
+
+                            <p>Total Appointments</p>
+
+                            <h3 id="reportTotalAppointments">0</h3>
+
+                            <span>Recorded appointments</span>
+
+                        </article>
+
+                        <!-- CONFIRMED -->
+
+                        <article class="report-stat-card blue">
+
+                            <div class="report-stat-icon">
+                                <i data-lucide="calendar-check"></i>
+                            </div>
+
+                            <p>Confirmed</p>
+
+                            <h3 id="reportConfirmedCount">0</h3>
+
+                            <span>Confirmed appointments</span>
+
+                        </article>
+
+                        <!-- COMPLETED -->
+
+                        <article class="report-stat-card gray">
+
+                            <div class="report-stat-icon">
+                                <i data-lucide="circle-check"></i>
+                            </div>
+
+                            <p>Completed</p>
+
+                            <h3 id="reportCompletedCount">0</h3>
+
+                            <span>Finished appointments</span>
+
+                        </article>
+
+                        <!-- CANCELED -->
+
+                        <article class="report-stat-card orange">
+
+                            <div class="report-stat-icon">
+                                <i data-lucide="calendar-x"></i>
+                            </div>
+
+                            <p>Canceled</p>
+
+                            <h3 id="reportCanceledCount">0</h3>
+
+                            <span>Student cancellations</span>
+
+                        </article>
+
+                        <!-- RESCHEDULED -->
+
+                        <article class="report-stat-card purple">
+
+                            <div class="report-stat-icon">
+                                <i data-lucide="calendar-clock"></i>
+                            </div>
+
+                            <p>Rescheduled</p>
+
+                            <h3 id="reportRescheduledCount">0</h3>
+
+                            <span>Appointments moved</span>
+
+                        </article>
+
+                        <!-- RECOVERED -->
+
+                        <article class="report-stat-card blue">
+
+                            <div class="report-stat-icon">
+                                <i data-lucide="refresh-cw"></i>
+                            </div>
+
+                            <p>Recovered Appointments</p>
+
+                            <h3 id="reportRecoveredCount">0</h3>
+
+                            <span>Successful standby recovery</span>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- APPOINTMENT CHARTS -->
+
+                <section class="report-chart-grid">
+
+                    <article class="dashboard-card report-chart-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h3>Appointment Trends</h3>
+
+                                <p>
+                                    Appointment activity over the
+                                    selected reporting period.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="report-chart-container">
+
+                            <canvas id="appointmentTrendChart"
+                                    role="img"
+                                    aria-label="Appointment activity chart">
+                            </canvas>
+
+                        </div>
+
+                        <p class="report-chart-fallback"
+                           id="appointmentTrendFallback">
+
+                            Appointment chart preview.
+
+                        </p>
+
+                    </article>
+
+                    <article class="dashboard-card report-chart-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h3>Appointment Status</h3>
+
+                                <p>
+                                    Distribution of appointment records.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="report-chart-container">
+
+                            <canvas id="appointmentStatusChart"
+                                    role="img"
+                                    aria-label="Appointment status distribution">
+                            </canvas>
+
+                        </div>
+
+                        <p class="report-chart-fallback"
+                           id="appointmentStatusFallback">
+
+                            Appointment status chart preview.
+
+                        </p>
+
+                    </article>
+
+                </section>
+
+                <!-- STANDBY RECOVERY PERFORMANCE -->
+
+                <section class="dashboard-card recovery-report-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Standby Recovery Performance</h3>
+
+                            <p>
+                                Measure how effectively vacant
+                                schedules are recovered.
+                            </p>
+
+                        </div>
+
+                        <a href="standby-recovery.html"
+                           class="report-view-link">
+
+                            View Recovery
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="recovery-report-grid">
+
+                        <div class="recovery-report-item">
+
+                            <span>Total Eligible Vacancies</span>
+
+                            <strong id="reportTotalVacancies">0</strong>
+
+                        </div>
+
+                        <div class="recovery-report-item">
+
+                            <span>Successfully Recovered</span>
+
+                            <strong id="reportSuccessfulRecovery">0</strong>
+
+                        </div>
+
+                        <div class="recovery-report-item">
+
+                            <span>Expired Vacancies</span>
+
+                            <strong id="reportExpiredVacancies">0</strong>
+
+                        </div>
+
+                        <div class="recovery-report-item">
+
+                            <span>Active Vacancies</span>
+
+                            <strong id="reportActiveVacancies">0</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="recovery-rate-section">
+
+                        <div class="recovery-rate-heading">
+
+                            <div>
+
+                                <h4>Recovery Success Rate</h4>
+
+                                <p>
+                                    Recovered schedules divided by
+                                    resolved eligible vacancies.
+                                </p>
+
+                            </div>
+
+                            <strong id="reportRecoveryRate">
+                                N/A
+                            </strong>
+
+                        </div>
+
+                        <div class="recovery-rate-track"
+                             id="recoveryRateTrack"
+                             role="progressbar"
+                             aria-label="Recovery success rate"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuetext="No resolved vacancies">
+
+                            <div class="recovery-rate-fill"
+                                 id="recoveryRateFill"
+                                 style="width: 0%">
+                            </div>
+
+                        </div>
+
+                        <p class="recovery-rate-note">
+                            Active vacancies are excluded from
+                            the success rate until resolved.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- INSTRUCTOR PERFORMANCE -->
+
+                <section class="dashboard-card instructor-report-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Instructor Performance</h3>
+
+                            <p>
+                                Appointment activity per instructor.
+                            </p>
+
+                        </div>
+
+                        <a href="instructors.html"
+                           class="report-view-link">
+
+                            View Instructors
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table instructor-report-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Instructor</th>
+                                    <th scope="col">Assigned</th>
+                                    <th scope="col">Confirmed</th>
+                                    <th scope="col">Completed</th>
+                                    <th scope="col">Canceled</th>
+                                    <th scope="col">Rescheduled</th>
+                                    <th scope="col">Recovered</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="instructorReportBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="instructorReportEmpty">
+
+                        <i data-lucide="chart-no-axes-column"></i>
+
+                        <h3>No Report Records</h3>
+
+                        <p>Instructor records will appear here.</p>
+
+                    </div>
+
+                </section>
+
+                <!-- PAYMENT REPORT -->
+
+                <section class="dashboard-card payment-report-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Payment Overview</h3>
+
+                            <p>
+                                Monitor recorded appointment payments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="payment-report-grid">
+
+                        <article class="payment-report-item">
+
+                            <div class="payment-report-icon blue">
+                                <i data-lucide="wallet"></i>
+                            </div>
+
+                            <p>Total Recorded Payments</p>
+
+                            <h3 id="reportTotalPayments">
+                                ₱0.00
+                            </h3>
+
+                        </article>
+
+                        <article class="payment-report-item">
+
+                            <div class="payment-report-icon orange">
+                                <i data-lucide="clock"></i>
+                            </div>
+
+                            <p>Pending Verification</p>
+
+                            <h3 id="reportPendingPayments">
+                                ₱0.00
+                            </h3>
+
+                        </article>
+
+                        <article class="payment-report-item">
+
+                            <div class="payment-report-icon gray">
+                                <i data-lucide="receipt"></i>
+                            </div>
+
+                            <p>Unpaid Active Appointments</p>
+
+                            <h3 id="reportUnpaidPayments">
+                                ₱0.00
+                            </h3>
+
+                        </article>
+
+                    </div>
+
+                    <div class="payment-breakdown">
+
+                        <h4>Payment Method Breakdown</h4>
+
+                        <div class="table-wrapper">
+
+                            <table class="appointments-table payment-report-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th scope="col">Payment Method</th>
+                                        <th scope="col">Paid Transactions</th>
+                                        <th scope="col">Recorded Amount</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="paymentReportBody">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <div class="report-policy-notice">
+
+                        <i data-lucide="shield-check"></i>
+
+                        <div>
+
+                            <strong>No Refund Policy</strong>
+
+                            <p>
+                                Payments already made for canceled
+                                appointments remain in payment records.
+                                Rescheduling must not duplicate the
+                                original payment transaction.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- DETAILED REPORT RECORDS -->
+
+                <section class="dashboard-card detailed-report-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3 id="detailedReportTitle">
+                                Detailed Appointment Report
+                            </h3>
+
+                            <p id="detailedReportSummary">
+                                Records for the selected reporting period.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table detailed-report-table">
+
+                            <thead id="detailedReportHead">
+
+                                <tr>
+
+                                    <th scope="col">Reference No.</th>
+                                    <th scope="col">Student</th>
+                                    <th scope="col">Course</th>
+                                    <th scope="col">Instructor</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Status</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="detailedReportBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="detailedReportEmpty">
+
+                        <i data-lucide="file-chart-column"></i>
+
+                        <h3>No Report Data</h3>
+
+                        <p>
+                            No records are available for the
+                            selected reporting period.
+                        </p>
+
+                    </div>
+
+                    <div class="report-table-footer">
+
+                        <p id="detailedReportCount"
+                           role="status">
+
+                            Showing 0 records
+
+                        </p>
+
+                        <div class="report-pagination">
+
+                            <button type="button"
+                                    class="report-pagination-btn"
+                                    id="reportPreviousPage"
+                                    aria-label="Previous page"
+                                    disabled>
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </button>
+
+                            <span id="reportPageNumber">
+                                1 / 1
+                            </span>
+
+                            <button type="button"
+                                    class="report-pagination-btn"
+                                    id="reportNextPage"
+                                    aria-label="Next page"
+                                    disabled>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <p>
+                        &copy; 2026 NexSlot |
+                        Success Driving School
+                    </p>
+
+   
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

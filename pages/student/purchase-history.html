@@ -1,0 +1,1122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Purchase History | NexSlot</title>
+
+    <!-- STYLESHEETS -->
+
+    <link rel="stylesheet"
+          href="../../assets/css/admin/admin.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/student/purchase-history.css">
+
+    <link rel="stylesheet"
+          href="../../assets/css/shared/session-timeout.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+    <script src="../../assets/js/shared/auth.js"
+            defer></script>
+
+    <script src="../../assets/js/shared/profile-dropdown.js"
+            defer></script>
+
+    <script src="../../assets/js/student/purchase-history.js"
+            defer></script>
+
+    <script src="../../assets/js/shared/session-timeout.js"
+            defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout student-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School">
+
+            <div class="brand-text">
+
+                <h1>Success</h1>
+
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="my-appointment.html"
+               class="nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>My Appointment</span>
+
+            </a>
+
+            <a href="feedback-support.html"
+               class="nav-item">
+
+                <i data-lucide="message-circle-question"></i>
+
+                <span>Feedback and Support</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+               class="nav-item logout-link"
+               data-logout>
+
+                <i data-lucide="log-out"></i>
+
+                <span>Log Out</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden></div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Purchase History</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <!-- MESSAGES -->
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages"
+                   title="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <!-- NOTIFICATIONS -->
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications"
+                   title="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="student-notification-badge"
+                          id="studentNotificationBadge"
+                          hidden></span>
+
+                </a>
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="profile-menu"
+                     data-profile-menu>
+
+                    <div class="profile-button">
+
+                        <div class="profile-avatar-wrapper">
+
+                            <div class="profile-avatar">
+
+                                <i data-lucide="user-round"></i>
+
+                            </div>
+
+                            <button type="button"
+                                    class="profile-dropdown-toggle"
+                                    aria-label="Open profile dropdown"
+                                    aria-expanded="false"
+                                    aria-controls="profileDropdown">
+
+                                <i data-lucide="chevron-down"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="profile-info">
+
+                            <strong data-auth-name>
+                                Loading...
+                            </strong>
+
+                            <span data-auth-role>
+                                Student
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-dropdown"
+                         id="profileDropdown"
+                         hidden>
+
+                        <a href="profile.html"
+                           class="profile-dropdown-item">
+
+                            <i data-lucide="user-round"></i>
+
+                            <span>Your Account</span>
+
+                        </a>
+
+                        <a href="settings.html"
+                           class="profile-dropdown-item">
+
+                            <i data-lucide="settings"></i>
+
+                            <span>Settings</span>
+
+                        </a>
+
+                        <button type="button"
+                                class="profile-dropdown-item"
+                                data-theme-toggle
+                                aria-expanded="false"
+                                aria-controls="profileThemeOptions">
+
+                            <i data-lucide="sun-moon"></i>
+
+                            <span>Theme</span>
+
+                            <i data-lucide="chevron-right"
+                               class="profile-theme-arrow"></i>
+
+                        </button>
+
+                        <div class="profile-theme-options"
+                             id="profileThemeOptions"
+                             hidden>
+
+                            <button type="button"
+                                    class="profile-theme-option"
+                                    data-theme-value="light">
+
+                                <i data-lucide="sun"></i>
+
+                                <span>Light</span>
+
+                            </button>
+
+                            <button type="button"
+                                    class="profile-theme-option"
+                                    data-theme-value="dark">
+
+                                <i data-lucide="moon"></i>
+
+                                <span>Dark</span>
+
+                            </button>
+
+                            <button type="button"
+                                    class="profile-theme-option"
+                                    data-theme-value="system">
+
+                                <i data-lucide="monitor"></i>
+
+                                <span>System Default</span>
+
+                            </button>
+
+                        </div>
+
+                        <a href="feedback-support.html"
+                           class="profile-dropdown-item">
+
+                            <i data-lucide="circle-help"></i>
+
+                            <span>Help and Feedback</span>
+
+                        </a>
+
+                        <a href="purchase-history.html"
+                           class="profile-dropdown-item"
+                           aria-current="page">
+
+                            <i data-lucide="receipt"></i>
+
+                            <span>Purchase History</span>
+
+                        </a>
+
+                        <button type="button"
+                                class="profile-dropdown-item profile-dropdown-logout"
+                                data-logout>
+
+                            <i data-lucide="log-out"></i>
+
+                            <span>Log Out</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             PURCHASE HISTORY PAGE
+        ====================================== -->
+
+        <main class="dashboard-content student-purchase-page">
+
+            <!-- PAGE HEADING -->
+
+            <section class="page-heading">
+
+                <div>
+
+                    <p class="page-label">PAYMENTS</p>
+
+                    <h2>Purchase History</h2>
+
+                    <p class="page-description">
+
+                        View your driving course payments
+                        and transaction records.
+
+                    </p>
+
+                </div>
+
+                <div class="current-date">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span id="currentDate">--</span>
+
+                </div>
+
+            </section>
+
+            <!-- PREVIEW NOTICE -->
+
+            <div class="purchase-preview-notice">
+
+                <i data-lucide="info"></i>
+
+                <span>
+
+                    Preview mode. Payment records and
+                    receipts are for demonstration only.
+
+                </span>
+
+            </div>
+
+            <!-- =====================================
+                 PAYMENT SUMMARY
+            ====================================== -->
+
+            <section class="purchase-statistics"
+                     aria-label="Payment summary">
+
+                <!-- TOTAL PAID -->
+
+                <article class="purchase-stat-card">
+
+                    <div class="purchase-stat-icon paid">
+
+                        <i data-lucide="wallet"></i>
+
+                    </div>
+
+                    <div class="purchase-stat-content">
+
+                        <p>Total Paid</p>
+
+                        <h3 id="totalPaidAmount">
+                            ₱0.00
+                        </h3>
+
+                        <span>Successful payments</span>
+
+                    </div>
+
+                </article>
+
+                <!-- TOTAL TRANSACTIONS -->
+
+                <article class="purchase-stat-card">
+
+                    <div class="purchase-stat-icon transactions">
+
+                        <i data-lucide="receipt"></i>
+
+                    </div>
+
+                    <div class="purchase-stat-content">
+
+                        <p>Transactions</p>
+
+                        <h3 id="totalPurchaseTransactions">
+                            0
+                        </h3>
+
+                        <span>All payment records</span>
+
+                    </div>
+
+                </article>
+
+                <!-- PENDING PAYMENTS -->
+
+                <article class="purchase-stat-card">
+
+                    <div class="purchase-stat-icon pending">
+
+                        <i data-lucide="clock"></i>
+
+                    </div>
+
+                    <div class="purchase-stat-content">
+
+                        <p>Pending Payment</p>
+
+                        <h3 id="pendingPurchaseAmount">
+                            ₱0.00
+                        </h3>
+
+                        <span>Awaiting verification</span>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- =====================================
+                 TRANSACTION HISTORY
+            ====================================== -->
+
+            <section class="dashboard-card purchase-history-card">
+
+                <div class="purchase-card-header">
+
+                    <div>
+
+                        <h3>Transaction History</h3>
+
+                        <p>
+
+                            Review your previous and
+                            pending course payments.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+
+                <div class="purchase-filters">
+
+                    <div class="purchase-search-field">
+
+                        <label for="purchaseSearch">
+                            Search
+                        </label>
+
+                        <div class="purchase-search-input">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="purchaseSearch"
+                                   placeholder="Search transactions..."
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                    <div class="purchase-filter-field">
+
+                        <label for="purchaseStatusFilter">
+                            Payment Status
+                        </label>
+
+                        <select id="purchaseStatusFilter"
+                                disabled>
+
+                            <option value="all">
+                                All Status
+                            </option>
+
+                            <option value="paid">
+                                Paid
+                            </option>
+
+                            <option value="pending">
+                                Pending
+                            </option>
+
+                            <option value="failed">
+                                Failed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="purchase-filter-field">
+
+                        <label for="purchaseDateFilter">
+                            Date
+                        </label>
+
+                        <select id="purchaseDateFilter"
+                                disabled>
+
+                            <option value="all">
+                                All Dates
+                            </option>
+
+                            <option value="month">
+                                This Month
+                            </option>
+
+                            <option value="last-month">
+                                Last Month
+                            </option>
+
+                            <option value="year">
+                                This Year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="button"
+                            class="purchase-outline-btn"
+                            id="resetPurchaseFilters"
+                            disabled>
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+                <!-- TRANSACTION TABLE -->
+
+                <div class="purchase-table-wrapper">
+
+                    <table class="purchase-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    Reference
+                                </th>
+
+                                <th scope="col">
+                                    Driving Course
+                                </th>
+
+                                <th scope="col">
+                                    Payment Date
+                                </th>
+
+                                <th scope="col">
+                                    Payment Method
+                                </th>
+
+                                <th scope="col">
+                                    Amount
+                                </th>
+
+                                <th scope="col">
+                                    Status
+                                </th>
+
+                                <th scope="col">
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="purchaseHistoryBody">
+
+                            <!-- Generated by JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+
+                <div class="purchase-empty-state"
+                     id="purchaseEmptyState">
+
+                    <div class="purchase-empty-icon">
+
+                        <i data-lucide="receipt"></i>
+
+                    </div>
+
+                    <h3>No Transactions Found</h3>
+
+                    <p>
+
+                        Your driving course payments
+                        will appear here.
+
+                    </p>
+
+                </div>
+
+                <!-- PAGINATION -->
+
+                <div class="purchase-pagination">
+
+                    <p id="purchaseRecordCount">
+                        Showing 0 transactions
+                    </p>
+
+                    <div class="purchase-pagination-controls">
+
+                        <button type="button"
+                                id="purchasePreviousPage"
+                                aria-label="Previous page"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <span id="purchasePageNumber">
+                            Page 1 of 1
+                        </span>
+
+                        <button type="button"
+                                id="purchaseNextPage"
+                                aria-label="Next page"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 PAYMENT POLICY
+            ====================================== -->
+
+            <section class="purchase-policy-notice">
+
+                <i data-lucide="info"></i>
+
+                <div>
+
+                    <h4>Payment Policy</h4>
+
+                    <p>
+
+                        Payments for booked appointments
+                        are non-refundable under the school's
+                        booking policy, subject to applicable law.
+
+                        For payment verification or
+                        transaction-related concerns,
+                        please contact the driving school.
+
+                    </p>
+
+                    <a href="feedback-support.html"
+                       class="purchase-support-link">
+
+                        Contact Feedback and Support
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+
+                </p>
+
+                <p>Student Portal</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     TRANSACTION DETAILS MODAL
+====================================== -->
+
+<dialog class="appointment-modal purchase-details-modal"
+        id="purchaseDetailsModal"
+        aria-labelledby="purchaseDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="purchaseDetailsTitle">
+                Transaction Details
+            </h3>
+
+            <p>
+                Review your payment information.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closePurchaseDetails"
+                aria-label="Close transaction details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <!-- PAYMENT SUMMARY -->
+
+        <div class="purchase-detail-summary">
+
+            <div class="purchase-detail-icon">
+
+                <i data-lucide="receipt"></i>
+
+            </div>
+
+            <div>
+
+                <span>Payment Amount</span>
+
+                <h3 id="purchaseDetailAmount">
+                    ₱0.00
+                </h3>
+
+            </div>
+
+            <span class="purchase-status"
+                  id="purchaseDetailStatus">
+
+                --
+
+            </span>
+
+        </div>
+
+        <!-- PAYMENT INFORMATION -->
+
+        <dl class="purchase-detail-grid">
+
+            <div>
+
+                <dt>Payment Reference</dt>
+
+                <dd id="purchaseDetailReference">
+                    --
+                </dd>
+
+            </div>
+
+            <div>
+
+                <dt>Appointment Reference</dt>
+
+                <dd id="purchaseDetailAppointment">
+                    --
+                </dd>
+
+            </div>
+
+            <div>
+
+                <dt>Driving Course</dt>
+
+                <dd id="purchaseDetailCourse">
+                    --
+                </dd>
+
+            </div>
+
+            <div>
+
+                <dt>Vehicle Category</dt>
+
+                <dd id="purchaseDetailVehicle">
+                    --
+                </dd>
+
+            </div>
+
+            <div>
+
+                <dt>Training Duration</dt>
+
+                <dd id="purchaseDetailDuration">
+                    --
+                </dd>
+
+            </div>
+
+            <div>
+
+                <dt>Payment Method</dt>
+
+                <dd id="purchaseDetailMethod">
+                    --
+                </dd>
+
+            </div>
+
+            <div>
+
+                <dt>Payment Date</dt>
+
+                <dd id="purchaseDetailDate">
+                    --
+                </dd>
+
+            </div>
+
+            <div>
+
+                <dt>Transaction Reference</dt>
+
+                <dd id="purchaseDetailTransaction">
+                    --
+                </dd>
+
+            </div>
+
+        </dl>
+
+        <!-- PAYMENT REMARKS -->
+
+        <div class="purchase-detail-remarks">
+
+            <h4>Payment Remarks</h4>
+
+            <p id="purchaseDetailRemarks">
+                --
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer purchase-modal-footer">
+
+        <button type="button"
+                class="purchase-outline-btn"
+                id="viewPurchaseReceipt"
+                disabled>
+
+            <i data-lucide="receipt-text"></i>
+
+            View Receipt
+
+        </button>
+
+        <button type="button"
+                class="purchase-primary-btn"
+                id="purchaseDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- =====================================
+     PAYMENT RECEIPT MODAL
+====================================== -->
+
+<dialog class="appointment-modal purchase-receipt-modal"
+        id="purchaseReceiptModal"
+        aria-labelledby="purchaseReceiptTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="purchaseReceiptTitle">
+                Payment Receipt Preview
+            </h3>
+
+            <p>Sample transaction receipt.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closePurchaseReceipt"
+                aria-label="Close receipt">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <div class="purchase-receipt"
+             id="purchaseReceiptContent">
+
+            <div class="purchase-receipt-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School">
+
+                <h3>Success Driving School</h3>
+
+                <p>
+
+                    Success Technical &amp;
+                    Vocational School, Inc.
+
+                </p>
+
+            </div>
+
+            <div class="purchase-receipt-label">
+
+                <strong>PAYMENT RECEIPT PREVIEW</strong>
+
+                <span>Not an official receipt</span>
+
+            </div>
+
+            <dl class="purchase-receipt-details">
+
+                <div>
+
+                    <dt>Payment Reference</dt>
+
+                    <dd id="receiptPaymentReference">
+                        --
+                    </dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Student</dt>
+
+                    <dd id="receiptStudentName">
+                        --
+                    </dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Driving Course</dt>
+
+                    <dd id="receiptCourse">
+                        --
+                    </dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Payment Date</dt>
+
+                    <dd id="receiptPaymentDate">
+                        --
+                    </dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Payment Method</dt>
+
+                    <dd id="receiptPaymentMethod">
+                        --
+                    </dd>
+
+                </div>
+
+            </dl>
+
+            <div class="purchase-receipt-total">
+
+                <span>Total Paid</span>
+
+                <strong id="receiptTotalPaid">
+                    ₱0.00
+                </strong>
+
+            </div>
+
+            <p class="purchase-receipt-note">
+
+                This document is a demonstration only
+                and is not proof of an actual payment.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="purchase-primary-btn"
+                id="purchaseReceiptDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- =====================================
+     TOAST NOTIFICATION
+====================================== -->
+
+<div class="purchase-toast"
+     id="purchaseToast"
+     role="status"
+     aria-live="polite"
+     hidden>
+
+    <div class="purchase-toast-icon"
+         id="purchaseToastIcon">
+
+        <i data-lucide="circle-check"></i>
+
+    </div>
+
+    <div>
+
+        <strong id="purchaseToastTitle"></strong>
+
+        <p id="purchaseToastMessage"></p>
+
+    </div>
+
+    <button type="button"
+            id="closePurchaseToast"
+            aria-label="Dismiss notification">
+
+        <i data-lucide="x"></i>
+
+    </button>
+
+</div>
+
+</body>
+
+</html>

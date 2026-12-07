@@ -1,0 +1,946 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/notifications.css">
+    <link rel="stylesheet" href="../../assets/css/instructor/notifications.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/instructor/notifications.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout instructor-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+                <h1>Success</h1>
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Instructor navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-schedule.html" class="nav-item">
+                <i data-lucide="calendar-days"></i>
+                <span>My Schedule</span>
+            </a>
+
+            <a href="my-appointments.html" class="nav-item">
+                <i data-lucide="calendar-check"></i>
+                <span>My Appointments</span>
+            </a>
+
+            <a href="my-students.html" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>My Students</span>
+            </a>
+
+            <a href="appointment-history.html"
+               class="nav-item">
+
+                <i data-lucide="history"></i>
+                <span>Appointment History</span>
+
+            </a>
+
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Notifications</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon active"
+                   aria-label="Notifications"
+                   aria-current="page">
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="notification-badge"
+                          id="instructorNotificationBadge"
+                          hidden>
+                        0
+                    </span>
+
+                </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Instructor</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+
+            <!-- =================================
+                 NOTIFICATION STATISTICS
+            ================================== -->
+
+            <section class="instructor-notification-statistics">
+
+                <!-- TOTAL NOTIFICATIONS -->
+
+                <article class="instructor-notification-stat total-card">
+
+                    <div class="notification-stat-header">
+
+                        <div class="notification-stat-icon">
+
+                            <i data-lucide="bell"></i>
+
+                        </div>
+
+                        <span class="notification-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Total Notifications</p>
+
+                    <h3 id="totalNotificationCount">0</h3>
+
+                    <span class="notification-stat-description">
+                        All received notifications
+                    </span>
+
+                </article>
+
+                <!-- UNREAD NOTIFICATIONS -->
+
+                <article class="instructor-notification-stat unread-card">
+
+                    <div class="notification-stat-header">
+
+                        <div class="notification-stat-icon">
+
+                            <i data-lucide="mail"></i>
+
+                        </div>
+
+                        <span class="notification-stat-period">
+                            Current
+                        </span>
+
+                    </div>
+
+                    <p>Unread Notifications</p>
+
+                    <h3 id="unreadNotificationCount">0</h3>
+
+                    <span class="notification-stat-description">
+                        Notifications not yet viewed
+                    </span>
+
+                </article>
+
+                <!-- URGENT NOTIFICATIONS -->
+
+                <article class="instructor-notification-stat urgent-card">
+
+                    <div class="notification-stat-header">
+
+                        <div class="notification-stat-icon">
+
+                            <i data-lucide="bell-ring"></i>
+
+                        </div>
+
+                        <span class="notification-stat-period">
+                            Unread
+                        </span>
+
+                    </div>
+
+                    <p>Urgent Alerts</p>
+
+                    <h3 id="urgentNotificationCount">0</h3>
+
+                    <span class="notification-stat-description">
+                        Unread priority notifications
+                    </span>
+
+                </article>
+
+            </section>
+
+            <!-- =================================
+                 NOTIFICATION CENTER CARD
+            ================================== -->
+
+            <section class="dashboard-card instructor-notification-card">
+
+                <!-- CARD HEADER -->
+
+                <div class="instructor-notification-header">
+
+                    <div class="instructor-notification-heading">
+
+                        <div class="instructor-notification-heading-icon">
+
+                            <i data-lucide="bell"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>All Notifications</h3>
+
+                            <p>
+                                View updates related to your assigned
+                                appointments and schedule.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="instructor-outline-btn"
+                            id="markAllNotificationsRead"
+                            disabled>
+
+                        <i data-lucide="check-check"></i>
+
+                        Mark All as Read
+
+                    </button>
+
+                </div>
+
+                <!-- NOTIFICATION TABS -->
+
+                <div class="notification-tabs">
+
+                    <button type="button"
+                            class="notification-tab active"
+                            data-filter="all"
+                            aria-pressed="true"
+                            disabled>
+
+                        All Notifications
+
+                    </button>
+
+                    <button type="button"
+                            class="notification-tab"
+                            data-filter="unread"
+                            aria-pressed="false"
+                            disabled>
+
+                        Unread
+
+                        <span id="unreadTabCount"
+                              class="notification-tab-count">
+                            0
+                        </span>
+
+                    </button>
+
+                    <button type="button"
+                            class="notification-tab"
+                            data-filter="read"
+                            aria-pressed="false"
+                            disabled>
+
+                        Read
+
+                    </button>
+
+                    <button type="button"
+                            class="notification-tab"
+                            data-filter="urgent"
+                            aria-pressed="false"
+                            disabled>
+
+                        <i data-lucide="bell-ring"></i>
+
+                        Urgent
+
+                    </button>
+
+                </div>
+
+                <!-- =================================
+                     SEARCH AND FILTERS
+                ================================== -->
+
+                <div class="instructor-notification-filters">
+
+                    <div class="notification-search-wrapper">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="notificationSearch"
+                               placeholder="Search notifications..."
+                               aria-label="Search notifications"
+                               disabled>
+
+                    </div>
+
+                    <select id="notificationCategory"
+                            aria-label="Notification category"
+                            disabled>
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                        <option value="confirmation">
+                            Confirmation
+                        </option>
+
+                        <option value="cancellation">
+                            Cancellation
+                        </option>
+
+                        <option value="rescheduling">
+                            Rescheduling
+                        </option>
+
+                        <option value="vacancy">
+                            Urgent Vacancy
+                        </option>
+
+                        <option value="recovery">
+                            Standby Recovery
+                        </option>
+
+                        <option value="reminder">
+                            Reminder
+                        </option>
+
+                        <option value="system">
+                            System
+                        </option>
+
+                    </select>
+
+                    <select id="notificationDateFilter"
+                            aria-label="Notification date"
+                            disabled>
+
+                        <option value="all">
+                            All Dates
+                        </option>
+
+                        <option value="today">
+                            Today
+                        </option>
+
+                        <option value="week">
+                            Last 7 Days
+                        </option>
+
+                        <option value="month">
+                            This Month
+                        </option>
+
+                    </select>
+
+                    <button type="button"
+                            class="instructor-outline-btn"
+                            id="resetNotificationFilters"
+                            disabled>
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+                <!-- =================================
+                     DYNAMIC NOTIFICATION LIST
+                ================================== -->
+
+                <div class="notification-list"
+                     id="notificationList"
+                     aria-label="Notifications">
+
+                    <!-- JavaScript generates notification items -->
+
+                </div>
+
+                <!-- EMPTY STATE -->
+
+                <div class="notification-empty-state"
+                     id="notificationEmptyState"
+                     hidden>
+
+                    <div class="notification-empty-icon">
+
+                        <i data-lucide="bell-off"></i>
+
+                    </div>
+
+                    <h3>No Notifications Found</h3>
+
+                    <p>
+                        There are no notifications matching
+                        your selected filters.
+                    </p>
+
+                </div>
+
+                <!-- =================================
+                     PAGINATION
+                ================================== -->
+
+                <div class="instructor-notification-footer">
+
+                    <p id="notificationRecordCount"
+                       role="status">
+
+                        Showing 0 notifications
+
+                    </p>
+
+                    <div class="instructor-pagination">
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="notificationPreviousPage"
+                                aria-label="Previous page"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <span id="notificationPageNumber">
+                            Page 1 of 1
+                        </span>
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="notificationNextPage"
+                                aria-label="Next page"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 NOTIFICATION PREFERENCES
+            ================================== -->
+
+            <section class="dashboard-card instructor-notification-preferences">
+
+                <div class="notification-preferences-icon">
+
+                    <i data-lucide="settings-2"></i>
+
+                </div>
+
+                <div class="notification-preferences-content">
+
+                    <h3>Notification Preferences</h3>
+
+                    <p>
+                        Manage your preferred notification categories
+                        and communication channels in Settings.
+                    </p>
+
+                </div>
+
+                <a href="settings.html#notifications"
+                   class="instructor-outline-btn">
+
+                    <i data-lucide="settings"></i>
+
+                    Manage Preferences
+
+                </a>
+
+            </section>
+
+            <!-- =================================
+                 INSTRUCTOR POLICY
+            ================================== -->
+
+            <div class="instructor-policy-notice">
+
+                <i data-lucide="shield-check"></i>
+
+                <div>
+
+                    <strong>Appointment Update Policy</strong>
+
+                    <p>
+                        Instructors receive appointment cancellation,
+                        rescheduling, and recovery updates.
+                        Appointment cancellation remains a student-only
+                        action. Standby recovery management is handled
+                        by the administrator and the system.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+                <span>Instructor Portal</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     NOTIFICATION DETAILS MODAL
+========================================== -->
+
+<dialog class="appointment-modal instructor-details-modal instructor-notification-modal"
+        id="notificationDetailsModal"
+        aria-labelledby="notificationDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="notificationDetailsTitle">
+                Notification Details
+            </h3>
+
+            <p>
+                View the complete notification information.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeNotificationDetails"
+                aria-label="Close notification details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <!-- NOTIFICATION SUMMARY -->
+
+        <div class="notification-detail-summary"
+             id="notificationDetailSummary">
+
+            <div class="notification-detail-icon"
+                 id="notificationDetailIcon">
+
+                <i data-lucide="bell"></i>
+
+            </div>
+
+            <div>
+
+                <h3 id="detailNotificationHeading">
+                    Notification Title
+                </h3>
+
+                <p id="detailNotificationDescription">
+                    Notification description
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- NOTIFICATION INFORMATION -->
+
+        <h4 class="notification-detail-section-title">
+            Notification Information
+        </h4>
+
+        <dl class="appointment-details">
+
+            <div class="detail-item">
+
+                <dt>Notification ID</dt>
+
+                <dd id="detailNotificationId">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Category</dt>
+
+                <dd id="detailNotificationCategory">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Date and Time</dt>
+
+                <dd id="detailNotificationDate">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Priority</dt>
+
+                <dd id="detailNotificationPriority">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Student Name</dt>
+
+                <dd id="detailNotificationStudent">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Instructor</dt>
+
+                <dd id="detailNotificationInstructor">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Appointment Reference</dt>
+
+                <dd id="detailNotificationReference">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Read Status</dt>
+
+                <dd id="detailNotificationReadStatus">—</dd>
+
+            </div>
+
+        </dl>
+
+        <!-- ADDITIONAL INFORMATION -->
+
+        <div class="notification-additional-information">
+
+            <h4>Additional Information</h4>
+
+            <p id="detailNotificationInformation">
+                No additional information.
+            </p>
+
+        </div>
+
+        <!-- RELATED APPOINTMENT LINK -->
+
+        <a href="my-appointments.html"
+           class="instructor-outline-btn"
+           id="notificationRelatedLink"
+           hidden>
+
+            <i data-lucide="external-link"></i>
+
+            View Related Records
+
+        </a>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="instructor-outline-btn"
+                id="markNotificationUnread"
+                disabled>
+
+            <i data-lucide="mail"></i>
+
+            Mark as Unread
+
+        </button>
+
+        <button type="button"
+                class="modal-done-btn"
+                id="notificationDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

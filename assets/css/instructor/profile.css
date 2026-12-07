@@ -1,0 +1,979 @@
+
+/* =========================================
+   NEXSLOT - INSTRUCTOR PROFILE
+   WHITE AND BLUE THEME
+========================================= */
+
+.instructor-profile-page {
+    --pf-surface: #ffffff;
+    --pf-background: #f8fbff;
+    --pf-heading: #10213d;
+    --pf-text: #172b4d;
+    --pf-muted: #64748b;
+    --pf-border: #dce7f5;
+    --pf-primary: #2563eb;
+    --pf-primary-hover: #1d4ed8;
+    --pf-light-blue: #eff6ff;
+    --pf-icon-bg: #dbeafe;
+    --pf-success: #15803d;
+    --pf-success-bg: #f0fdf4;
+    --pf-warning: #c2410c;
+    --pf-warning-bg: #fff7ed;
+    --pf-warning-border: #fed7aa;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   ACTIVE PROFILE BUTTON
+========================================= */
+
+.instructor-layout .profile-button.active {
+    background: var(--light-blue);
+    border-radius: 10px;
+}
+
+/* =========================================
+   PROFILE OVERVIEW CARD
+========================================= */
+
+.instructor-profile-page .profile-overview-card {
+    margin-top: 24px;
+    padding: 0;
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+/* PROFILE COVER */
+
+.instructor-profile-page .profile-cover {
+    position: relative;
+    height: 160px;
+    padding: 28px;
+
+    background: linear-gradient(
+        115deg,
+        #102e64 0%,
+        #2563eb 60%,
+        #60a5fa 100%
+    );
+
+    overflow: hidden;
+}
+
+.instructor-profile-page .profile-cover::before {
+    content: "";
+    position: absolute;
+    top: -160px;
+    right: -40px;
+
+    width: 380px;
+    height: 380px;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.instructor-profile-page .profile-cover::after {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: 60px;
+
+    width: 280px;
+    height: 280px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.instructor-profile-page .profile-cover-decoration {
+    position: absolute;
+    right: 18%;
+    bottom: -180px;
+
+    width: 340px;
+    height: 340px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* COVER BRAND */
+
+.instructor-profile-page .profile-cover-brand {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #ffffff;
+}
+
+.instructor-profile-page .profile-cover-brand > svg {
+    width: 35px;
+    height: 35px;
+    stroke-width: 1.7;
+}
+
+.instructor-profile-page .profile-cover-brand strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.instructor-profile-page .profile-cover-brand span {
+    display: block;
+    margin-top: 4px;
+
+    color: #dbeafe;
+    font-size: 12px;
+}
+
+/* =========================================
+   PROFILE IDENTITY
+========================================= */
+
+.instructor-profile-page .profile-overview-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 0 28px 25px;
+}
+
+.instructor-profile-page .profile-identity {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    min-width: 0;
+}
+
+.instructor-profile-page .profile-large-avatar {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 115px;
+    height: 115px;
+    margin-top: -40px;
+    flex-shrink: 0;
+
+    background: var(--pf-icon-bg);
+    color: var(--pf-primary);
+
+    border: 5px solid var(--pf-surface);
+    border-radius: 50%;
+
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.12);
+    overflow: hidden;
+}
+
+.instructor-profile-page .profile-large-avatar svg {
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.5;
+}
+
+.instructor-profile-page .profile-large-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.instructor-profile-page .profile-identity-details {
+    min-width: 0;
+    padding-top: 18px;
+}
+
+.instructor-profile-page .profile-identity-details h3 {
+    margin-bottom: 6px;
+
+    color: var(--pf-heading);
+    font-size: 25px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.instructor-profile-page .profile-identity-details p {
+    margin-bottom: 12px;
+
+    color: var(--pf-muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PROFILE BADGES
+========================================= */
+
+.instructor-profile-page .profile-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.instructor-profile-page .profile-role-badge,
+.instructor-profile-page .profile-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.instructor-profile-page .profile-role-badge {
+    background: var(--pf-light-blue);
+    color: var(--pf-primary);
+}
+
+.instructor-profile-page .profile-role-badge svg {
+    width: 14px;
+    height: 14px;
+}
+
+.instructor-profile-page .profile-status-badge {
+    background: var(--pf-background);
+    color: var(--pf-muted);
+}
+
+.instructor-profile-page .profile-status-badge.active {
+    background: var(--pf-success-bg);
+    color: var(--pf-success);
+}
+
+.instructor-profile-page .profile-status-badge.active::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+
+    background: var(--pf-success);
+    border-radius: 50%;
+}
+
+.instructor-profile-page .profile-status-badge.inactive {
+    background: var(--pf-warning-bg);
+    color: var(--pf-warning);
+}
+
+/* =========================================
+   PROFILE BUTTONS
+========================================= */
+
+.instructor-profile-page .profile-primary-btn,
+.instructor-profile-page .profile-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-profile-page .profile-primary-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    flex-shrink: 0;
+}
+
+.instructor-profile-page .profile-primary-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.instructor-profile-page .profile-secondary-btn {
+    background: var(--pf-surface);
+    color: var(--pf-primary);
+    border: 1px solid var(--pf-border);
+}
+
+.instructor-profile-page .profile-secondary-btn:hover {
+    background: var(--pf-light-blue);
+    border-color: var(--pf-primary);
+}
+
+.instructor-profile-page .profile-primary-btn svg,
+.instructor-profile-page .profile-secondary-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   PROFILE METADATA
+========================================= */
+
+.instructor-profile-page .profile-overview-meta {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 20px;
+
+    padding: 22px 28px;
+
+    background: var(--pf-background);
+    border-top: 1px solid var(--pf-border);
+}
+
+.instructor-profile-page .profile-meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.instructor-profile-page .profile-meta-item > svg {
+    width: 21px;
+    height: 21px;
+
+    color: var(--pf-primary);
+    flex-shrink: 0;
+}
+
+.instructor-profile-page .profile-meta-item span {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--pf-muted);
+    font-size: 11px;
+}
+
+.instructor-profile-page .profile-meta-item strong {
+    display: block;
+
+    color: var(--pf-heading);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   INFORMATION CARDS
+========================================= */
+
+.instructor-profile-page .profile-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.instructor-profile-page .profile-information-card,
+.instructor-profile-page .instructor-professional-card,
+.instructor-profile-page .profile-permissions-card,
+.instructor-profile-page .profile-security-card {
+    min-width: 0;
+    padding: 24px;
+
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 17px;
+}
+
+.instructor-profile-page .instructor-professional-card,
+.instructor-profile-page .profile-permissions-card,
+.instructor-profile-page .profile-security-card {
+    margin-top: 24px;
+}
+
+/* CARD HEADING */
+
+.instructor-profile-page .profile-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 24px;
+}
+
+.instructor-profile-page .profile-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: var(--pf-icon-bg);
+    color: var(--pf-primary);
+    border-radius: 12px;
+}
+
+.instructor-profile-page .profile-section-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+.instructor-profile-page .profile-card-heading h3 {
+    margin-bottom: 6px;
+
+    color: var(--pf-heading);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.instructor-profile-page .profile-card-heading p {
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PROFILE DETAIL FIELDS
+========================================= */
+
+.instructor-profile-page .profile-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    margin: 0 0 20px;
+}
+
+.instructor-profile-page .profile-detail-item {
+    min-width: 0;
+    padding: 15px;
+
+    background: var(--pf-background);
+    border: 1px solid var(--pf-border);
+    border-radius: 10px;
+}
+
+.instructor-profile-page .profile-detail-item dt {
+    margin-bottom: 8px;
+
+    color: var(--pf-muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.instructor-profile-page .profile-detail-item dd {
+    margin: 0;
+
+    color: var(--pf-heading);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PROFESSIONAL INFORMATION
+========================================= */
+
+.instructor-profile-page .instructor-professional-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.instructor-profile-page .instructor-specialization-section,
+.instructor-profile-page .instructor-availability-section {
+    min-width: 0;
+    padding: 20px;
+
+    background: var(--pf-background);
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+}
+
+.instructor-profile-page .instructor-specialization-section > h4,
+.instructor-profile-page .instructor-availability-section > h4 {
+    margin-bottom: 8px;
+
+    color: var(--pf-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.instructor-profile-page .instructor-specialization-section > p,
+.instructor-profile-page .instructor-availability-section > p {
+    margin-bottom: 18px;
+
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   COURSE SPECIALIZATIONS
+========================================= */
+
+.instructor-profile-page .instructor-specialization-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.instructor-profile-page .instructor-specialization-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 10px;
+}
+
+.instructor-profile-page .specialization-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    background: var(--pf-icon-bg);
+    color: var(--pf-primary);
+    border-radius: 10px;
+}
+
+.instructor-profile-page .specialization-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.instructor-profile-page .specialization-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.instructor-profile-page .specialization-details strong {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--pf-heading);
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.instructor-profile-page .specialization-details span {
+    display: block;
+
+    color: var(--pf-muted);
+    font-size: 11px;
+}
+
+.instructor-profile-page .specialization-assigned-badge {
+    padding: 5px 9px;
+
+    background: var(--pf-light-blue);
+    color: var(--pf-primary);
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.instructor-profile-page .specialization-empty {
+    padding: 18px;
+
+    color: var(--pf-muted);
+    font-size: 12px;
+    text-align: center;
+
+    border: 1px dashed var(--pf-border);
+    border-radius: 10px;
+}
+
+/* INFORMATION NOTICE */
+
+.instructor-profile-page .profile-information-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 14px;
+
+    background: var(--pf-light-blue);
+    color: var(--pf-primary);
+    border-radius: 9px;
+}
+
+.instructor-profile-page .profile-information-notice svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.instructor-profile-page .profile-information-notice p {
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.instructor-profile-page .instructor-availability-section
+.profile-detail-item {
+    background: var(--pf-surface);
+}
+
+/* =========================================
+   ACCOUNT PERMISSIONS
+========================================= */
+
+.instructor-profile-page .profile-permissions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.instructor-profile-page .profile-permission-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 17px;
+
+    background: var(--pf-background);
+    border: 1px solid var(--pf-border);
+    border-radius: 11px;
+}
+
+.instructor-profile-page .profile-permission-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+
+    background: var(--pf-icon-bg);
+    color: var(--pf-primary);
+    border-radius: 9px;
+}
+
+.instructor-profile-page .profile-permission-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.instructor-profile-page .profile-permission-item h4 {
+    margin-bottom: 7px;
+
+    color: var(--pf-heading);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.instructor-profile-page .profile-permission-item p {
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESTRICTED ACTIONS NOTICE
+========================================= */
+
+.instructor-profile-page .profile-restriction-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    margin-top: 22px;
+    padding: 17px;
+
+    background: var(--pf-warning-bg);
+    color: var(--pf-warning);
+
+    border: 1px solid var(--pf-warning-border);
+    border-radius: 11px;
+}
+
+.instructor-profile-page .profile-restriction-notice > svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+.instructor-profile-page .profile-restriction-notice strong {
+    display: block;
+    margin-bottom: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.instructor-profile-page .profile-restriction-notice p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   SECURITY AND PRIVACY
+========================================= */
+
+.instructor-profile-page .profile-security-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 19px 0;
+    border-bottom: 1px solid var(--pf-border);
+}
+
+.instructor-profile-page .profile-security-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.instructor-profile-page .profile-security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background: var(--pf-light-blue);
+    color: var(--pf-primary);
+    border-radius: 10px;
+}
+
+.instructor-profile-page .profile-security-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.instructor-profile-page .profile-security-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.instructor-profile-page .profile-security-info h4 {
+    margin-bottom: 6px;
+
+    color: var(--pf-heading);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.instructor-profile-page .profile-security-info p {
+    color: var(--pf-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.instructor-profile-page .profile-unavailable-badge {
+    padding: 7px 11px;
+
+    background: var(--pf-background);
+    color: var(--pf-muted);
+
+    border: 1px solid var(--pf-border);
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .instructor-profile-page {
+    --pf-surface: #1e293b;
+    --pf-background: #0f172a;
+    --pf-heading: #f8fafc;
+    --pf-text: #e2e8f0;
+    --pf-muted: #94a3b8;
+    --pf-border: #334155;
+    --pf-primary: #60a5fa;
+    --pf-primary-hover: #3b82f6;
+    --pf-light-blue: #172d50;
+    --pf-icon-bg: #243e63;
+    --pf-success: #86efac;
+    --pf-success-bg: #153b2d;
+    --pf-warning: #fdba74;
+    --pf-warning-bg: #3a2518;
+    --pf-warning-border: #854d0e;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+.instructor-profile-page .profile-cover {
+    background: linear-gradient(
+        115deg,
+        #10213d,
+        #1e40af,
+        #2563eb
+    );
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.instructor-profile-page a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.instructor-profile-page [hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1300px) {
+
+    .instructor-profile-page .profile-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-profile-page .instructor-professional-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .instructor-profile-page .profile-overview-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-profile-page .profile-permissions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-profile-page .profile-overview-content {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .instructor-profile-page .profile-cover {
+        height: 135px;
+        padding: 20px;
+    }
+
+    .instructor-profile-page .profile-overview-content {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 20px 20px;
+    }
+
+    .instructor-profile-page .profile-identity {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .instructor-profile-page .profile-large-avatar {
+        width: 95px;
+        height: 95px;
+    }
+
+    .instructor-profile-page .profile-large-avatar svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .instructor-profile-page .profile-identity-details {
+        padding-top: 0;
+    }
+
+    .instructor-profile-page .profile-identity-details h3 {
+        font-size: 21px;
+    }
+
+    .instructor-profile-page .profile-overview-meta {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .instructor-profile-page .profile-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-profile-page .profile-information-card,
+    .instructor-profile-page .instructor-professional-card,
+    .instructor-profile-page .profile-permissions-card,
+    .instructor-profile-page .profile-security-card {
+        padding: 18px;
+    }
+
+    .instructor-profile-page .instructor-specialization-section,
+    .instructor-profile-page .instructor-availability-section {
+        padding: 15px;
+    }
+
+    .instructor-profile-page .profile-security-row {
+        flex-wrap: wrap;
+    }
+
+    .instructor-profile-page .profile-security-info {
+        flex-basis: calc(100% - 60px);
+    }
+
+    .instructor-profile-page .profile-security-row
+    .profile-secondary-btn {
+        width: 100%;
+    }
+
+    .instructor-profile-page .profile-information-card
+    .profile-secondary-btn {
+        width: 100%;
+    }
+
+    .instructor-profile-page .instructor-availability-section
+    .profile-secondary-btn {
+        width: 100%;
+    }
+
+    .instructor-profile-page .instructor-specialization-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instructor-profile-page * {
+        transition: none !important;
+    }
+}

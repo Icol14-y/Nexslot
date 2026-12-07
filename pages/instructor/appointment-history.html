@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Appointment History | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/instructor/appointment-history.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/instructor/appointment-history.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout instructor-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+                <h1>Success</h1>
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Instructor navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="my-schedule.html" class="nav-item">
+                <i data-lucide="calendar-days"></i>
+                <span>My Schedule</span>
+            </a>
+
+            <a href="my-appointments.html" class="nav-item">
+                <i data-lucide="calendar-check"></i>
+                <span>My Appointments</span>
+            </a>
+
+            <a href="my-students.html" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>My Students</span>
+            </a>
+
+            <a href="appointment-history.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <i data-lucide="history"></i>
+                <span>Appointment History</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Appointment History</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Instructor</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <main class="dashboard-content instructor-history-page">
+
+
+            <!-- =====================================
+                 STATISTIC CARDS
+            ====================================== -->
+
+            <section class="instructor-history-statistics">
+
+                <!-- TOTAL HISTORY -->
+
+                <article class="instructor-stat-card total-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+                            <i data-lucide="history"></i>
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Total History Records</p>
+
+                    <h3 id="fullHistoryTotalCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        All recorded appointment history
+                    </span>
+
+                </article>
+
+                <!-- COMPLETED -->
+
+                <article class="instructor-stat-card completed-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Completed Appointments</p>
+
+                    <h3 id="fullHistoryCompletedCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Successfully completed lessons
+                    </span>
+
+                </article>
+
+                <!-- CANCELED -->
+
+                <article class="instructor-stat-card canceled-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+                            <i data-lucide="calendar-x"></i>
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Canceled Appointments</p>
+
+                    <h3 id="fullHistoryCanceledCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Appointments canceled by students
+                    </span>
+
+                </article>
+
+                <!-- RESCHEDULED -->
+
+                <article class="instructor-stat-card rescheduled-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+                            <i data-lucide="calendar-clock"></i>
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Rescheduled Appointments</p>
+
+                    <h3 id="fullHistoryRescheduledCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Previous appointment schedules
+                        that were changed
+                    </span>
+
+                </article>
+
+            </section>
+
+            <!-- =====================================
+                 APPOINTMENT HISTORY TABLE
+            ====================================== -->
+
+            <section class="dashboard-card instructor-full-history-card">
+
+                <div class="instructor-history-header">
+
+                    <div class="instructor-history-heading">
+
+                        <div class="instructor-section-icon">
+                            <i data-lucide="clipboard-list"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Appointment History Records</h3>
+
+                            <p>
+                                Browse your previous
+                                appointment records.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="my-appointments.html"
+                       class="instructor-outline-btn">
+
+                        <i data-lucide="calendar-check"></i>
+                        View Appointments
+
+                    </a>
+
+                </div>
+
+                <!-- =====================================
+                     STATUS TABS
+                ====================================== -->
+
+                <div class="full-history-tabs">
+
+                    <button type="button"
+                            class="full-history-tab active"
+                            data-status="all"
+                            aria-pressed="true"
+                            disabled>
+
+                        All Records
+
+                        <span id="fullHistoryTabCount">0</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="full-history-tab"
+                            data-status="completed"
+                            aria-pressed="false"
+                            disabled>
+
+                        <i data-lucide="check-circle"></i>
+                        Completed
+
+                    </button>
+
+                    <button type="button"
+                            class="full-history-tab"
+                            data-status="canceled"
+                            aria-pressed="false"
+                            disabled>
+
+                        <i data-lucide="calendar-x"></i>
+                        Canceled
+
+                    </button>
+
+                    <button type="button"
+                            class="full-history-tab"
+                            data-status="rescheduled"
+                            aria-pressed="false"
+                            disabled>
+
+                        <i data-lucide="calendar-clock"></i>
+                        Rescheduled
+
+                    </button>
+
+                </div>
+
+                <!-- =====================================
+                     SEARCH AND FILTERS
+                ====================================== -->
+
+                <div class="full-history-filters">
+
+                    <div class="instructor-search-wrapper">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="fullHistorySearch"
+                               placeholder="Search student or reference..."
+                               aria-label="Search appointment history"
+                               disabled>
+
+                    </div>
+
+                    <div class="instructor-filter-group">
+
+                        <label for="fullHistoryCourse">
+                            Course
+                        </label>
+
+                        <select id="fullHistoryCourse" disabled>
+
+                            <option value="all">
+                                All Courses
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="instructor-filter-group">
+
+                        <label for="fullHistoryDate">
+                            Original Appointment Date
+                        </label>
+
+                        <select id="fullHistoryDate" disabled>
+
+                            <option value="all">All Dates</option>
+
+                            <option value="today">Today</option>
+
+                            <option value="week">Last 7 Days</option>
+
+                            <option value="month">This Month</option>
+
+                            <option value="custom">Custom Range</option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="button"
+                            class="instructor-outline-btn"
+                            id="resetFullHistoryFilters"
+                            disabled>
+
+                        <i data-lucide="rotate-ccw"></i>
+                        Reset
+
+                    </button>
+
+                </div>
+
+                <!-- CUSTOM DATE RANGE -->
+
+                <div class="full-history-custom-range"
+                     id="fullHistoryCustomRange"
+                     hidden>
+
+                    <div class="instructor-filter-group">
+
+                        <label for="fullHistoryStartDate">
+                            From Date
+                        </label>
+
+                        <input type="date"
+                               id="fullHistoryStartDate"
+                               disabled>
+
+                    </div>
+
+                    <div class="instructor-filter-group">
+
+                        <label for="fullHistoryEndDate">
+                            To Date
+                        </label>
+
+                        <input type="date"
+                               id="fullHistoryEndDate"
+                               disabled>
+
+                    </div>
+
+                    <p id="fullHistoryDateError"
+                       class="full-history-date-error"
+                       role="alert"
+                       hidden>
+
+                        Please select a valid date range.
+
+                    </p>
+
+                </div>
+
+                <!-- =====================================
+                     HISTORY TABLE
+                ====================================== -->
+
+                <div class="instructor-table-wrapper">
+
+                    <table class="appointments-table instructor-full-history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Reference</th>
+
+                                <th scope="col">Student Name</th>
+
+                                <th scope="col">Course</th>
+
+                                <th scope="col">Original Schedule</th>
+
+                                <th scope="col">Updated Schedule</th>
+
+                                <th scope="col">Status</th>
+
+                                <th scope="col">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="fullHistoryTableBody">
+
+                            <!-- Generated by JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-state full-history-empty"
+                     id="fullHistoryEmpty"
+                     hidden>
+
+                    <i data-lucide="calendar-search"></i>
+
+                    <h3>No appointment records found</h3>
+
+                    <p>
+                        Try changing your search
+                        or selected filters.
+                    </p>
+
+                </div>
+
+                <!-- TABLE FOOTER -->
+
+                <div class="instructor-table-footer">
+
+                    <p id="fullHistoryRecordCount"
+                       role="status">
+
+                        Showing 0 history records
+
+                    </p>
+
+                    <div class="instructor-pagination">
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="fullHistoryPrevious"
+                                aria-label="Previous page"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <span id="fullHistoryPageNumber">
+                            Page 1 of 1
+                        </span>
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="fullHistoryNext"
+                                aria-label="Next page"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 APPOINTMENT HISTORY POLICY
+            ====================================== -->
+
+            <section class="instructor-policy-notice">
+
+                <div class="instructor-policy-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <div>
+
+                    <h4>Appointment History Policy</h4>
+
+                    <p>
+                        Previous appointment records are retained
+                        for reference and accountability.
+                        Instructors cannot delete, cancel, or
+                        reschedule appointments through this page.
+                        Cancellation and rescheduling requests
+                        must be initiated by the student.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+                <span>Instructor Portal</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     APPOINTMENT HISTORY DETAILS MODAL
+========================================== -->
+
+<dialog class="appointment-modal instructor-details-modal"
+        id="fullHistoryDetailsModal"
+        aria-labelledby="fullHistoryDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="fullHistoryDetailsTitle">
+                Appointment History Details
+            </h3>
+
+            <p>
+                View previous appointment information.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeFullHistoryDetails"
+                aria-label="Close appointment details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <!-- APPOINTMENT SUMMARY -->
+
+        <div class="full-history-detail-summary"
+             id="fullHistoryDetailSummary">
+
+            <div class="full-history-detail-icon">
+
+                <i data-lucide="history"></i>
+
+            </div>
+
+            <div class="full-history-detail-identity">
+
+                <h3 id="fullHistoryDetailStudentName">
+                    Student Name
+                </h3>
+
+                <p id="fullHistoryDetailReference">
+                    Appointment Reference
+                </p>
+
+            </div>
+
+            <span class="status-badge"
+                  id="fullHistoryDetailStatusBadge">
+
+                Status
+
+            </span>
+
+        </div>
+
+        <!-- APPOINTMENT INFORMATION -->
+
+        <section class="full-history-detail-section">
+
+            <h4 class="full-history-section-title">
+
+                <i data-lucide="clipboard-list"></i>
+
+                Appointment Information
+
+            </h4>
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Appointment Reference</dt>
+
+                    <dd id="fullHistoryDetailId">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Student Name</dt>
+
+                    <dd id="fullHistoryDetailStudent">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Student Type</dt>
+
+                    <dd id="fullHistoryDetailStudentType">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Assigned Instructor</dt>
+
+                    <dd id="fullHistoryDetailInstructor">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Course</dt>
+
+                    <dd id="fullHistoryDetailCourse">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Appointment Status</dt>
+
+                    <dd id="fullHistoryDetailStatus">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Last Updated</dt>
+
+                    <dd id="fullHistoryDetailUpdated">—</dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+        <!-- =====================================
+             ORIGINAL SCHEDULE
+        ====================================== -->
+
+        <section class="full-history-detail-section">
+
+            <h4 class="full-history-section-title">
+
+                <i data-lucide="calendar-days"></i>
+
+                Original Appointment Schedule
+
+            </h4>
+
+            <div class="full-history-schedule-card original">
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Original Date</dt>
+
+                        <dd id="fullHistoryDetailOriginalDate">
+                            —
+                        </dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Original Time</dt>
+
+                        <dd id="fullHistoryDetailOriginalTime">
+                            —
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             UPDATED SCHEDULE
+
+             Visible only for rescheduled records.
+        ====================================== -->
+
+        <section class="full-history-detail-section"
+                 id="fullHistoryUpdatedSection"
+                 hidden>
+
+            <h4 class="full-history-section-title">
+
+                <i data-lucide="calendar-clock"></i>
+
+                Updated Appointment Schedule
+
+            </h4>
+
+            <div class="full-history-schedule-card updated">
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>New Date</dt>
+
+                        <dd id="fullHistoryDetailNewDate">
+                            —
+                        </dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>New Time</dt>
+
+                        <dd id="fullHistoryDetailNewTime">
+                            —
+                        </dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Replacement Reference</dt>
+
+                        <dd id="fullHistoryDetailReplacement">
+                            —
+                        </dd>
+
+                    </div>
+
+                </dl>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             REMARKS
+        ====================================== -->
+
+        <section class="full-history-detail-section">
+
+            <h4 class="full-history-section-title">
+
+                <i data-lucide="file-text"></i>
+
+                Appointment Remarks
+
+            </h4>
+
+            <div class="full-history-remarks">
+
+                <p id="fullHistoryDetailRemarks">
+
+                    No additional remarks.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CANCELLATION NOTICE -->
+
+        <div class="full-history-cancellation-notice"
+             id="fullHistoryCancellationNotice"
+             hidden>
+
+            <i data-lucide="info"></i>
+
+            <div>
+
+                <h4>Canceled Appointment</h4>
+
+                <p>
+                    This appointment is retained in the history
+                    records. The driving school's No Refund Policy
+                    applies to payments already made.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- READ-ONLY NOTICE -->
+
+        <div class="full-history-readonly-notice">
+
+            <i data-lucide="lock-keyhole"></i>
+
+            <p>
+                This appointment history record is read-only.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="modal-done-btn"
+                id="fullHistoryDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

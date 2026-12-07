@@ -1,0 +1,1830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | NexSlot</title>
+
+<link rel="stylesheet"
+      href="../../assets/css/admin/admin.css">
+
+<link rel="stylesheet"
+      href="../../assets/css/student/settings.css">
+
+<link rel="stylesheet"
+      href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+<script src="../../assets/js/shared/auth.js"
+        defer></script>
+
+<script src="../../assets/js/shared/profile-dropdown.js"
+        defer></script>
+
+<script src="../../assets/js/student/settings.js"
+        defer></script>
+
+<script src="../../assets/js/shared/session-timeout.js"
+        defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout student-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School">
+
+            <div class="brand-text">
+
+                <h1>Success</h1>
+
+
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="my-appointment.html" class="nav-item">
+
+                <i data-lucide="calendar-days"></i>
+
+                <span>My Appointment</span>
+
+            </a>
+
+            <a href="feedback-support.html" class="nav-item">
+
+                <i data-lucide="message-circle-question"></i>
+
+                <span>Feedback and Support</span>
+
+            </a>
+
+            <p class="nav-label">PREFERENCES</p>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden></div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Settings</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages"
+                   title="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications"
+                   title="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="student-notification-badge"
+                          id="studentNotificationBadge"
+                          hidden></span>
+
+                </a>
+
+<!-- =====================================
+     STUDENT PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Student</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item"
+           aria-current="page">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <a href="feedback-support.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </a>
+
+        <!-- PURCHASE HISTORY -->
+
+<a href="purchase-history.html"
+   class="profile-dropdown-item">
+
+    <i data-lucide="receipt"></i>
+
+    <span>Purchase History</span>
+
+</a>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             SETTINGS PAGE
+        ====================================== -->
+
+        <main class="dashboard-content student-settings-page">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <p class="page-label">PREFERENCES</p>
+
+                    <h2>Settings</h2>
+
+                    <p class="page-description">
+
+                        Manage your account, appearance,
+                        notifications, and security preferences.
+
+                    </p>
+
+                </div>
+
+                <div class="current-date">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span id="currentDate">--</span>
+
+                </div>
+
+            </section>
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <span>
+
+                    Preview mode. Account and security changes
+                    are not yet connected to the database.
+
+                </span>
+
+            </div>
+
+            <!-- =====================================
+                 SETTINGS LAYOUT
+            ====================================== -->
+
+            <div class="student-settings-layout">
+
+                <!-- SETTINGS NAVIGATION -->
+
+                <aside class="dashboard-card student-settings-navigation">
+
+                    <div class="settings-navigation-heading">
+
+                        <h3>Settings</h3>
+
+                        <p>Manage your preferences</p>
+
+                    </div>
+
+                    <nav aria-label="Settings sections">
+
+                        <button type="button"
+                                class="student-settings-tab active"
+                                data-panel="account"
+                                aria-controls="accountPanel"
+                                aria-pressed="true"
+                                disabled>
+
+                            <i data-lucide="user-round"></i>
+
+                            <span>Account</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="student-settings-tab"
+                                data-panel="appearance"
+                                aria-controls="appearancePanel"
+                                aria-pressed="false"
+                                disabled>
+
+                            <i data-lucide="palette"></i>
+
+                            <span>Appearance</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="student-settings-tab"
+                                data-panel="notifications"
+                                aria-controls="notificationsPanel"
+                                aria-pressed="false"
+                                disabled>
+
+                            <i data-lucide="bell"></i>
+
+                            <span>Notifications</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="student-settings-tab"
+                                data-panel="security"
+                                aria-controls="securityPanel"
+                                aria-pressed="false"
+                                disabled>
+
+                            <i data-lucide="shield-check"></i>
+
+                            <span>Security and Privacy</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </nav>
+
+                    <div class="settings-navigation-help">
+
+                        <i data-lucide="headset"></i>
+
+                        <h4>Need assistance?</h4>
+
+                        <p>
+                            Contact support if you need help
+                            with your account.
+                        </p>
+
+                        <a href="feedback-support.html"
+                           class="student-text-link">
+
+                            Get Support
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </aside>
+
+                <!-- =====================================
+                     SETTINGS CONTENT
+                ====================================== -->
+
+                <div class="student-settings-content">
+
+                    <form id="studentSettingsForm">
+
+                        <!-- =====================================
+                             ACCOUNT SETTINGS
+                        ====================================== -->
+
+                        <section class="dashboard-card student-settings-panel"
+                                 id="accountPanel"
+                                 data-settings-panel="account">
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="user-round"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Account Settings</h3>
+
+                                    <p>
+                                        Manage your personal
+                                        and contact information.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- PROFILE PICTURE -->
+
+                            <div class="settings-profile-section">
+
+                                <div class="settings-profile-avatar">
+
+                                    <span id="settingsStudentInitials">
+                                        ST
+                                    </span>
+
+                                    <img id="studentProfilePreview"
+                                         alt="Profile picture preview"
+                                         hidden>
+
+                                </div>
+
+                                <div class="settings-profile-actions">
+
+                                    <h4>Profile Picture</h4>
+
+                                    <p>
+                                        JPG, PNG, or WEBP.
+                                        Maximum file size: 2 MB.
+                                    </p>
+
+                                    <div class="settings-button-group">
+
+                                        <button type="button"
+                                                class="student-outline-btn"
+                                                id="uploadStudentPhoto"
+                                                disabled>
+
+                                            <i data-lucide="upload"></i>
+
+                                            Upload Photo
+
+                                        </button>
+
+                                        <button type="button"
+                                                class="settings-remove-btn"
+                                                id="removeStudentPhoto"
+                                                disabled>
+
+                                            Remove
+
+                                        </button>
+
+                                    </div>
+
+                                    <input type="file"
+                                           id="studentPhotoInput"
+                                           accept="image/jpeg,image/png,image/webp"
+                                           hidden
+                                           disabled>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <!-- PERSONAL INFORMATION -->
+
+                            <div class="settings-section-heading">
+
+                                <h4>Personal Information</h4>
+
+                                <p>
+                                    Keep your personal details accurate.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-form-grid">
+
+                                <div class="settings-field">
+
+                                    <label for="settingsFirstName">
+
+                                        First Name
+
+                                        <span class="required-mark">*</span>
+
+                                    </label>
+
+                                    <input type="text"
+                                           id="settingsFirstName"
+                                           maxlength="60"
+                                           autocomplete="given-name"
+                                           required
+                                           disabled>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="settingsLastName">
+
+                                        Last Name
+
+                                        <span class="required-mark">*</span>
+
+                                    </label>
+
+                                    <input type="text"
+                                           id="settingsLastName"
+                                           maxlength="60"
+                                           autocomplete="family-name"
+                                           required
+                                           disabled>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="settingsEmail">
+
+                                        Email Address
+
+                                        <span class="required-mark">*</span>
+
+                                    </label>
+
+                                    <input type="email"
+                                           id="settingsEmail"
+                                           maxlength="254"
+                                           autocomplete="email"
+                                           required
+                                           disabled>
+
+                                    <small>
+                                        Used for appointment confirmations
+                                        and important updates.
+                                    </small>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="settingsContact">
+
+                                        Contact Number
+
+                                    </label>
+
+                                    <input type="tel"
+                                           id="settingsContact"
+                                           maxlength="20"
+                                           autocomplete="tel"
+                                           placeholder="09XXXXXXXXX"
+                                           disabled>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <!-- ACCOUNT INFORMATION -->
+
+                            <div class="settings-section-heading">
+
+                                <h4>Account Information</h4>
+
+                                <p>
+                                    Your registered account details.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-form-grid">
+
+                                <div class="settings-field">
+
+                                    <label for="settingsStudentId">
+                                        Student ID
+                                    </label>
+
+                                    <input type="text"
+                                           id="settingsStudentId"
+                                           readonly>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="settingsAccountType">
+                                        Account Type
+                                    </label>
+
+                                    <input type="text"
+                                           id="settingsAccountType"
+                                           value="Registered Student"
+                                           readonly>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="settingsAccountRole">
+                                        Account Role
+                                    </label>
+
+                                    <input type="text"
+                                           id="settingsAccountRole"
+                                           value="Student"
+                                           readonly>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="settingsAccountStatus">
+                                        Account Status
+                                    </label>
+
+                                    <input type="text"
+                                           id="settingsAccountStatus"
+                                           readonly>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-information-notice">
+
+                                <i data-lucide="info"></i>
+
+                                <p>
+                                    Student ID, account type, role,
+                                    and account status cannot be
+                                    changed directly by students.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =====================================
+                             APPEARANCE SETTINGS
+                        ====================================== -->
+
+                        <section class="dashboard-card student-settings-panel"
+                                 id="appearancePanel"
+                                 data-settings-panel="appearance"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="palette"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Appearance</h3>
+
+                                    <p>
+                                        Customize the appearance
+                                        of your Student Portal.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <fieldset class="settings-theme-fieldset">
+
+                                <legend>Color Theme</legend>
+
+                                <p class="settings-section-description">
+                                    Select your preferred display theme.
+                                </p>
+
+                                <div class="settings-theme-grid">
+
+                                    <!-- LIGHT MODE -->
+
+                                    <label class="settings-theme-option">
+
+                                        <input type="radio"
+                                               name="studentTheme"
+                                               value="light"
+                                               checked
+                                               disabled>
+
+                                        <div class="settings-theme-preview light">
+
+                                            <div class="theme-preview-sidebar">
+
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+
+                                            </div>
+
+                                            <div class="theme-preview-main">
+
+                                                <div class="theme-preview-header"></div>
+
+                                                <div class="theme-preview-cards">
+
+                                                    <span></span>
+                                                    <span></span>
+
+                                                </div>
+
+                                                <div class="theme-preview-table"></div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="settings-theme-label">
+
+                                            <i data-lucide="sun"></i>
+
+                                            <div>
+
+                                                <strong>Light Mode</strong>
+
+                                                <small>
+                                                    Bright and clean interface
+                                                </small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </label>
+
+                                    <!-- DARK MODE -->
+
+                                    <label class="settings-theme-option">
+
+                                        <input type="radio"
+                                               name="studentTheme"
+                                               value="dark"
+                                               disabled>
+
+                                        <div class="settings-theme-preview dark">
+
+                                            <div class="theme-preview-sidebar">
+
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+
+                                            </div>
+
+                                            <div class="theme-preview-main">
+
+                                                <div class="theme-preview-header"></div>
+
+                                                <div class="theme-preview-cards">
+
+                                                    <span></span>
+                                                    <span></span>
+
+                                                </div>
+
+                                                <div class="theme-preview-table"></div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="settings-theme-label">
+
+                                            <i data-lucide="moon"></i>
+
+                                            <div>
+
+                                                <strong>Dark Mode</strong>
+
+                                                <small>
+                                                    Dark interface
+                                                </small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </label>
+
+                                    <!-- SYSTEM DEFAULT -->
+
+                                    <label class="settings-theme-option">
+
+                                        <input type="radio"
+                                               name="studentTheme"
+                                               value="system"
+                                               disabled>
+
+                                        <div class="settings-theme-preview system">
+
+                                            <div class="theme-preview-sidebar">
+
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+
+                                            </div>
+
+                                            <div class="theme-preview-main">
+
+                                                <div class="theme-preview-header"></div>
+
+                                                <div class="theme-preview-cards">
+
+                                                    <span></span>
+                                                    <span></span>
+
+                                                </div>
+
+                                                <div class="theme-preview-table"></div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="settings-theme-label">
+
+                                            <i data-lucide="monitor"></i>
+
+                                            <div>
+
+                                                <strong>System Default</strong>
+
+                                                <small>
+                                                    Follow your device theme
+                                                </small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </label>
+
+                                </div>
+
+                            </fieldset>
+
+                            <div class="settings-information-notice">
+
+                                <i data-lucide="info"></i>
+
+                                <p>
+                                    Your selected theme will apply
+                                    throughout the Student Portal
+                                    after saving your preferences.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =====================================
+                             NOTIFICATION SETTINGS
+                        ====================================== -->
+
+                        <section class="dashboard-card student-settings-panel"
+                                 id="notificationsPanel"
+                                 data-settings-panel="notifications"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="bell"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Notification Settings</h3>
+
+                                    <p>
+                                        Manage the updates and reminders
+                                        you prefer to receive.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section-heading">
+
+                                <h4>Appointment Notifications</h4>
+
+                                <p>
+                                    Stay informed about your appointments.
+                                </p>
+
+                            </div>
+
+                            <!-- APPOINTMENT CONFIRMATION -->
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="calendar-check"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Appointment Confirmations</strong>
+
+                                    <p>
+                                        Receive updates when your
+                                        appointment is confirmed.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyAppointmentConfirmation"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <!-- APPOINTMENT REMINDERS -->
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="alarm-clock"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Appointment Reminders</strong>
+
+                                    <p>
+                                        Receive reminders before your
+                                        scheduled driving lesson.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyAppointmentReminder"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <!-- RESCHEDULING UPDATES -->
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="calendar-clock"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Rescheduling Updates</strong>
+
+                                    <p>
+                                        Receive updates regarding
+                                        your reschedule requests.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyRescheduleUpdate"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <!-- CANCELLATION UPDATES -->
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="calendar-x"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Cancellation Updates</strong>
+
+                                    <p>
+                                        Receive updates regarding
+                                        canceled appointments.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyCancellationUpdate"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <!-- STANDBY RECOVERY -->
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="calendar-sync"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Standby Recovery Offers</strong>
+
+                                    <p>
+                                        Receive alerts when a released
+                                        practical driving schedule matches
+                                        your alternative preference.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyStandbyRecovery"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <div class="settings-divider"></div>
+
+                            <!-- OTHER NOTIFICATIONS -->
+
+                            <div class="settings-section-heading">
+
+                                <h4>Other Notifications</h4>
+
+                                <p>
+                                    Manage payment and support updates.
+                                </p>
+
+                            </div>
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="wallet"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Payment Updates</strong>
+
+                                    <p>
+                                        Receive payment verification
+                                        and payment status updates.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyPaymentUpdate"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="headset"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Support Request Updates</strong>
+
+                                    <p>
+                                        Receive updates and responses
+                                        regarding your support requests.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifySupportUpdate"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="mail"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>New Messages</strong>
+
+                                    <p>
+                                        Receive alerts for new messages
+                                        from authorized school personnel.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyNewMessage"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <div class="settings-divider"></div>
+
+                            <!-- EMAIL PREFERENCES -->
+
+                            <div class="settings-section-heading">
+
+                                <h4>Notification Delivery</h4>
+
+                                <p>
+                                    Manage optional email notifications.
+                                </p>
+
+                            </div>
+
+                            <label class="settings-toggle-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="mail-check"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Optional Email Notifications</strong>
+
+                                    <p>
+                                        Receive optional reminders
+                                        and updates through email.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-switch">
+
+                                    <input type="checkbox"
+                                           id="notifyEmail"
+                                           checked
+                                           disabled>
+
+                                    <span class="settings-switch-slider"></span>
+
+                                </span>
+
+                            </label>
+
+                            <div class="settings-information-notice">
+
+                                <i data-lucide="info"></i>
+
+                                <p>
+                                    Essential booking confirmations,
+                                    security alerts, and important
+                                    appointment changes may still be
+                                    delivered regardless of your
+                                    optional notification preferences.
+                                    Actual delivery requires backend
+                                    integration.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =====================================
+                             SECURITY AND PRIVACY
+                        ====================================== -->
+
+                        <section class="dashboard-card student-settings-panel"
+                                 id="securityPanel"
+                                 data-settings-panel="security"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Security and Privacy</h3>
+
+                                    <p>
+                                        Protect your account and
+                                        personal information.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <!-- CHANGE PASSWORD -->
+
+                            <div class="settings-section-heading">
+
+                                <h4>Change Password</h4>
+
+                                <p>
+                                    Update your password to help
+                                    keep your account secure.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-form-grid">
+
+                                <div class="settings-field full-width">
+
+                                    <label for="currentStudentPassword">
+                                        Current Password
+                                    </label>
+
+                                    <div class="settings-password-field">
+
+                                        <input type="password"
+                                               id="currentStudentPassword"
+                                               autocomplete="current-password"
+                                               placeholder="Enter current password"
+                                               disabled>
+
+                                        <button type="button"
+                                                class="settings-password-toggle"
+                                                data-password-target="currentStudentPassword"
+                                                aria-label="Show current password"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="newStudentPassword">
+                                        New Password
+                                    </label>
+
+                                    <div class="settings-password-field">
+
+                                        <input type="password"
+                                               id="newStudentPassword"
+                                               autocomplete="new-password"
+                                               placeholder="Enter new password"
+                                               disabled>
+
+                                        <button type="button"
+                                                class="settings-password-toggle"
+                                                data-password-target="newStudentPassword"
+                                                aria-label="Show new password"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="confirmStudentPassword">
+                                        Confirm New Password
+                                    </label>
+
+                                    <div class="settings-password-field">
+
+                                        <input type="password"
+                                               id="confirmStudentPassword"
+                                               autocomplete="new-password"
+                                               placeholder="Confirm new password"
+                                               disabled>
+
+                                        <button type="button"
+                                                class="settings-password-toggle"
+                                                data-password-target="confirmStudentPassword"
+                                                aria-label="Show confirmed password"
+                                                disabled>
+
+                                            <i data-lucide="eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-password-requirements">
+
+                                <h4>Password Recommendations</h4>
+
+                                <ul>
+
+                                    <li>
+                                        Use a long and unique password.
+                                    </li>
+
+                                    <li>
+                                        Avoid using personal information.
+                                    </li>
+
+                                    <li>
+                                        Avoid reusing passwords from
+                                        other accounts.
+                                    </li>
+
+                                    <li>
+                                        Never share your password
+                                        with anyone.
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                            <button type="button"
+                                    class="student-primary-btn"
+                                    id="changeStudentPassword"
+                                    disabled>
+
+                                <i data-lucide="lock-keyhole"></i>
+
+                                Update Password
+
+                            </button>
+
+                            <div class="settings-information-notice">
+
+                                <i data-lucide="info"></i>
+
+                                <p>
+                                    Password management will become
+                                    available after secure authentication
+                                    and database integration.
+                                    Do not enter real passwords
+                                    in the prototype.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <!-- ACCOUNT SECURITY -->
+
+                            <div class="settings-section-heading">
+
+                                <h4>Account Security</h4>
+
+                                <p>
+                                    Manage access to your account.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-security-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="monitor-smartphone"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Active Sessions</strong>
+
+                                    <p>
+                                        Review devices currently
+                                        signed in to your account.
+                                    </p>
+
+                                </div>
+
+                                <button type="button"
+                                        class="student-outline-btn"
+                                        id="manageStudentSessions"
+                                        disabled>
+
+                                    Manage
+
+                                </button>
+
+                            </div>
+
+                            <div class="settings-security-row">
+
+                                <div class="settings-toggle-icon">
+
+                                    <i data-lucide="log-out"></i>
+
+                                </div>
+
+                                <div class="settings-toggle-description">
+
+                                    <strong>Sign Out Other Devices</strong>
+
+                                    <p>
+                                        End other active account sessions.
+                                    </p>
+
+                                </div>
+
+                                <button type="button"
+                                        class="student-outline-btn"
+                                        id="signOutOtherStudentDevices"
+                                        disabled>
+
+                                    Sign Out
+
+                                </button>
+
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <!-- DATA PRIVACY -->
+
+                            <div class="settings-section-heading">
+
+                                <h4>Data Privacy</h4>
+
+                                <p>
+                                    Understand how your personal
+                                    information is handled.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-privacy-card">
+
+                                <i data-lucide="shield"></i>
+
+                                <div>
+
+                                    <h4>Personal Information</h4>
+
+                                    <p>
+                                        NexSlot is designed to use your
+                                        personal information for appointment
+                                        management, account administration,
+                                        payment records, and student support.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-privacy-card">
+
+                                <i data-lucide="lock"></i>
+
+                                <div>
+
+                                    <h4>Account Access</h4>
+
+                                    <p>
+                                        Your appointment and account
+                                        information should only be accessible
+                                        to you and authorized school
+                                        personnel when necessary.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-privacy-card">
+
+                                <i data-lucide="file-text"></i>
+
+                                <div>
+
+                                    <h4>Privacy Concerns</h4>
+
+                                    <p>
+                                        Contact the driving school if you
+                                        have concerns regarding your
+                                        personal information.
+                                    </p>
+
+                                    <a href="feedback-support.html"
+                                       class="student-text-link">
+
+                                        Contact Support
+
+                                        <i data-lucide="arrow-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =====================================
+                             SAVE CHANGES BAR
+                        ====================================== -->
+
+                        <div class="settings-save-bar"
+                             id="studentSettingsSaveBar">
+
+                            <div class="settings-save-information">
+
+                                <i data-lucide="info"></i>
+
+                                <div>
+
+                                    <strong id="studentSettingsSaveTitle">
+                                        No unsaved changes
+                                    </strong>
+
+                                    <p id="studentSettingsSaveDescription">
+                                        Your preferences are up to date.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-button-group">
+
+                                <button type="button"
+                                        class="student-outline-btn"
+                                        id="discardStudentSettings"
+                                        disabled>
+
+                                    Discard Changes
+
+                                </button>
+
+                                <button type="submit"
+                                        class="student-primary-btn"
+                                        id="saveStudentSettings"
+                                        disabled>
+
+                                    <i data-lucide="save"></i>
+
+                                    Save Changes
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="settings-form-message"
+                             id="studentSettingsMessage"
+                             role="status"
+                             aria-live="polite"
+                             hidden></div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+                <p>Student Portal</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     SETTINGS TOAST NOTIFICATION
+====================================== -->
+
+<div class="student-settings-toast"
+     id="studentSettingsToast"
+     role="status"
+     aria-live="polite"
+     hidden>
+
+    <div class="settings-toast-icon"
+         id="studentSettingsToastIcon">
+
+        <i data-lucide="circle-check"></i>
+
+    </div>
+
+    <div>
+
+        <strong id="studentSettingsToastTitle"></strong>
+
+        <p id="studentSettingsToastMessage"></p>
+
+    </div>
+
+    <button type="button"
+            id="closeStudentSettingsToast"
+            aria-label="Dismiss notification">
+
+        <i data-lucide="x"></i>
+
+    </button>
+
+</div>
+
+</body>
+
+</html>

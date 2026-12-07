@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | NexSlot</title>
+
+    <!-- SHARED CSS -->
+
+    <link rel="stylesheet"
+          href="../../assets/css/admin/admin.css">
+
+    <!-- LUCIDE ICONS -->
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- SHARED PROFILE DROPDOWN -->
+
+    <script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout student-layout clean-student-layout reference-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+            <div class="brand-text">
+
+                <h1>Success</h1>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Student navigation">
+
+            <a href="dashboard.html"
+               class="nav-item active"
+               aria-current="page">
+                Dashboard
+            </a>
+
+            <a href="my-appointment.html" class="nav-item">
+                My Appointment
+            </a>
+
+            <a href="feedback-support.html" class="nav-item">
+                Feedback and Support
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+               class="nav-item logout-link">
+
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="notification-badge"
+                          id="studentNotificationBadge"
+                          hidden>
+                        0
+                    </span>
+
+                </a>
+
+                <!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong id="topbarStudentName"
+                    data-auth-name>
+                Juan Dela Cruz
+            </strong>
+
+            <span data-auth-role>Student</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+<a href="settings.html"
+   class="profile-dropdown-item">
+
+    <i data-lucide="settings"></i>
+
+    <span>Settings</span>
+
+</a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <a href="feedback-support.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </a>
+
+        <!-- PURCHASE HISTORY -->
+
+<a href="purchase-history.html"
+   class="profile-dropdown-item">
+
+    <i data-lucide="receipt"></i>
+
+    <span>Purchase History</span>
+
+</a>
+
+        <!-- LOG OUT -->
+
+        <a href="../login.html"
+           class="profile-dropdown-item profile-dropdown-logout"
+           data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+
+        <main class="dashboard-content student-dashboard-page"
+              id="cleanStudentDashboard">
+
+
+            <!-- APPOINTMENT AND CALENDAR -->
+
+            <section class="student-dashboard-grid">
+
+                <!-- UPCOMING APPOINTMENT -->
+
+                <article class="dashboard-card student-upcoming-card">
+
+                    <div class="clean-card-heading">
+                        <h3>Upcoming Appointment</h3>
+                    </div>
+
+                    <div id="studentUpcomingAppointment" hidden>
+
+                        <div class="clean-course-heading">
+
+                            <h4 id="upcomingCourse">
+                                Practical Driving Course
+                            </h4>
+
+                            <span class="status-badge confirmed"
+                                  id="upcomingStatus">
+                                Confirmed
+                            </span>
+
+                        </div>
+
+                        <div class="clean-appointment-details">
+
+                            <p id="upcomingDate">—</p>
+
+                            <p id="upcomingTime">—</p>
+
+                            <p>
+                                Instructor:
+                                <span id="upcomingInstructor">—</span>
+                            </p>
+
+                        </div>
+
+                        <div class="clean-appointment-actions">
+
+                            <a href="my-appointment.html"
+                               class="student-primary-btn"
+                               id="rescheduleUpcoming">
+                                Reschedule
+                            </a>
+
+                            <a href="my-appointment.html"
+                               class="student-outline-btn"
+                               id="cancelUpcoming">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="student-empty-state"
+                         id="studentUpcomingEmpty">
+
+                        <h4>No Upcoming Appointment</h4>
+
+                        <p>Schedule your next driving lesson.</p>
+
+                        <a href="../booking.html"
+                           class="student-primary-btn">
+                            Book Appointment
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- CALENDAR -->
+
+                <article class="dashboard-card student-calendar-card">
+
+                    <div class="student-calendar-navigation">
+
+                        <button type="button"
+                                id="studentCalendarPrevious"
+                                aria-label="Previous month">
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <h4 id="studentCalendarMonth"></h4>
+
+                        <button type="button"
+                                id="studentCalendarNext"
+                                aria-label="Next month">
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="student-calendar-weekdays">
+
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+
+                    </div>
+
+                    <div class="student-calendar-days"
+                         id="studentCalendarDays">
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- STANDBY RECOVERY OFFER -->
+
+            <section class="dashboard-card student-recovery-card"
+                     id="studentRecoveryCard"
+                     hidden>
+
+                <div class="clean-card-heading">
+                    <h3>Available Alternative Schedule</h3>
+                </div>
+
+                <p class="student-recovery-description">
+                    An alternative appointment matching your
+                    preferred schedule is available.
+                </p>
+
+                <dl class="student-recovery-details">
+
+                    <div class="student-detail-item">
+                        <dt>Course</dt>
+                        <dd id="recoveryOfferCourse">—</dd>
+                    </div>
+
+                    <div class="student-detail-item">
+                        <dt>Date</dt>
+                        <dd id="recoveryOfferDate">—</dd>
+                    </div>
+
+                    <div class="student-detail-item">
+                        <dt>Time</dt>
+                        <dd id="recoveryOfferTime">—</dd>
+                    </div>
+
+                    <div class="student-detail-item">
+                        <dt>Instructor</dt>
+                        <dd id="recoveryOfferInstructor">—</dd>
+                    </div>
+
+                </dl>
+
+                <a href="my-appointment.html"
+                   class="student-primary-btn"
+                   id="viewRecoveryOffer">
+                    Review Offer
+                </a>
+
+            </section>
+
+            <!-- QUICK ACTION CARDS -->
+
+            <section class="quick-actions-grid"
+                     aria-label="Quick actions">
+
+                <a href="../booking.html"
+                   class="quick-action-item">
+
+                    <div class="quick-action-text">
+
+                        <h4>Book Appointment</h4>
+
+                        <p>
+                            Schedule your driving lesson
+                            in just a few steps.
+                        </p>
+
+                    </div>
+
+                    <i data-lucide="chevron-right"
+                       class="quick-action-arrow"></i>
+
+                </a>
+
+                <a href="my-appointment.html?view=waitlist"
+                   class="quick-action-item">
+
+                    <div class="quick-action-text">
+
+                        <h4>Join Waitlist</h4>
+
+                        <p>
+                            Be notified when a slot
+                            becomes available.
+                        </p>
+
+                    </div>
+
+                    <i data-lucide="chevron-right"
+                       class="quick-action-arrow"></i>
+
+                </a>
+
+                <a href="my-appointment.html?view=history"
+                   class="quick-action-item">
+
+                    <div class="quick-action-text">
+
+                        <h4>Appointment History</h4>
+
+                        <p>
+                            View your past and
+                            completed appointments.
+                        </p>
+
+                    </div>
+
+                    <i data-lucide="chevron-right"
+                       class="quick-action-arrow"></i>
+
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

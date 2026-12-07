@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/profile.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/profile.js" defer></script>
+<script src="../../assets/js/shared/profile-service.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+
+                <h1>Success</h1>
+
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Admin navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="appointments.html" class="nav-item">
+                <i data-lucide="calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+
+            <a href="schedules.html" class="nav-item">
+                <i data-lucide="calendar-days"></i>
+                <span>Schedules</span>
+            </a>
+
+            <a href="students.html" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="instructors.html" class="nav-item">
+                <i data-lucide="users"></i>
+                <span>Instructors</span>
+            </a>
+
+            <a href="standby-recovery.html" class="nav-item">
+                <i data-lucide="refresh-cw"></i>
+                <span>Standby Recovery</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <div class="main-content">
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Profile</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item"
+           aria-current="page">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="dashboard-content admin-profile-page">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <p class="page-label">
+                        ACCOUNT MANAGEMENT
+                    </p>
+
+                    <h2>My Profile</h2>
+
+                    <p class="page-description">
+                        View your personal information,
+                        account details, and administrator access.
+                    </p>
+
+                </div>
+
+                <div class="current-date">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span id="currentDate">
+                        Current Date
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 PROFILE OVERVIEW
+            ====================================== -->
+
+            <section class="dashboard-card profile-overview-card">
+
+                <div class="profile-cover">
+
+                    <div class="profile-cover-decoration"></div>
+
+                    <div class="profile-cover-brand">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-overview-content">
+
+                    <div class="profile-identity">
+
+                        <div class="profile-large-avatar"
+                             id="adminProfileAvatar">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <div class="profile-identity-details">
+
+                            <h3 id="adminProfileName" data-profile-field="full_name">Loading...
+</h3>
+
+                            <p id="adminProfileEmail" data-profile-field="email">Loading...
+</p>
+
+                            <div class="profile-badges">
+
+                                <span class="profile-role-badge">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                    Administrator
+
+                                </span>
+
+                                <span class="profile-status-badge">
+
+                                    <span class="profile-status-dot"></span>
+                                    <span data-profile-field="status">Loading...</span>
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <a href="settings.html#account"
+                       class="profile-primary-btn">
+
+                        <i data-lucide="square-pen"></i>
+
+                        Edit Profile
+
+                    </a>
+
+                </div>
+
+                <div class="profile-overview-meta">
+
+                    <div class="profile-meta-item">
+
+                        <i data-lucide="building-2"></i>
+
+                        <div>
+
+                            <span>Organization</span>
+
+                            <strong>
+                                Success Technical &amp;
+                                Vocational School, Inc.
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-meta-item">
+
+                        <i data-lucide="briefcase-business"></i>
+
+                        <div>
+
+                            <span>Department</span>
+
+                            <strong>Administration</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-meta-item">
+
+                        <i data-lucide="fingerprint"></i>
+
+                        <div>
+
+                            <span>Account ID</span>
+
+                            <strong data-profile-field="user_id">Loading...</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 PROFILE INFORMATION GRID
+            ====================================== -->
+
+            <div class="profile-information-grid">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <section class="dashboard-card profile-information-card">
+
+                    <div class="profile-section-header">
+
+                        <div class="profile-section-icon">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Personal Information</h3>
+
+                            <p>Your registered personal details.</p>
+
+                        </div>
+
+                    </div>
+
+                    <dl class="profile-details-grid">
+
+                        <div class="profile-detail-item">
+
+                            <dt>First Name</dt>
+
+                            <dd id="profileFirstName" data-profile-field="first_name">Loading...
+</dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Last Name</dt>
+
+                            <dd id="profileLastName" data-profile-field="last_name">Loading...
+</dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Email Address</dt>
+
+                            <dd id="profileEmail" data-profile-field="email">Loading...
+</dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Contact Number</dt>
+
+                            <dd id="profileContact" data-profile-field="contact_number">Loading...
+</dd>
+
+                        </div>
+
+                    </dl>
+
+                    <div class="profile-card-footer">
+
+                        <a href="settings.html#account"
+                           class="profile-text-link">
+
+                            Manage Personal Information
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- ACCOUNT INFORMATION -->
+
+                <section class="dashboard-card profile-information-card">
+
+                    <div class="profile-section-header">
+
+                        <div class="profile-section-icon">
+
+                            <i data-lucide="contact-round"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Account Information</h3>
+
+                            <p>Your administrator account details.</p>
+
+                        </div>
+
+                    </div>
+
+                    <dl class="profile-details-grid">
+
+                        <div class="profile-detail-item">
+
+                            <dt>Account ID</dt>
+                            <dd data-profile-field="user_id">Loading...</dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Account Type</dt>
+                            <dd data-profile-field="role">Loading...</dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Account Status</dt>
+
+                            <dd>
+
+                                <span class="profile-status-badge">
+
+                                    <span class="profile-status-dot"></span>
+                                    <span data-profile-field="status">Loading...</span>
+
+                                </span>
+
+                            </dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Account Provisioning</dt>
+
+                            <dd>Authorized Administration</dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Date Registered</dt>
+
+                            <dd data-profile-field="created_at">Loading...</dd>
+
+                        </div>
+
+                        <div class="profile-detail-item">
+
+                            <dt>Last Login</dt>
+
+                            <dd data-profile-field="last_login_at">Loading...</dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+            </div>
+
+            <!-- =====================================
+                 ROLES AND PERMISSIONS
+            ====================================== -->
+
+            <section class="dashboard-card profile-permissions-card">
+
+                <div class="profile-section-header">
+
+                    <div class="profile-section-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Roles and Permissions</h3>
+
+                        <p>
+                            Intended administrator access
+                            and system responsibilities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-permissions-grid">
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="calendar-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Appointment Management</h4>
+
+                            <p>
+                                View appointments, review booking
+                                requests, and manage confirmations
+                                and rescheduling requests.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="calendar-days"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Schedule Management</h4>
+
+                            <p>
+                                Manage instructor availability
+                                and schedule adjustments.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="users"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>User Management</h4>
+
+                            <p>
+                                Manage instructor accounts
+                                and view student records.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="refresh-cw"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Standby Recovery</h4>
+
+                            <p>
+                                Monitor urgent vacancies,
+                                eligible students, and recovery records.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="wallet"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Payment Management</h4>
+
+                            <p>
+                                Review payment records,
+                                methods, and verification status.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Reports and Analytics</h4>
+
+                            <p>
+                                Review appointment statistics,
+                                recovery performance, and reports.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="messages-square"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Communication</h4>
+
+                            <p>
+                                Manage messages and review
+                                system notifications.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="profile-permission-item">
+
+                        <div class="permission-icon">
+
+                            <i data-lucide="settings"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h4>System Configuration</h4>
+
+                            <p>
+                                Manage school information,
+                                system preferences, and policies.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- APPOINTMENT RESTRICTION -->
+
+                <div class="profile-restriction-notice">
+
+                    <i data-lucide="shield-alert"></i>
+
+                    <div>
+
+                        <h4>Appointment Cancellation Restriction</h4>
+
+                        <p>
+                            Administrators and instructors cannot
+                            initiate appointment cancellations.
+                            Only registered students and verified
+                            guest students may cancel their own
+                            appointments, subject to the driving
+                            school's No Refund Policy.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 ACCOUNT SECURITY
+            ====================================== -->
+
+            <section class="dashboard-card profile-security-card">
+
+                <div class="profile-section-header">
+
+                    <div class="profile-section-icon">
+
+                        <i data-lucide="lock-keyhole"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Account Security</h3>
+
+                        <p>
+                            Manage your account protection
+                            and security preferences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- PASSWORD -->
+
+                <div class="profile-security-row">
+
+                    <div class="security-row-icon">
+
+                        <i data-lucide="key-round"></i>
+
+                    </div>
+
+                    <div class="security-row-content">
+
+                        <h4>Password Management</h4>
+
+                        <p>
+                            Password changes require secure
+                            account authentication.
+                        </p>
+
+                    </div>
+
+                    <a href="settings.html#account"
+                       class="profile-secondary-btn">
+
+                        Manage Password
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- TWO FACTOR AUTHENTICATION -->
+
+                <div class="profile-security-row">
+
+                    <div class="security-row-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div class="security-row-content">
+
+                        <h4>Two-Factor Authentication</h4>
+
+                        <p>
+                            Additional account protection
+                            through identity verification.
+                        </p>
+
+                    </div>
+
+                    <span class="profile-neutral-badge">
+
+                        Not yet implemented
+
+                    </span>
+
+                </div>
+
+                <!-- LOGIN ALERTS -->
+
+                <div class="profile-security-row">
+
+                    <div class="security-row-icon">
+
+                        <i data-lucide="bell-ring"></i>
+
+                    </div>
+
+                    <div class="security-row-content">
+
+                        <h4>Login Alerts</h4>
+
+                        <p>
+                            Configure alerts for account
+                            login activities.
+                        </p>
+
+                    </div>
+
+                    <a href="settings.html#security"
+                       class="profile-secondary-btn">
+
+                        Preferences
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- PRIVACY -->
+
+                <div class="profile-security-row">
+
+                    <div class="security-row-icon">
+
+                        <i data-lucide="file-lock-2"></i>
+
+                    </div>
+
+                    <div class="security-row-content">
+
+                        <h4>Privacy and Security Settings</h4>
+
+                        <p>
+                            Review account privacy and
+                            security configuration.
+                        </p>
+
+                    </div>
+
+                    <a href="settings.html#security"
+                       class="profile-secondary-btn">
+
+                        Open Settings
+
+                        <i data-lucide="chevron-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 FOOTER
+            ====================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+  
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,596 @@
+
+/* =========================================
+   NEXSLOT - SHARED NAVIGATION BAR
+   SUCCESS DRIVING SCHOOL
+========================================= */
+
+html {
+    overflow-y: scroll;
+}
+
+/* =========================================
+   STICKY NAVIGATION BAR
+========================================= */
+
+header.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+    max-width: none;
+    min-height: 80px;
+
+    margin: 0;
+    padding: 10px 4%;
+
+    background: #ffffff;
+    border-bottom: none;
+    box-shadow: none;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+    gap: 24px;
+
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+header.navbar *,
+header.navbar *::before,
+header.navbar *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   LOGO AND BRAND NAME
+   SUCCESS DRIVING SCHOOL
+========================================= */
+
+header.navbar .brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    justify-self: start;
+
+    gap: 10px;
+
+    width: max-content;
+    margin: 0;
+    padding: 0;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    flex-shrink: 0;
+    transform: none;
+}
+
+/* =========================================
+   LOGO IMAGE
+========================================= */
+
+header.navbar .brand img {
+    display: block;
+
+    width: 60px;
+    height: 60px;
+
+    min-width: 60px;
+    max-width: 60px;
+
+    min-height: 60px;
+    max-height: 60px;
+
+    object-fit: contain;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    flex-shrink: 0;
+    transform: none;
+}
+
+/* =========================================
+   VERTICAL DIVIDER
+========================================= */
+
+header.navbar .brand-divider {
+    display: block;
+
+    width: 1px;
+    height: 36px;
+
+    background: #d5e1ef;
+
+    margin: 0;
+    padding: 0;
+
+    flex-shrink: 0;
+}
+
+/* =========================================
+   BRAND NAME CONTAINER
+========================================= */
+
+header.navbar .brand-name {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 3px;
+
+    margin: 0;
+    padding: 0;
+
+    flex-shrink: 0;
+}
+
+/* =========================================
+   SUCCESS - MAIN BRAND NAME
+========================================= */
+
+header.navbar .brand-title {
+    display: block;
+
+    color: #081b3d;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+
+    line-height: 1.05;
+    letter-spacing: -0.6px;
+
+    margin: 0;
+    padding: 0;
+
+    white-space: nowrap;
+    transform: none;
+}
+
+/* =========================================
+   DRIVING SCHOOL - BRAND SUBTITLE
+========================================= */
+
+header.navbar .brand-subtitle {
+    display: block;
+
+    color: #2563eb;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   CENTER NAVIGATION LINKS
+========================================= */
+
+header.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+
+    gap: clamp(24px, 3vw, 52px);
+
+    width: max-content;
+    margin: 0;
+    padding: 0;
+
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+}
+
+/* DEFAULT NAVIGATION LINKS */
+
+header.navbar .nav-links a,
+header.navbar .nav-links a:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #243e60;
+    background: transparent;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-decoration: none;
+
+    width: auto;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    transform: none;
+
+    transition: color 0.25s ease;
+}
+
+/* ACTIVE AND HOVER LINKS */
+
+header.navbar .nav-links a:hover,
+header.navbar .nav-links a.active,
+header.navbar .nav-links a:active,
+header.navbar .nav-links a[aria-current="page"] {
+    color: #0062ed;
+    background: transparent;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    box-shadow: none;
+
+    transform: none;
+}
+
+/* REMOVE UNWANTED INDICATORS */
+
+header.navbar .nav-links a::before,
+header.navbar .nav-links a::after {
+    content: none;
+}
+
+/* =========================================
+   RIGHT SIDE NAVIGATION ACTIONS
+========================================= */
+
+header.navbar .nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: end;
+
+    gap: 26px;
+
+    width: max-content;
+    margin: 0;
+    padding: 0;
+
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+}
+
+/* LOGIN BUTTON */
+
+header.navbar .login-btn,
+header.navbar .login-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #081b3d;
+    background: transparent;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    white-space: nowrap;
+    text-decoration: none;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    box-shadow: none;
+
+    cursor: pointer;
+    transform: none;
+
+    transition: color 0.25s ease;
+}
+
+header.navbar .login-btn:hover,
+header.navbar .login-btn:active,
+header.navbar .login-btn.active {
+    color: #0062ed;
+    background: transparent;
+    font-weight: 700;
+    transform: none;
+}
+
+/* =========================================
+   BOOK APPOINTMENT BUTTON
+========================================= */
+
+header.navbar .book-btn,
+header.navbar .book-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    min-height: 44px;
+
+    background: #0062ed;
+    color: #ffffff;
+
+    padding: 10px 24px;
+    margin: 0;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    white-space: nowrap;
+    text-decoration: none;
+
+    box-shadow: 0 5px 15px rgba(0, 98, 237, 0.12);
+
+    transform: none;
+    cursor: pointer;
+
+    transition: background-color 0.25s ease;
+}
+
+header.navbar .book-btn:hover,
+header.navbar .book-btn:active,
+header.navbar .book-btn.active {
+    background: #0053cf;
+    color: #ffffff;
+    font-weight: 700;
+    transform: none;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+header.navbar a:focus-visible,
+header.navbar button:focus-visible {
+    outline: 2px solid #0062ed;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1250px) {
+
+header.navbar {
+    min-height: 76px;
+    padding: 8px 3%;
+    gap: 18px;
+}
+
+    header.navbar .brand {
+        gap: 10px;
+    }
+
+    header.navbar .brand-title {
+        font-size: 21px;
+    }
+
+    header.navbar .brand img {
+        width: 60px;
+        height: 60px;
+
+        min-width: 60px;
+        max-width: 60px;
+
+        min-height: 60px;
+        max-height: 60px;
+    }
+
+    header.navbar .nav-links {
+        gap: 22px;
+    }
+
+    header.navbar .nav-links a,
+    header.navbar .nav-links a:visited,
+    header.navbar .nav-links a:hover,
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a:active,
+    header.navbar .nav-links a[aria-current="page"] {
+        font-size: 15px;
+    }
+
+    header.navbar .nav-actions {
+        gap: 16px;
+    }
+
+    header.navbar .login-btn,
+    header.navbar .login-btn:visited {
+        font-size: 15px;
+    }
+
+    header.navbar .book-btn,
+    header.navbar .book-btn:visited {
+        font-size: 14px;
+        padding: 13px 18px;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+header.navbar {
+    grid-template-columns: 1fr 1fr;
+    min-height: auto;
+    padding: 10px 4%;
+    gap: 12px;
+}
+
+    header.navbar .brand {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    header.navbar .nav-actions {
+        grid-column: 2;
+        grid-row: 1;
+
+        width: auto;
+        justify-self: end;
+        justify-content: flex-end;
+    }
+
+    header.navbar .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        width: 100%;
+
+        justify-content: center;
+        justify-self: center;
+
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 540px) {
+
+header.navbar {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 10px;
+    padding: 10px 4%;
+}
+
+    header.navbar .brand {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    header.navbar .brand img {
+        width: 45px;
+        height: 45px;
+
+        min-width: 45px;
+        max-width: 45px;
+
+        min-height: 45px;
+        max-height: 45px;
+    }
+
+    header.navbar .brand-title {
+        font-size: 19px;
+    }
+
+    header.navbar .nav-links {
+        grid-column: 1;
+        grid-row: 2;
+        gap: 18px;
+    }
+
+    header.navbar .nav-links a,
+    header.navbar .nav-links a:visited,
+    header.navbar .nav-links a:hover,
+    header.navbar .nav-links a.active,
+    header.navbar .nav-links a:active,
+    header.navbar .nav-links a[aria-current="page"] {
+        font-size: 13px;
+    }
+
+    header.navbar .nav-actions {
+        grid-column: 1;
+        grid-row: 3;
+
+        width: 100%;
+
+        justify-content: center;
+        justify-self: center;
+    }
+
+    header.navbar .book-btn,
+    header.navbar .book-btn:visited {
+        font-size: 12px;
+        min-height: 42px;
+        padding: 12px 16px;
+        border-radius: 10px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE SUCCESS BRANDING
+========================================= */
+
+@media (max-width: 1250px) {
+
+    header.navbar .brand {
+        gap: 8px;
+    }
+
+    header.navbar .brand-title {
+        font-size: 23px;
+    }
+
+    header.navbar .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    header.navbar .brand-divider {
+        height: 32px;
+    }
+}
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 540px) {
+
+    header.navbar .brand {
+        gap: 8px;
+    }
+
+    header.navbar .brand-title {
+        font-size: 21px;
+    }
+
+    header.navbar .brand-subtitle {
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+
+    header.navbar .brand-divider {
+        height: 28px;
+    }
+}

@@ -1,0 +1,1826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/settings.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/settings.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+                <h1>Success</h1>
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="appointments.html" class="nav-item">
+                <i data-lucide="calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+
+            <a href="schedules.html" class="nav-item">
+                <i data-lucide="calendar-days"></i>
+                <span>Schedules</span>
+            </a>
+
+            <a href="students.html" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="instructors.html" class="nav-item">
+                <i data-lucide="users"></i>
+                <span>Instructors</span>
+            </a>
+
+            <a href="standby-recovery.html" class="nav-item">
+                <i data-lucide="refresh-cw"></i>
+                <span>Standby Recovery</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Reports</span>
+            </a>
+
+            <p class="nav-label">PREFERENCES</p>
+
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+ <div class="breadcrumb">
+
+    <strong>Settings</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-content settings-page">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <p class="page-label">SYSTEM PREFERENCES</p>
+
+                    <h2>Settings</h2>
+
+                    <p class="page-description">
+                        Manage your account, system preferences,
+                        and driving school operations.
+                    </p>
+
+                </div>
+
+                <div class="current-date">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span id="currentDate">Current Date</span>
+
+                </div>
+
+            </section>
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    Settings preview. System-wide changes require
+                    backend integration and authorized access.
+                </p>
+
+            </div>
+
+            <div class="settings-layout">
+
+                <!-- SETTINGS CATEGORY NAVIGATION -->
+
+                <aside class="settings-navigation dashboard-card">
+
+                    <h3>Settings</h3>
+
+                    <p class="settings-nav-label">
+                        PERSONAL PREFERENCES
+                    </p>
+
+                    <button type="button"
+                            class="settings-nav-btn active"
+                            data-panel="account"
+                            aria-pressed="true">
+
+                        <i data-lucide="user-round"></i>
+                        <span>Account</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="appearance"
+                            aria-pressed="false">
+
+                        <i data-lucide="palette"></i>
+                        <span>Appearance</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="notifications"
+                            aria-pressed="false">
+
+                        <i data-lucide="bell"></i>
+                        <span>Notifications</span>
+
+                    </button>
+
+                    <p class="settings-nav-label">
+                        SCHOOL OPERATIONS
+                    </p>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="appointments"
+                            aria-pressed="false">
+
+                        <i data-lucide="calendar-check"></i>
+                        <span>Appointments</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="availability"
+                            aria-pressed="false">
+
+                        <i data-lucide="calendar-clock"></i>
+                        <span>Instructor Availability</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="recovery"
+                            aria-pressed="false">
+
+                        <i data-lucide="refresh-cw"></i>
+                        <span>Standby Recovery</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="payments"
+                            aria-pressed="false">
+
+                        <i data-lucide="wallet"></i>
+                        <span>Payments</span>
+
+                    </button>
+
+                    <p class="settings-nav-label">
+                        SYSTEM AND SECURITY
+                    </p>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="security"
+                            aria-pressed="false">
+
+                        <i data-lucide="shield-check"></i>
+                        <span>Privacy and Security</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="settings-nav-btn"
+                            data-panel="system"
+                            aria-pressed="false">
+
+                        <i data-lucide="settings-2"></i>
+                        <span>System Management</span>
+
+                    </button>
+
+                </aside>
+
+                <!-- SETTINGS CONTENT -->
+
+                <div class="settings-content">
+
+                    <form id="settingsForm">
+
+                        <!-- =========================
+                             ACCOUNT SETTINGS
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-account"
+                                 data-settings-panel="account">
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Account Settings</h3>
+
+                                <p>
+                                    Manage your personal information
+                                    and account details.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Profile Picture</h4>
+
+                                <div class="settings-profile-row">
+
+                                    <div class="settings-avatar"
+                                         id="settingsAvatar">
+
+                                        <i data-lucide="user-round"></i>
+
+                                    </div>
+
+                                    <div>
+
+                                        <label class="settings-secondary-btn"
+                                               for="profilePicture">
+
+                                            <i data-lucide="upload"></i>
+                                            Upload Picture
+
+                                        </label>
+
+                                        <input type="file"
+                                               id="profilePicture"
+                                               accept="image/png,image/jpeg,image/webp"
+                                               hidden>
+
+                                        <p class="settings-help">
+                                            JPG, PNG or WEBP. Maximum 2 MB.
+                                        </p>
+
+                                        <button type="button"
+                                                class="settings-text-btn"
+                                                id="removeProfilePicture">
+
+                                            Remove Picture
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Personal Information</h4>
+
+                                <div class="settings-form-grid">
+
+                                    <div class="settings-field">
+
+                                        <label for="adminFirstName">
+                                            First Name
+                                        </label>
+
+                                        <input type="text"
+                                               id="adminFirstName"
+                                               value="Sample"
+                                               maxlength="80">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="adminLastName">
+                                            Last Name
+                                        </label>
+
+                                        <input type="text"
+                                               id="adminLastName"
+                                               value="Administrator"
+                                               maxlength="80">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="adminEmail">
+                                            Email Address
+                                        </label>
+
+                                        <input type="email"
+                                               id="adminEmail"
+                                               value="admin@example.com">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="adminContact">
+                                            Contact Number
+                                        </label>
+
+                                        <input type="tel"
+                                               id="adminContact"
+                                               placeholder="09XXXXXXXXX">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="adminRole">
+                                            Account Role
+                                        </label>
+
+                                        <input type="text"
+                                               id="adminRole"
+                                               value="Administrator"
+                                               readonly>
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="adminAccountStatus">
+                                            Account Status
+                                        </label>
+
+                                        <input type="text"
+                                               id="adminAccountStatus"
+                                               value="Active"
+                                               readonly>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Password Management</h4>
+
+                                <p class="settings-help">
+                                    Password changes require identity
+                                    verification and secure authentication.
+                                </p>
+
+                                <button type="button"
+                                        class="settings-secondary-btn"
+                                        id="changePasswordBtn"
+                                        disabled>
+
+                                    <i data-lucide="lock-keyhole"></i>
+                                    Change Password
+
+                                </button>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             APPEARANCE SETTINGS
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-appearance"
+                                 data-settings-panel="appearance"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Appearance Settings</h3>
+
+                                <p>
+                                    Customize the appearance of your portal.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Theme Mode</h4>
+
+                                <div class="theme-options">
+
+                                    <label class="theme-option">
+
+                                        <input type="radio"
+                                               name="themeMode"
+                                               value="light"
+                                               checked>
+
+                                        <div class="theme-preview light-preview">
+
+                                            <div class="preview-sidebar"></div>
+
+                                            <div class="preview-content">
+                                                <div></div>
+                                                <div></div>
+                                                <div></div>
+                                            </div>
+
+                                        </div>
+
+                                        <strong>Light Mode</strong>
+
+                                        <span>Default white and blue theme</span>
+
+                                    </label>
+
+                                    <label class="theme-option">
+
+                                        <input type="radio"
+                                               name="themeMode"
+                                               value="dark">
+
+                                        <div class="theme-preview dark-preview">
+
+                                            <div class="preview-sidebar"></div>
+
+                                            <div class="preview-content">
+                                                <div></div>
+                                                <div></div>
+                                                <div></div>
+                                            </div>
+
+                                        </div>
+
+                                        <strong>Dark Mode</strong>
+
+                                        <span>Dark background and blue accents</span>
+
+                                    </label>
+
+                                    <label class="theme-option">
+
+                                        <input type="radio"
+                                               name="themeMode"
+                                               value="system">
+
+                                        <div class="theme-preview system-preview">
+
+                                            <i data-lucide="monitor"></i>
+
+                                        </div>
+
+                                        <strong>System Default</strong>
+
+                                        <span>Follow your device preference</span>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             NOTIFICATION SETTINGS
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-notifications"
+                                 data-settings-panel="notifications"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Notification Settings</h3>
+
+                                <p>
+                                    Choose which notifications you receive.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Notification Channels</h4>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Email Notifications</strong>
+                                        <p>Receive updates through email.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="emailNotifications"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>In-System Notifications</strong>
+                                        <p>Receive updates within NexSlot.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="systemNotifications"
+                                           checked>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Notification Preferences</h4>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>New Appointments</strong>
+                                        <p>Notify when a student books an appointment.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="notifyNewAppointment"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Appointment Confirmations</strong>
+                                        <p>Notify when appointments are confirmed.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="notifyConfirmation"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Student Cancellations</strong>
+                                        <p>Notify when a student cancels an appointment.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="notifyCancellation"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Rescheduling Updates</strong>
+                                        <p>Receive appointment schedule changes.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="notifyRescheduling"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Urgent Vacancies</strong>
+                                        <p>Receive standby recovery alerts.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="notifyUrgentVacancy"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Appointment Reminders</strong>
+                                        <p>Receive reminders for upcoming appointments.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="notifyReminders"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Payment Updates</strong>
+                                        <p>Receive payment verification updates.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="notifyPayments"
+                                           checked>
+
+                                </label>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             APPOINTMENT SETTINGS
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-appointments"
+                                 data-settings-panel="appointments"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Appointment Settings</h3>
+
+                                <p>
+                                    Configure booking and appointment policies.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Booking Configuration</h4>
+
+                                <div class="settings-form-grid">
+
+                                    <div class="settings-field">
+
+                                        <label for="approvalMode">
+                                            Appointment Approval
+                                        </label>
+
+                                        <select id="approvalMode">
+
+                                            <option value="manual">
+                                                Manual Admin Approval
+                                            </option>
+
+                                            <option value="automatic">
+                                                Automatic After Validation
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="reminderHours">
+                                            Reminder Before Appointment
+                                        </label>
+
+                                        <select id="reminderHours">
+
+                                            <option value="1">1 Hour</option>
+                                            <option value="12">12 Hours</option>
+                                            <option value="24" selected>24 Hours</option>
+                                            <option value="48">48 Hours</option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Guest Booking</strong>
+                                        <p>Allow students to book without an account.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           checked
+                                           disabled>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Cancellation and Rescheduling</h4>
+
+                                <div class="settings-policy-box">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                    <div>
+
+                                        <strong>Student-Initiated Cancellation</strong>
+
+                                        <p>
+                                            Only registered students and verified
+                                            guest students can initiate cancellation.
+                                            Administrators and instructors cannot
+                                            cancel student appointments.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="rescheduleApproval">
+                                        Rescheduling Approval
+                                    </label>
+
+                                    <select id="rescheduleApproval">
+
+                                        <option value="manual">
+                                            Manual Admin Approval
+                                        </option>
+
+                                        <option value="automatic">
+                                            Automatic After Availability Validation
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="cancellationWarning">
+                                        Cancellation Warning
+                                    </label>
+
+                                    <textarea id="cancellationWarning"
+                                              rows="6"
+                                              readonly>Are you sure you want to cancel your appointment? Please be reminded that NexSlot follows the driving school's No Refund Policy. Once your appointment is canceled, any payment already made will not be refunded. If you still wish to attend your driving lesson or exam, we recommend rescheduling your appointment instead.</textarea>
+
+                                </div>
+
+                                <p class="settings-help">
+                                    Cancellation requires student confirmation.
+                                    Rescheduling is recommended before cancellation.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             INSTRUCTOR AVAILABILITY
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-availability"
+                                 data-settings-panel="availability"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Instructor Availability</h3>
+
+                                <p>
+                                    Configure default instructor working schedules.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Default Working Days</h4>
+
+                                <div class="working-days">
+
+                                    <label>
+                                        <input type="checkbox"
+                                               name="workingDays"
+                                               value="mon"
+                                               checked>
+                                        Monday
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox"
+                                               name="workingDays"
+                                               value="tue"
+                                               checked>
+                                        Tuesday
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox"
+                                               name="workingDays"
+                                               value="wed"
+                                               checked>
+                                        Wednesday
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox"
+                                               name="workingDays"
+                                               value="thu"
+                                               checked>
+                                        Thursday
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox"
+                                               name="workingDays"
+                                               value="fri"
+                                               checked>
+                                        Friday
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox"
+                                               name="workingDays"
+                                               value="sat">
+                                        Saturday
+                                    </label>
+
+                                    <label>
+                                        <input type="checkbox"
+                                               name="workingDays"
+                                               value="sun">
+                                        Sunday
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Default Working Hours</h4>
+
+                                <div class="settings-form-grid">
+
+                                    <div class="settings-field">
+
+                                        <label for="defaultStartTime">
+                                            Start Time
+                                        </label>
+
+                                        <input type="time"
+                                               id="defaultStartTime"
+                                               value="08:00">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="defaultEndTime">
+                                            End Time
+                                        </label>
+
+                                        <input type="time"
+                                               id="defaultEndTime"
+                                               value="17:00">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="defaultLessonDuration">
+                                            Default PDC Session Duration
+                                        </label>
+
+                                        <select id="defaultLessonDuration">
+
+                                            <option value="120" selected>
+                                                2 Hours
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Availability Permissions</h4>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Instructor Schedule Adjustments</strong>
+                                        <p>
+                                            Allow instructors to adjust
+                                            their available working hours.
+                                        </p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="allowInstructorAdjustments"
+                                           checked>
+
+                                </label>
+
+                                <div class="settings-policy-box">
+
+                                    <i data-lucide="info"></i>
+
+                                    <p>
+                                        Availability adjustments must not
+                                        conflict with existing appointments.
+                                        Individual schedule overrides are
+                                        managed in the Schedules module.
+                                    </p>
+
+                                </div>
+
+                                <a href="schedules.html"
+                                   class="settings-secondary-btn">
+
+                                    <i data-lucide="calendar-days"></i>
+                                    Manage Schedules
+
+                                </a>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             STANDBY RECOVERY
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-recovery"
+                                 data-settings-panel="recovery"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Standby Recovery Settings</h3>
+
+                                <p>
+                                    Configure automated recovery of eligible
+                                    canceled appointment schedules.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Recovery Configuration</h4>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Enable Standby Recovery</strong>
+                                        <p>
+                                            Match eligible students when
+                                            a schedule becomes vacant.
+                                        </p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="enableStandbyRecovery"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Alternative Schedule Selection</strong>
+                                        <p>
+                                            Allow eligible students to select
+                                            an alternative date and time.
+                                        </p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="enableAlternativeSchedule"
+                                           checked>
+
+                                </label>
+
+                                <div class="settings-form-grid">
+
+                                    <div class="settings-field">
+
+                                        <label for="standbyOfferDuration">
+                                            Offer Expiration
+                                        </label>
+
+                                        <select id="standbyOfferDuration">
+
+                                            <option value="15">15 Minutes</option>
+
+                                            <option value="30" selected>
+                                                30 Minutes
+                                            </option>
+
+                                            <option value="60">1 Hour</option>
+                                            <option value="120">2 Hours</option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="standbyMatchingMode">
+                                            Matching Method
+                                        </label>
+
+                                        <select id="standbyMatchingMode">
+
+                                            <option value="sequential">
+                                                Sequential Student Offers
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="settings-help">
+                                    Offers must expire before the vacant
+                                    appointment begins.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Required Eligibility Conditions</h4>
+
+                                <div class="settings-rule-list">
+
+                                    <p>
+                                        <i data-lucide="check-circle"></i>
+                                        Student opted in to Standby Recovery.
+                                    </p>
+
+                                    <p>
+                                        <i data-lucide="check-circle"></i>
+                                        Eligible practical driving appointment.
+                                    </p>
+
+                                    <p>
+                                        <i data-lucide="check-circle"></i>
+                                        Matching course and vehicle type.
+                                    </p>
+
+                                    <p>
+                                        <i data-lucide="check-circle"></i>
+                                        Matching alternative date and time.
+                                    </p>
+
+                                    <p>
+                                        <i data-lucide="check-circle"></i>
+                                        No conflicting appointment schedule.
+                                    </p>
+
+                                    <p>
+                                        <i data-lucide="check-circle"></i>
+                                        Student acceptance is required.
+                                    </p>
+
+                                    <p>
+                                        <i data-lucide="check-circle"></i>
+                                        Availability is revalidated before confirmation.
+                                    </p>
+
+                                </div>
+
+                                <div class="settings-policy-box">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                    <p>
+                                        The original appointment must remain
+                                        reserved until the replacement schedule
+                                        is successfully confirmed.
+                                        TDC is excluded from standby matching.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             PAYMENT SETTINGS
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-payments"
+                                 data-settings-panel="payments"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Payment Settings</h3>
+
+                                <p>
+                                    Manage accepted payment methods and policies.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Accepted Payment Methods</h4>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>GCash</strong>
+                                        <p>Mobile wallet payment.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="paymentGCash"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Maya</strong>
+                                        <p>Digital wallet payment.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="paymentMaya"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Credit / Debit Card</strong>
+                                        <p>Payment through an authorized provider.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="paymentCard"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Bank Transfer</strong>
+                                        <p>Transfer to an official school account.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="paymentBank"
+                                           checked>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Cash at School</strong>
+                                        <p>Pay directly at the driving school.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="paymentCash"
+                                           checked>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Payment Verification</h4>
+
+                                <div class="settings-field">
+
+                                    <label for="paymentVerification">
+                                        Verification Method
+                                    </label>
+
+                                    <select id="paymentVerification">
+
+                                        <option value="manual">
+                                            Manual Verification
+                                        </option>
+
+                                        <option value="provider">
+                                            Authorized Provider Verification
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="paymentInstructions">
+                                        Payment Instructions
+                                    </label>
+
+                                    <textarea id="paymentInstructions"
+                                              rows="4"
+                                              placeholder="Enter official payment instructions."></textarea>
+
+                                </div>
+
+                                <button type="button"
+                                        class="settings-secondary-btn"
+                                        disabled>
+
+                                    <i data-lucide="wallet"></i>
+                                    Configure Official Payment Accounts
+
+                                </button>
+
+                                <p class="settings-help">
+                                    Secure payment account configuration
+                                    requires backend integration.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Refund Policy</h4>
+
+                                <div class="settings-policy-box">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                    <div>
+
+                                        <strong>No Refund Policy</strong>
+
+                                        <p>
+                                            Payments already made for confirmed
+                                            appointments are non-refundable
+                                            under the school's stated policy.
+                                            Students are encouraged to reschedule
+                                            instead of canceling.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             PRIVACY AND SECURITY
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-security"
+                                 data-settings-panel="security"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>Privacy and Security</h3>
+
+                                <p>
+                                    Manage account protection and data privacy.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Login Security</h4>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Two-Factor Authentication</strong>
+                                        <p>Additional account verification.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           disabled>
+
+                                </label>
+
+                                <label class="settings-toggle-row">
+
+                                    <div>
+                                        <strong>Login Alerts</strong>
+                                        <p>Notify about new account sign-ins.</p>
+                                    </div>
+
+                                    <input type="checkbox"
+                                           class="settings-switch"
+                                           id="loginAlerts"
+                                           checked>
+
+                                </label>
+
+                                <div class="settings-field">
+
+                                    <label for="sessionTimeout">
+                                        Session Timeout
+                                    </label>
+
+                                    <select id="sessionTimeout">
+
+                                        <option value="15">15 Minutes</option>
+
+                                        <option value="30" selected>
+                                            30 Minutes
+                                        </option>
+
+                                        <option value="60">1 Hour</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Guest Appointment Security</h4>
+
+                                <div class="settings-field">
+
+                                    <label for="guestLinkExpiration">
+                                        Guest Management Link Validity
+                                    </label>
+
+                                    <select id="guestLinkExpiration">
+
+                                        <option value="24">24 Hours</option>
+
+                                        <option value="72" selected>
+                                            3 Days
+                                        </option>
+
+                                        <option value="168">7 Days</option>
+
+                                    </select>
+
+                                </div>
+
+                                <p class="settings-help">
+                                    Expired links require secure verification
+                                    before a replacement link can be issued.
+                                    Each link must only access its associated
+                                    appointment.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Privacy and Legal Documents</h4>
+
+                                <div class="settings-action-list">
+
+                                    <button type="button"
+                                            class="settings-secondary-btn"
+                                            disabled>
+
+                                        <i data-lucide="file-text"></i>
+                                        Manage Privacy Policy
+
+                                    </button>
+
+                                    <button type="button"
+                                            class="settings-secondary-btn"
+                                            disabled>
+
+                                        <i data-lucide="file-check"></i>
+                                        Manage Terms and Conditions
+
+                                    </button>
+
+                                    <button type="button"
+                                            class="settings-secondary-btn"
+                                            disabled>
+
+                                        <i data-lucide="monitor"></i>
+                                        Manage Active Sessions
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- =========================
+                             SYSTEM MANAGEMENT
+                        ========================== -->
+
+                        <section class="settings-panel dashboard-card"
+                                 id="panel-system"
+                                 data-settings-panel="system"
+                                 hidden>
+
+                            <div class="settings-panel-heading">
+
+                                <h3>System Management</h3>
+
+                                <p>
+                                    Manage driving school information
+                                    and administrative configurations.
+                                </p>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Driving School Information</h4>
+
+                                <div class="settings-form-grid">
+
+                                    <div class="settings-field">
+
+                                        <label for="schoolName">
+                                            School Name
+                                        </label>
+
+                                        <input type="text"
+                                               id="schoolName"
+                                               value="Success Technical &amp; Vocational School, Inc.">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="systemName">
+                                            System Name
+                                        </label>
+
+                                        <input type="text"
+                                               id="systemName"
+                                               value="NexSlot"
+                                               readonly>
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="schoolEmail">
+                                            Official Email
+                                        </label>
+
+                                        <input type="email"
+                                               id="schoolEmail"
+                                               placeholder="Official school email">
+
+                                    </div>
+
+                                    <div class="settings-field">
+
+                                        <label for="schoolContact">
+                                            Contact Number
+                                        </label>
+
+                                        <input type="tel"
+                                               id="schoolContact"
+                                               placeholder="Official contact number">
+
+                                    </div>
+
+                                </div>
+
+                                <div class="settings-field">
+
+                                    <label for="schoolAddress">
+                                        School Address
+                                    </label>
+
+                                    <textarea id="schoolAddress"
+                                              rows="3"
+                                              placeholder="Official school address"></textarea>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Course and Pricing Management</h4>
+
+                                <div class="settings-management-list">
+
+                                    <div class="settings-management-item">
+
+                                        <i data-lucide="book-open"></i>
+
+                                        <div>
+                                            <strong>Driving Courses</strong>
+                                            <p>Manage TDC and PDC offerings.</p>
+                                        </div>
+
+                                        <button type="button"
+                                                class="settings-secondary-btn"
+                                                disabled>
+                                            Manage
+                                        </button>
+
+                                    </div>
+
+                                    <div class="settings-management-item">
+
+                                        <i data-lucide="car-front"></i>
+
+                                        <div>
+                                            <strong>Vehicle Types</strong>
+                                            <p>Manual, automatic, and motorcycle.</p>
+                                        </div>
+
+                                        <button type="button"
+                                                class="settings-secondary-btn"
+                                                disabled>
+                                            Manage
+                                        </button>
+
+                                    </div>
+
+                                    <div class="settings-management-item">
+
+                                        <i data-lucide="receipt"></i>
+
+                                        <div>
+                                            <strong>Course Pricing</strong>
+                                            <p>Manage course fees and durations.</p>
+                                        </div>
+
+                                        <button type="button"
+                                                class="settings-secondary-btn"
+                                                disabled>
+                                            Manage
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-section">
+
+                                <h4>Administrative Management</h4>
+
+                                <div class="settings-management-list">
+
+                                    <div class="settings-management-item">
+
+                                        <i data-lucide="users"></i>
+
+                                        <div>
+                                            <strong>Roles and Permissions</strong>
+                                            <p>
+                                                Manage authorized access for
+                                                administrators, instructors,
+                                                and students.
+                                            </p>
+                                        </div>
+
+                                        <button type="button"
+                                                class="settings-secondary-btn"
+                                                disabled>
+                                            Manage
+                                        </button>
+
+                                    </div>
+
+                                    <div class="settings-management-item">
+
+                                        <i data-lucide="history"></i>
+
+                                        <div>
+                                            <strong>Activity Logs</strong>
+                                            <p>
+                                                Review administrative actions
+                                                and system changes.
+                                            </p>
+                                        </div>
+
+                                        <button type="button"
+                                                class="settings-secondary-btn"
+                                                disabled>
+                                            View Logs
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- SETTINGS SAVE ACTIONS -->
+
+                        <div class="settings-save-bar dashboard-card">
+
+                            <p id="settingsSaveStatus"
+                               role="status">
+
+                                No unsaved changes.
+
+                            </p>
+
+                            <div class="settings-save-actions">
+
+                                <button type="button"
+                                        class="settings-secondary-btn"
+                                        id="discardSettingsBtn"
+                                        disabled>
+
+                                    Discard Changes
+
+                                </button>
+
+                                <button type="submit"
+                                        class="settings-primary-btn"
+                                        id="saveSettingsBtn"
+                                        disabled>
+
+                                    <i data-lucide="save"></i>
+                                    Save Changes
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

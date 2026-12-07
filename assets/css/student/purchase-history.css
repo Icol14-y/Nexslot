@@ -1,0 +1,1241 @@
+
+/* =============================================
+   NEXSLOT - STUDENT PURCHASE HISTORY
+============================================= */
+
+
+/* =============================================
+   PAGE LAYOUT
+============================================= */
+
+.student-purchase-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* =============================================
+   PREVIEW NOTICE
+============================================= */
+
+.purchase-preview-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: var(--light-blue);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.purchase-preview-notice svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+
+/* =============================================
+   PAYMENT STATISTICS
+============================================= */
+
+.purchase-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.purchase-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.purchase-stat-card:hover {
+    border-color: var(--primary);
+}
+
+.purchase-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.purchase-stat-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+}
+
+.purchase-stat-icon.paid {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.purchase-stat-icon.transactions {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.purchase-stat-icon.pending {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.purchase-stat-content {
+    min-width: 0;
+}
+
+.purchase-stat-content p {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.purchase-stat-content h3 {
+    margin-bottom: 4px;
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.purchase-stat-content span {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =============================================
+   TRANSACTION HISTORY CARD
+============================================= */
+
+.purchase-history-card {
+    min-width: 0;
+    padding: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.purchase-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.purchase-card-header h3 {
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.purchase-card-header p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =============================================
+   SEARCH AND FILTERS
+============================================= */
+
+.purchase-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.6fr)
+                           minmax(120px, 1fr)
+                           minmax(120px, 1fr)
+                           auto;
+    align-items: end;
+    gap: 12px;
+    padding: 18px 20px;
+}
+
+.purchase-search-field,
+.purchase-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.purchase-search-field label,
+.purchase-filter-field label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.purchase-search-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.purchase-search-input > svg {
+    position: absolute;
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.purchase-search-input input,
+.purchase-filter-field select {
+    width: 100%;
+    height: 39px;
+    padding: 0 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.purchase-search-input input {
+    padding-left: 36px;
+}
+
+.purchase-search-input input::placeholder {
+    color: var(--muted);
+}
+
+.purchase-search-input input:focus,
+.purchase-filter-field select:focus {
+    border-color: var(--primary);
+}
+
+.purchase-filter-field select {
+    cursor: pointer;
+}
+
+
+/* =============================================
+   BUTTONS
+============================================= */
+
+.purchase-primary-btn,
+.purchase-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.purchase-primary-btn {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.purchase-primary-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.purchase-outline-btn {
+    background: var(--white);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.purchase-outline-btn:hover:not(:disabled) {
+    background: var(--light-blue);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.purchase-primary-btn svg,
+.purchase-outline-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.student-purchase-page button:disabled,
+.student-purchase-page input:disabled,
+.student-purchase-page select:disabled,
+.purchase-details-modal button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =============================================
+   TRANSACTION TABLE
+============================================= */
+
+.purchase-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.purchase-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.purchase-table thead {
+    background: var(--light-blue);
+}
+
+.purchase-table th {
+    padding: 13px 16px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.purchase-table td {
+    padding: 16px;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.6;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+}
+
+.purchase-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.purchase-table tbody tr:hover {
+    background: var(--light-blue);
+}
+
+.purchase-table td strong {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.purchase-table td small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.purchase-reference {
+    color: var(--primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.purchase-amount {
+    color: var(--navy);
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =============================================
+   PAYMENT STATUS
+============================================= */
+
+.purchase-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.purchase-status.paid {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.purchase-status.pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.purchase-status.failed {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.purchase-status svg {
+    width: 12px;
+    height: 12px;
+}
+
+
+/* =============================================
+   TABLE ACTION BUTTON
+============================================= */
+
+.purchase-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 6px 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.purchase-view-btn:hover {
+    background: var(--light-blue);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.purchase-view-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* =============================================
+   EMPTY STATE
+============================================= */
+
+.purchase-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.purchase-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 15px;
+    background: var(--light-blue);
+    border-radius: 50%;
+    color: var(--primary);
+}
+
+.purchase-empty-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.6;
+}
+
+.purchase-empty-state h3 {
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.purchase-empty-state p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =============================================
+   PAGINATION
+============================================= */
+
+.purchase-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.purchase-pagination p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.purchase-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.purchase-pagination-controls span {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.purchase-pagination-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    padding: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.purchase-pagination-controls button:hover:not(:disabled) {
+    background: var(--light-blue);
+    color: var(--primary);
+}
+
+.purchase-pagination-controls svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =============================================
+   PAYMENT POLICY
+============================================= */
+
+.purchase-policy-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 18px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 9px;
+}
+
+.purchase-policy-notice > svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--primary);
+}
+
+.purchase-policy-notice h4 {
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.purchase-policy-notice p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.purchase-support-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.purchase-support-link:hover {
+    text-decoration: underline;
+}
+
+.purchase-support-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* =============================================
+   TRANSACTION DETAILS AND RECEIPT MODALS
+============================================= */
+
+.purchase-details-modal,
+.purchase-receipt-modal {
+    position: fixed;
+    inset: 0;
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.15);
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.purchase-details-modal[open],
+.purchase-receipt-modal[open] {
+    animation: purchaseModalIn 0.2s ease;
+}
+
+.purchase-details-modal::backdrop,
+.purchase-receipt-modal::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.purchase-details-modal .modal-header,
+.purchase-receipt-modal .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.purchase-details-modal .modal-header h3,
+.purchase-receipt-modal .modal-header h3 {
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.purchase-details-modal .modal-header p,
+.purchase-receipt-modal .modal-header p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.purchase-details-modal .modal-close,
+.purchase-receipt-modal .modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.purchase-details-modal .modal-close:hover,
+.purchase-receipt-modal .modal-close:hover {
+    background: var(--light-blue);
+    color: var(--primary);
+}
+
+.purchase-details-modal .modal-close svg,
+.purchase-receipt-modal .modal-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.purchase-details-modal .modal-body,
+.purchase-receipt-modal .modal-body {
+    padding: 20px;
+}
+
+.purchase-details-modal .modal-footer,
+.purchase-receipt-modal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =============================================
+   TRANSACTION DETAIL SUMMARY
+============================================= */
+
+.purchase-detail-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: var(--light-blue);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.purchase-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--white);
+    border-radius: 9px;
+    color: var(--primary);
+}
+
+.purchase-detail-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.purchase-detail-summary > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.purchase-detail-summary > div:nth-child(2) span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.purchase-detail-summary h3 {
+    margin-top: 4px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.purchase-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 15px;
+    margin: 0;
+}
+
+.purchase-detail-grid dt {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.purchase-detail-grid dd {
+    margin: 0;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.purchase-detail-remarks {
+    margin-top: 20px;
+    padding: 13px;
+    background: var(--light-blue);
+    border-radius: 8px;
+}
+
+.purchase-detail-remarks h4 {
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.purchase-detail-remarks p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =============================================
+   PAYMENT RECEIPT PREVIEW
+============================================= */
+
+.purchase-receipt {
+    padding: 24px;
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.purchase-receipt-brand {
+    text-align: center;
+}
+
+.purchase-receipt-brand img {
+    display: block;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 10px;
+    object-fit: contain;
+}
+
+.purchase-receipt-brand h3 {
+    margin-bottom: 5px;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.purchase-receipt-brand p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.purchase-receipt-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 18px 0;
+    padding: 15px 0;
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+}
+
+.purchase-receipt-label strong {
+    color: var(--navy);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.purchase-receipt-label span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.purchase-receipt-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+}
+
+.purchase-receipt-details > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.purchase-receipt-details dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.purchase-receipt-details dd {
+    max-width: 60%;
+    margin: 0;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.purchase-receipt-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px 0;
+    border-top: 1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+}
+
+.purchase-receipt-total span {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.purchase-receipt-total strong {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.purchase-receipt-note {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* =============================================
+   TOAST NOTIFICATION
+============================================= */
+
+.purchase-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1500;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    padding: 15px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+    animation: purchaseToastIn 0.2s ease;
+}
+
+.purchase-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: #ecfdf5;
+    border-radius: 50%;
+    color: #059669;
+}
+
+.purchase-toast-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.purchase-toast > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.purchase-toast strong {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.purchase-toast p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.purchase-toast > button {
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.purchase-toast > button svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =============================================
+   KEYBOARD ACCESSIBILITY
+============================================= */
+
+.student-purchase-page button:focus-visible,
+.student-purchase-page a:focus-visible,
+.purchase-details-modal button:focus-visible,
+.purchase-receipt-modal button:focus-visible,
+.purchase-toast button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* =============================================
+   ANIMATIONS
+============================================= */
+
+@keyframes purchaseModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes purchaseToastIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =============================================
+   DARK MODE
+============================================= */
+
+html[data-theme="dark"] .purchase-stat-icon.paid,
+html[data-theme="dark"] .purchase-status.paid,
+html[data-theme="dark"] .purchase-toast-icon {
+    background: rgba(16, 185, 129, 0.12);
+    color: #6ee7b7;
+}
+
+html[data-theme="dark"] .purchase-stat-icon.transactions {
+    background: rgba(59, 130, 246, 0.14);
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .purchase-stat-icon.pending,
+html[data-theme="dark"] .purchase-status.pending {
+    background: rgba(249, 115, 22, 0.12);
+    color: #fdba74;
+}
+
+html[data-theme="dark"] .purchase-status.failed {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+}
+
+html[data-theme="dark"] .purchase-filter-field select {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .purchase-primary-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .purchase-primary-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+html[data-theme="dark"] .purchase-details-modal,
+html[data-theme="dark"] .purchase-receipt-modal,
+html[data-theme="dark"] .purchase-toast {
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =============================================
+   TABLET RESPONSIVENESS
+============================================= */
+
+@media (max-width: 1100px) {
+
+    .purchase-stat-card {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .purchase-stat-content h3 {
+        font-size: 20px;
+    }
+
+    .purchase-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =============================================
+   SMALL TABLETS
+============================================= */
+
+@media (max-width: 768px) {
+
+    .student-purchase-page {
+        gap: 15px;
+    }
+
+    .purchase-statistics {
+        gap: 10px;
+    }
+
+    .purchase-stat-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .purchase-stat-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .purchase-stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .purchase-stat-content h3 {
+        font-size: 18px;
+    }
+
+    .purchase-card-header,
+    .purchase-filters,
+    .purchase-pagination {
+        padding: 15px;
+    }
+
+}
+
+
+/* =============================================
+   MOBILE RESPONSIVENESS
+============================================= */
+
+@media (max-width: 600px) {
+
+    .purchase-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .purchase-stat-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .purchase-stat-content h3 {
+        font-size: 21px;
+    }
+
+    .purchase-filters {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .purchase-filters .purchase-outline-btn {
+        width: 100%;
+    }
+
+    .purchase-pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .purchase-pagination p {
+        width: 100%;
+        text-align: center;
+    }
+
+    .purchase-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .purchase-detail-summary {
+        flex-wrap: wrap;
+    }
+
+    .purchase-detail-summary h3 {
+        font-size: 19px;
+    }
+
+    .purchase-details-modal .modal-header,
+    .purchase-details-modal .modal-body,
+    .purchase-details-modal .modal-footer,
+    .purchase-receipt-modal .modal-header,
+    .purchase-receipt-modal .modal-body,
+    .purchase-receipt-modal .modal-footer {
+        padding: 15px;
+    }
+
+    .purchase-receipt {
+        padding: 16px;
+    }
+
+    .purchase-toast {
+        right: 16px;
+        bottom: 16px;
+    }
+
+}
+
+
+/* =============================================
+   REDUCED MOTION ACCESSIBILITY
+============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .student-purchase-page *,
+    .purchase-details-modal,
+    .purchase-details-modal *,
+    .purchase-receipt-modal,
+    .purchase-receipt-modal *,
+    .purchase-toast {
+        animation: none;
+        transition: none;
+    }
+
+}

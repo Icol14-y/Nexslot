@@ -1,0 +1,1096 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/messages.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/messages.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+                <h1>Success</h1>
+   
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Admin navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="appointments.html" class="nav-item">
+                <i data-lucide="calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+
+            <a href="schedules.html" class="nav-item">
+                <i data-lucide="calendar-days"></i>
+                <span>Schedules</span>
+            </a>
+
+            <a href="students.html" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="instructors.html" class="nav-item">
+                <i data-lucide="users"></i>
+                <span>Instructors</span>
+            </a>
+
+            <a href="standby-recovery.html" class="nav-item">
+                <i data-lucide="refresh-cw"></i>
+                <span>Standby Recovery</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <div class="main-content">
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+ <div class="breadcrumb">
+
+    <strong>Messages</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon active"
+                   aria-label="Messages"
+                   aria-current="page">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="dashboard-content messages-page">
+
+            <section class="page-heading">
+
+                <div>
+
+                    <p class="page-label">
+                        COMMUNICATION CENTER
+                    </p>
+
+                    <h2>Messages</h2>
+
+                    <p class="page-description">
+                        Manage conversations with students,
+                        instructors, and guest customers.
+                    </p>
+
+                </div>
+
+                <div class="current-date">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span id="currentDate">
+                        Current Date
+                    </span>
+
+                </div>
+
+            </section>
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    Messaging preview using sample conversations.
+                    No actual messages or emails are sent.
+                </p>
+
+            </div>
+
+            <!-- =====================================
+                 MESSAGES TOOLBAR
+            ====================================== -->
+
+            <section class="messages-toolbar">
+
+                <div class="messages-heading">
+
+                    <h3>Communication Center</h3>
+
+                    <p>
+
+                        <span id="unreadMessageCount">0</span>
+                        unread conversations
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="compose-message-btn"
+                        id="composeMessageBtn"
+                        disabled>
+
+                    <i data-lucide="square-pen"></i>
+
+                    New Message
+
+                </button>
+
+            </section>
+
+            <!-- =====================================
+                 MESSAGING LAYOUT
+            ====================================== -->
+
+            <section class="messages-layout dashboard-card">
+
+                <!-- CONVERSATION SIDEBAR -->
+
+                <aside class="conversation-sidebar">
+
+                    <div class="conversation-sidebar-header">
+
+                        <h3>Conversations</h3>
+
+                        <button type="button"
+                                class="message-icon-btn"
+                                id="markAllReadBtn"
+                                title="Mark all as read"
+                                aria-label="Mark all as read"
+                                disabled>
+
+                            <i data-lucide="mail-check"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- INBOX AND SENT -->
+
+                    <div class="mailbox-tabs">
+
+                        <button type="button"
+                                class="mailbox-tab active"
+                                data-mailbox="inbox"
+                                aria-pressed="true"
+                                disabled>
+
+                            <i data-lucide="inbox"></i>
+
+                            Inbox
+
+                        </button>
+
+                        <button type="button"
+                                class="mailbox-tab"
+                                data-mailbox="sent"
+                                aria-pressed="false"
+                                disabled>
+
+                            <i data-lucide="send"></i>
+
+                            Sent
+
+                        </button>
+
+                    </div>
+
+                    <!-- SEARCH -->
+
+                    <div class="message-search-wrapper">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="messageSearch"
+                               aria-label="Search conversations"
+                               placeholder="Search conversations..."
+                               disabled>
+
+                    </div>
+
+                    <!-- FILTERS -->
+
+                    <div class="conversation-filters">
+
+                        <button type="button"
+                                class="conversation-filter active"
+                                data-filter="all"
+                                aria-pressed="true"
+                                disabled>
+                            All
+                        </button>
+
+                        <button type="button"
+                                class="conversation-filter"
+                                data-filter="unread"
+                                aria-pressed="false"
+                                disabled>
+                            Unread
+                        </button>
+
+                        <button type="button"
+                                class="conversation-filter"
+                                data-filter="student"
+                                aria-pressed="false"
+                                disabled>
+                            Students
+                        </button>
+
+                        <button type="button"
+                                class="conversation-filter"
+                                data-filter="instructor"
+                                aria-pressed="false"
+                                disabled>
+                            Instructors
+                        </button>
+
+                        <button type="button"
+                                class="conversation-filter"
+                                data-filter="guest"
+                                aria-pressed="false"
+                                disabled>
+                            Guests
+                        </button>
+
+                    </div>
+
+                    <!-- CONVERSATION LIST -->
+
+                    <div class="conversation-list"
+                         id="conversationList">
+
+                        <!-- SAMPLE STUDENT -->
+
+                        <button type="button"
+                                class="conversation-item unread"
+                                disabled>
+
+                            <div class="conversation-avatar student-avatar">
+                                JD
+                            </div>
+
+                            <div class="conversation-info">
+
+                                <div class="conversation-top">
+
+                                    <strong>Juan Dela Cruz</strong>
+
+                                    <time>9:30 AM</time>
+
+                                </div>
+
+                                <span class="conversation-role student">
+                                    Student
+                                </span>
+
+                                <div class="conversation-bottom">
+
+                                    <p>
+                                        I would like to ask about my appointment.
+                                    </p>
+
+                                    <span class="unread-indicator"></span>
+
+                                </div>
+
+                            </div>
+
+                        </button>
+
+                        <!-- SAMPLE INSTRUCTOR -->
+
+                        <button type="button"
+                                class="conversation-item unread"
+                                disabled>
+
+                            <div class="conversation-avatar instructor-avatar">
+                                IA
+                            </div>
+
+                            <div class="conversation-info">
+
+                                <div class="conversation-top">
+
+                                    <strong>Instructor A</strong>
+
+                                    <time>8:45 AM</time>
+
+                                </div>
+
+                                <span class="conversation-role instructor">
+                                    Instructor
+                                </span>
+
+                                <div class="conversation-bottom">
+
+                                    <p>
+                                        Regarding my available schedule tomorrow.
+                                    </p>
+
+                                    <span class="unread-indicator"></span>
+
+                                </div>
+
+                            </div>
+
+                        </button>
+
+                        <!-- SAMPLE GUEST -->
+
+                        <button type="button"
+                                class="conversation-item"
+                                disabled>
+
+                            <div class="conversation-avatar guest-avatar">
+                                MS
+                            </div>
+
+                            <div class="conversation-info">
+
+                                <div class="conversation-top">
+
+                                    <strong>Maria Santos</strong>
+
+                                    <time>Yesterday</time>
+
+                                </div>
+
+                                <span class="conversation-role guest">
+                                    Guest Student
+                                </span>
+
+                                <div class="conversation-bottom">
+
+                                    <p>
+                                        How can I reschedule my appointment?
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                    <div class="conversation-empty"
+                         id="conversationEmpty"
+                         hidden>
+
+                        <i data-lucide="search-x"></i>
+
+                        <h4>No conversations found</h4>
+
+                        <p>Try a different search or filter.</p>
+
+                    </div>
+
+                </aside>
+
+                <!-- =====================================
+                     CONVERSATION PANEL
+                ====================================== -->
+
+                <div class="conversation-panel">
+
+                    <!-- NO SELECTED CONVERSATION -->
+
+                    <div class="message-empty-state"
+                         id="messageEmptyState">
+
+                        <div class="message-empty-icon">
+
+                            <i data-lucide="messages-square"></i>
+
+                        </div>
+
+                        <h3>Select a conversation</h3>
+
+                        <p>
+                            Choose a conversation from the list
+                            to view messages and send replies.
+                        </p>
+
+                    </div>
+
+                    <!-- ACTIVE CONVERSATION -->
+
+                    <div class="active-conversation"
+                         id="activeConversation"
+                         hidden>
+
+                        <!-- CONVERSATION HEADER -->
+
+                        <header class="conversation-header">
+
+                            <button type="button"
+                                    class="message-icon-btn mobile-back-btn"
+                                    id="backToConversations"
+                                    aria-label="Back to conversations">
+
+                                <i data-lucide="arrow-left"></i>
+
+                            </button>
+
+                            <div class="conversation-avatar"
+                                 id="activeConversationAvatar">
+
+                                JD
+
+                            </div>
+
+                            <div class="active-conversation-info">
+
+                                <h3 id="activeConversationName">
+                                    Student Name
+                                </h3>
+
+                                <p id="activeConversationRole">
+                                    Student
+                                </p>
+
+                            </div>
+
+                            <button type="button"
+                                    class="message-icon-btn"
+                                    id="conversationDetailsBtn"
+                                    aria-label="Conversation details"
+                                    title="Conversation details">
+
+                                <i data-lucide="info"></i>
+
+                            </button>
+
+                        </header>
+
+                        <!-- GUEST NOTICE -->
+
+                        <div class="guest-message-notice"
+                             id="guestMessageNotice"
+                             hidden>
+
+                            <i data-lucide="info"></i>
+
+                            <p>
+                                This customer does not have a NexSlot
+                                account. Actual replies will be delivered
+                                through verified email integration.
+                            </p>
+
+                        </div>
+
+                        <!-- MESSAGE HISTORY -->
+
+                        <div class="message-history"
+                             id="messageHistory"
+                             role="log"
+                             aria-label="Conversation history"
+                             aria-live="polite">
+
+                        </div>
+
+                        <!-- REPLY FORM -->
+
+                        <form class="message-reply-form"
+                              id="messageReplyForm">
+
+                            <div class="reply-input-wrapper">
+
+                                <textarea id="replyMessage"
+                                          rows="2"
+                                          maxlength="2000"
+                                          aria-label="Write a reply"
+                                          placeholder="Type your message here..."
+                                          required></textarea>
+
+                                <button type="submit"
+                                        class="send-message-btn"
+                                        id="sendReplyBtn">
+
+                                    <i data-lucide="send"></i>
+
+                                    <span>Send</span>
+
+                                </button>
+
+                            </div>
+
+                            <div class="reply-form-footer">
+
+                                <span>
+                                    Preview only — no actual delivery
+                                </span>
+
+                                <span id="replyCharacterCount">
+                                    0 / 2000
+                                </span>
+
+                            </div>
+
+                            <p id="replyMessageStatus"
+                               role="status"
+                               hidden>
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 COMPOSE MESSAGE MODAL
+            ====================================== -->
+
+            <dialog class="appointment-modal compose-message-modal"
+                    id="composeMessageModal"
+                    aria-labelledby="composeMessageTitle">
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h3 id="composeMessageTitle">
+                            New Message
+                        </h3>
+
+                        <p>
+                            Start a conversation with a recipient.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="modal-close"
+                            id="closeComposeModal"
+                            aria-label="Close">
+
+                        <i data-lucide="x"></i>
+
+                    </button>
+
+                </div>
+
+                <form id="composeMessageForm">
+
+                    <div class="modal-body">
+
+                        <div class="message-form-group">
+
+                            <label for="recipientType">
+                                Recipient Type
+                            </label>
+
+                            <select id="recipientType" required>
+
+                                <option value="">
+                                    Select recipient type
+                                </option>
+
+                                <option value="student">
+                                    Registered Student
+                                </option>
+
+                                <option value="instructor">
+                                    Instructor
+                                </option>
+
+                                <option value="guest">
+                                    Guest Student
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="message-form-group">
+
+                            <label for="messageRecipient">
+                                Recipient
+                            </label>
+
+                            <select id="messageRecipient"
+                                    required
+                                    disabled>
+
+                                <option value="">
+                                    Select recipient
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="message-form-group">
+
+                            <label for="messageSubject">
+                                Subject
+                            </label>
+
+                            <input type="text"
+                                   id="messageSubject"
+                                   maxlength="100"
+                                   placeholder="Enter message subject"
+                                   required>
+
+                        </div>
+
+                        <div class="message-form-group">
+
+                            <label for="composeMessageText">
+                                Message
+                            </label>
+
+                            <textarea id="composeMessageText"
+                                      rows="6"
+                                      maxlength="2000"
+                                      placeholder="Write your message..."
+                                      required></textarea>
+
+                            <span class="message-character-count"
+                                  id="composeCharacterCount">
+
+                                0 / 2000
+
+                            </span>
+
+                        </div>
+
+                        <div class="message-policy-notice">
+
+                            <i data-lucide="shield-check"></i>
+
+                            <p>
+                                Messages should only contain
+                                relevant appointment or school-related
+                                information. Do not include passwords
+                                or sensitive payment credentials.
+                            </p>
+
+                        </div>
+
+                        <p id="composeFormMessage"
+                           class="message-form-feedback"
+                           role="status"
+                           hidden>
+                        </p>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="message-secondary-btn"
+                                id="cancelComposeMessage">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="send-message-btn"
+                                id="sendComposeMessage">
+
+                            <i data-lucide="send"></i>
+
+                            Send Message
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+            <!-- =====================================
+                 CONVERSATION DETAILS MODAL
+            ====================================== -->
+
+            <dialog class="appointment-modal"
+                    id="conversationDetailsModal"
+                    aria-labelledby="conversationDetailsTitle">
+
+                <div class="modal-header">
+
+                    <div>
+
+                        <h3 id="conversationDetailsTitle">
+                            Conversation Details
+                        </h3>
+
+                        <p>
+                            View recipient and conversation information.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="modal-close"
+                            id="closeConversationDetails"
+                            aria-label="Close">
+
+                        <i data-lucide="x"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <dl class="appointment-details">
+
+                        <div class="detail-item">
+
+                            <dt>Conversation ID</dt>
+                            <dd id="detailConversationId">—</dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Recipient Name</dt>
+                            <dd id="detailRecipientName">—</dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Recipient Type</dt>
+                            <dd id="detailRecipientType">—</dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Email Address</dt>
+                            <dd id="detailRecipientEmail">—</dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Related Appointment</dt>
+                            <dd id="detailRelatedAppointment">—</dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Last Message</dt>
+                            <dd id="detailLastMessage">—</dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Delivery Channel</dt>
+                            <dd id="detailMessageChannel">—</dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Total Messages</dt>
+                            <dd id="detailTotalMessages">0</dd>
+
+                        </div>
+
+                    </dl>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="modal-done-btn"
+                            id="conversationDetailsDone">
+
+                        Done
+
+                    </button>
+
+                </div>
+
+            </dialog>
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

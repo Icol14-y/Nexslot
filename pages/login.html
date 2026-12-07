@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | NexSlot</title>
+
+    <!-- LOGIN CSS -->
+    <link rel="stylesheet" href="../assets/css/auth/login.css">
+
+    <!-- LOGIN JAVASCRIPT -->
+    <script src="../assets/js/auth/login.js?v=2" defer></script>
+
+</head>
+
+<body data-role="student">
+
+    <main class="login-page">
+
+        <!-- MAIN LOGIN CONTAINER -->
+
+        <div class="login-container">
+
+            <!-- DECORATIVE BACKGROUND -->
+
+            <div class="login-background" aria-hidden="true">
+
+                <div class="background-layer student-bg"></div>
+
+                <div class="background-layer instructor-bg"></div>
+
+                <div class="background-layer admin-bg"></div>
+
+                <div class="bubble bubble-one"></div>
+
+                <div class="bubble bubble-two"></div>
+
+                <div class="bubble bubble-three"></div>
+
+                <div class="bubble bubble-four"></div>
+
+                <div class="wave-pattern"></div>
+
+            </div>
+
+            <!-- BACK TO HOMEPAGE ARROW -->
+
+<a href="../index.html"
+   class="back-arrow"
+   aria-label="Back to Homepage"
+   title="Back to Homepage">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <path d="M19 12H5"/>
+        <path d="m12 19-7-7 7-7"/>
+
+    </svg>
+
+</a>
+
+<!-- LEFT SIDE - WELCOME PANEL -->
+
+<section class="welcome-panel">
+
+<!-- WELCOME CONTENT -->
+
+<div class="welcome-content">
+
+    <span class="portal-label" id="portalLabel">
+        Student Portal
+    </span>
+
+    <h2 id="welcomeTitle">
+        Welcome Back!
+    </h2>
+
+    <p id="welcomeDescription">
+        Sign in to manage your driving lessons,
+        view appointments, and track your schedules.
+    </p>
+
+    <span class="welcome-divider"></span>
+
+</div>
+
+
+</section>
+            <!-- RIGHT SIDE - LOGIN CARD -->
+
+            <section class="login-card">
+
+                <div class="login-heading">
+
+                    <h2>Sign in to your account</h2>
+
+                    <p>
+                        Select your account type and continue.
+                    </p>
+
+                </div>
+
+                <form id="loginForm">
+
+                    <!-- ROLE SELECTION -->
+
+                    <fieldset class="role-section">
+
+                        <legend class="sr-only">
+                            Select account type
+                        </legend>
+
+                        <div class="role-options">
+
+                            <!-- ADMIN -->
+
+                            <label class="role-card">
+
+                                <input type="radio"
+                                       name="role"
+                                       value="admin">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+
+                                    <path d="m9 12 2 2 4-4"/>
+
+                                </svg>
+
+                                <span>Admin</span>
+
+                            </label>
+
+                            <!-- INSTRUCTOR -->
+
+                            <label class="role-card">
+
+                                <input type="radio"
+                                       name="role"
+                                       value="instructor">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+
+                                    <circle cx="12"
+                                            cy="7"
+                                            r="4"/>
+
+                                    <path d="M4 22v-3a8 8 0 0 1 16 0v3"/>
+
+                                </svg>
+
+                                <span>Instructor</span>
+
+                            </label>
+
+                            <!-- STUDENT -->
+
+                            <label class="role-card">
+
+                                <input type="radio"
+                                       name="role"
+                                       value="student"
+                                       checked>
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+
+                                    <path d="m2 10 10-5 10 5-10 5-10-5Z"/>
+
+                                    <path d="M6 12v5c4 3 8 3 12 0v-5"/>
+
+                                    <path d="M22 10v6"/>
+
+                                </svg>
+
+                                <span>Student</span>
+
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 aria-hidden="true">
+
+                                <rect x="3"
+                                      y="5"
+                                      width="18"
+                                      height="14"
+                                      rx="2"/>
+
+                                <path d="m3 7 9 6 9-6"/>
+
+                            </svg>
+
+                            <input type="email"
+                                   id="loginEmail"
+                                   name="email"
+                                   placeholder="Enter your email address"
+                                   autocomplete="username"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 aria-hidden="true">
+
+                                <rect x="5"
+                                      y="10"
+                                      width="14"
+                                      height="11"
+                                      rx="2"/>
+
+                                <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+
+                            </svg>
+
+                            <input type="password"
+                                   id="loginPassword"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    id="togglePassword"
+                                    class="password-toggle"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     aria-hidden="true">
+
+                                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/>
+
+                                    <circle cx="12"
+                                            cy="12"
+                                            r="3"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LOGIN OPTIONS -->
+
+                    <div class="login-options">
+
+                        <label class="remember-me">
+
+                            <input type="checkbox"
+                                   id="rememberMe"
+                                   name="rememberMe">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <button type="button"
+                                id="forgotPassword"
+                                class="forgot-password">
+
+                            Forgot password?
+
+                        </button>
+
+                    </div>
+
+                    <!-- LOGIN MESSAGE -->
+
+                    <div id="loginMessage"
+                         class="login-message"
+                         role="status"
+                         hidden>
+                    </div>
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button type="submit"
+                            id="loginBtn"
+                            class="login-btn"
+                            disabled>
+
+                        Sign in as Student
+
+                    </button>
+
+                    <!-- REGISTRATION LINK -->
+
+                    <div class="register-link"
+                         id="registerLink">
+
+                        <span>Don't have an account?</span>
+
+                        <a href="register.html">
+                            Create an account
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <!-- FOOTER OUTSIDE THE MAIN CARD -->
+
+        <footer class="login-footer">
+
+            <p>
+                &copy; 2026 NexSlot |
+                Success Driving School
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

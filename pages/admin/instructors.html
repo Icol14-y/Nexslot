@@ -1,0 +1,1415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Instructors | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/instructors.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/instructors.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School Logo">
+
+                <div class="brand-text">
+                    <h1>Success</h1>
+                </div>
+
+            </a>
+
+            <nav class="sidebar-nav"
+                 aria-label="Admin navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="dashboard.html" class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="appointments.html" class="nav-item">
+                    <i data-lucide="calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+
+                <a href="schedules.html" class="nav-item">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Schedules</span>
+                </a>
+
+                <a href="students.html" class="nav-item">
+                    <i data-lucide="graduation-cap"></i>
+                    <span>Students</span>
+                </a>
+
+                <a href="instructors.html"
+                   class="nav-item active"
+                   aria-current="page">
+
+                    <i data-lucide="users"></i>
+                    <span>Instructors</span>
+
+                </a>
+
+                <a href="standby-recovery.html" class="nav-item">
+                    <i data-lucide="refresh-cw"></i>
+                    <span>Standby Recovery</span>
+                </a>
+
+                <a href="reports.html" class="nav-item">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Reports</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <a href="../login.html"
+                    class="nav-item logout-link"
+                    data-logout>
+
+                        <i data-lucide="log-out"></i>
+
+                        <span>Log Out</span>
+
+                </a>
+
+                <p>&copy; 2026 NexSlot</p>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+<div class="breadcrumb">
+
+    <strong>Instructors</strong>
+
+</div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <a href="messages.html"
+                       class="topbar-icon"
+                       aria-label="Messages">
+
+                        <i data-lucide="mail"></i>
+
+                    </a>
+
+                    <a href="notifications.html"
+                       class="topbar-icon"
+                       aria-label="Notifications">
+
+                        <i data-lucide="bell"></i>
+
+                    </a>
+
+<!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+                </div>
+
+            </header>
+
+            <!-- INSTRUCTOR MANAGEMENT -->
+
+            <main class="dashboard-content instructors-page">
+
+                <div class="prototype-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Instructor management preview.
+                        All instructor records are sample data.
+                    </p>
+
+                </div>
+
+                <!-- STATISTIC CARDS -->
+
+                <section class="instructor-statistics-grid">
+
+                    <article class="instructor-stat-card total">
+
+                        <div class="instructor-stat-header">
+
+                            <div class="instructor-stat-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+
+                            <span class="instructor-stat-period">
+                                All Time
+                            </span>
+
+                        </div>
+
+                        <p>Total Instructors</p>
+
+                        <h3 id="totalInstructorCount">4</h3>
+
+                        <span class="instructor-stat-description">
+                            All recorded instructors
+                        </span>
+
+                    </article>
+
+                    <article class="instructor-stat-card active">
+
+                        <div class="instructor-stat-header">
+
+                            <div class="instructor-stat-icon">
+                                <i data-lucide="user-round-check"></i>
+                            </div>
+
+                            <span class="instructor-stat-period">
+                                Current
+                            </span>
+
+                        </div>
+
+                        <p>Active Instructors</p>
+
+                        <h3 id="activeInstructorCount">3</h3>
+
+                        <span class="instructor-stat-description">
+                            Active instructor accounts
+                        </span>
+
+                    </article>
+
+                    <article class="instructor-stat-card inactive">
+
+                        <div class="instructor-stat-header">
+
+                            <div class="instructor-stat-icon">
+                                <i data-lucide="user-round-x"></i>
+                            </div>
+
+                            <span class="instructor-stat-period">
+                                Current
+                            </span>
+
+                        </div>
+
+                        <p>Inactive Instructors</p>
+
+                        <h3 id="inactiveInstructorCount">1</h3>
+
+                        <span class="instructor-stat-description">
+                            Inactive instructor accounts
+                        </span>
+
+                    </article>
+
+                </section>
+
+                <!-- SEARCH AND FILTER -->
+
+                <section class="dashboard-card instructor-filter-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Search and Filter</h3>
+                            <p>Find specific instructor records.</p>
+                        </div>
+
+                        <button type="button"
+                                class="instructor-reset-btn"
+                                id="resetInstructorFilters"
+                                disabled>
+
+                            <i data-lucide="rotate-ccw"></i>
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+                    <div class="instructor-search-group">
+
+                        <label for="instructorSearch">
+                            Search Instructors
+                        </label>
+
+                        <div class="instructor-search-wrapper">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="instructorSearch"
+                                   placeholder="Search name, email, or instructor ID..."
+                                   disabled>
+
+                        </div>
+
+                    </div>
+
+                    <div class="instructor-filter-grid">
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorStatusFilter">
+                                Account Status
+                            </label>
+
+                            <select id="instructorStatusFilter"
+                                    disabled>
+
+                                <option value="all">All Statuses</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="instructor-form-group">
+
+                            <label for="specializationFilter">
+                                Course Specialization
+                            </label>
+
+                            <select id="specializationFilter"
+                                    disabled>
+
+                                <option value="all">All Courses</option>
+                                <option value="TDC">TDC</option>
+                                <option value="PDC - Manual">PDC - Manual</option>
+                                <option value="PDC - Automatic">PDC - Automatic</option>
+                                <option value="PDC - Motorcycle">PDC - Motorcycle</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- INSTRUCTOR RECORDS -->
+
+                <section class="dashboard-card instructor-records-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3>Instructor Records</h3>
+
+                            <p id="instructorRecordsSummary">
+                                All recorded instructors
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="add-instructor-btn"
+                                id="addInstructorBtn"
+                                disabled>
+
+                            <i data-lucide="plus"></i>
+                            Add Instructor
+
+                        </button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table instructor-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Instructor ID</th>
+                                    <th scope="col">Instructor Name</th>
+                                    <th scope="col">Contact Information</th>
+                                    <th scope="col">Specialization</th>
+                                    <th scope="col">Account Status</th>
+                                    <th scope="col">Appointments</th>
+                                    <th scope="col">Actions</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="instructorTableBody">
+
+                                <!-- SAMPLE INSTRUCTOR A -->
+
+                                <tr class="instructor-record-row">
+
+                                    <td>INS-001</td>
+
+                                    <td>
+
+                                        <div class="instructor-name-cell">
+
+                                            <div class="instructor-avatar">
+                                                IA
+                                            </div>
+
+                                            <strong>Instructor A</strong>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="instructor-contact-cell">
+
+                                            <strong>
+                                                instructor.a@example.com
+                                            </strong>
+
+                                            <span>Sample contact</span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="specialization-list">
+
+                                            <span class="specialization-badge">
+                                                PDC - Manual
+                                            </span>
+
+                                            <span class="specialization-badge">
+                                                PDC - Motorcycle
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="instructor-status-badge active">
+                                            Active
+                                        </span>
+
+                                    </td>
+
+                                    <td>3</td>
+
+                                    <td>
+
+                                        <div class="instructor-table-actions">
+
+                                            <button type="button"
+                                                    class="table-action"
+                                                    aria-label="View Instructor A"
+                                                    title="View Details"
+                                                    disabled>
+
+                                                <i data-lucide="eye"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="table-action"
+                                                    aria-label="Edit Instructor A"
+                                                    title="Edit Instructor"
+                                                    disabled>
+
+                                                <i data-lucide="pencil"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- SAMPLE INSTRUCTOR B -->
+
+                                <tr class="instructor-record-row">
+
+                                    <td>INS-002</td>
+
+                                    <td>
+
+                                        <div class="instructor-name-cell">
+
+                                            <div class="instructor-avatar">
+                                                IB
+                                            </div>
+
+                                            <strong>Instructor B</strong>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="instructor-contact-cell">
+
+                                            <strong>
+                                                instructor.b@example.com
+                                            </strong>
+
+                                            <span>Sample contact</span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="specialization-list">
+
+                                            <span class="specialization-badge">
+                                                TDC
+                                            </span>
+
+                                            <span class="specialization-badge">
+                                                PDC - Automatic
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="instructor-status-badge active">
+                                            Active
+                                        </span>
+
+                                    </td>
+
+                                    <td>4</td>
+
+                                    <td>
+
+                                        <div class="instructor-table-actions">
+
+                                            <button type="button"
+                                                    class="table-action"
+                                                    aria-label="View Instructor B"
+                                                    disabled>
+
+                                                <i data-lucide="eye"></i>
+
+                                            </button>
+
+                                            <button type="button"
+                                                    class="table-action"
+                                                    aria-label="Edit Instructor B"
+                                                    disabled>
+
+                                                <i data-lucide="pencil"></i>
+
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Remaining sample records
+                                     will be generated by JavaScript. -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-state"
+                         id="instructorsEmptyState"
+                         hidden>
+
+                        <i data-lucide="user-round-search"></i>
+
+                        <h3>No Instructors Found</h3>
+
+                        <p>
+                            No instructor records match
+                            your search and filters.
+                        </p>
+
+                    </div>
+
+                    <!-- PAGINATION -->
+
+                    <div class="instructor-records-footer">
+
+                        <p id="instructorRecordCount"
+                           role="status">
+
+                            Showing 2 sample records
+
+                        </p>
+
+                        <div class="instructor-pagination">
+
+                            <button type="button"
+                                    class="instructor-pagination-btn"
+                                    id="instructorPreviousPage"
+                                    aria-label="Previous page"
+                                    disabled>
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </button>
+
+                            <span class="instructor-page-number"
+                                  id="instructorPageNumber">
+
+                                1
+
+                            </span>
+
+                            <button type="button"
+                                    class="instructor-pagination-btn"
+                                    id="instructorNextPage"
+                                    aria-label="Next page"
+                                    disabled>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <footer class="dashboard-footer">
+
+                    <p>
+                        &copy; 2026 NexSlot |
+                        Success Driving School
+                    </p>
+
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         INSTRUCTOR DETAILS MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal instructor-details-modal"
+            id="instructorDetailsModal"
+            aria-labelledby="instructorDetailsTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="instructorDetailsTitle">
+                    Instructor Details
+                </h3>
+
+                <p>View instructor information and records.</p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeInstructorDetails"
+                    aria-label="Close instructor details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <!-- PROFILE SUMMARY -->
+
+            <section class="instructor-profile-summary">
+
+                <div class="instructor-profile-avatar"
+                     id="detailInstructorAvatar">
+
+                    —
+
+                </div>
+
+                <div class="instructor-profile-information">
+
+                    <h3 id="detailInstructorName">
+                        Instructor Name
+                    </h3>
+
+                    <p id="detailInstructorId">
+                        Instructor ID
+                    </p>
+
+                    <span class="instructor-status-badge"
+                          id="detailInstructorStatus">
+
+                        Account Status
+
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- PERSONAL INFORMATION -->
+
+            <section class="instructor-detail-section">
+
+                <h4>
+
+                    <i data-lucide="user-round"></i>
+                    Personal Information
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Full Name</dt>
+                        <dd id="detailInstructorFullName">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Email Address</dt>
+                        <dd id="detailInstructorEmail">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Contact Number</dt>
+                        <dd id="detailInstructorContact">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Date Joined</dt>
+                        <dd id="detailInstructorJoined">—</dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- QUALIFICATIONS -->
+
+            <section class="instructor-detail-section">
+
+                <h4>
+
+                    <i data-lucide="award"></i>
+                    Qualifications and Specialization
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Instructor Accreditation Reference</dt>
+                        <dd id="detailInstructorAccreditation">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Years of Experience</dt>
+                        <dd id="detailInstructorExperience">—</dd>
+
+                    </div>
+
+                </dl>
+
+                <div class="instructor-specialization-section">
+
+                    <p>Assigned Driving Courses</p>
+
+                    <div class="specialization-list"
+                         id="detailInstructorSpecializations">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DEFAULT WORKING SCHEDULE -->
+
+            <section class="instructor-detail-section">
+
+                <h4>
+
+                    <i data-lucide="calendar-days"></i>
+                    Default Working Schedule
+
+                </h4>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Working Days</dt>
+                        <dd>Monday – Friday</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Working Hours</dt>
+                        <dd>8:00 AM – 5:00 PM</dd>
+
+                    </div>
+
+                </dl>
+
+                <div class="instructor-schedule-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+
+                        Actual availability may vary depending
+                        on schedule adjustments, assigned
+                        appointments, and unavailable dates.
+
+                    </p>
+
+                </div>
+
+                <a href="schedules.html"
+                   class="manage-schedule-btn">
+
+                    <i data-lucide="calendar-clock"></i>
+                    Manage Schedule
+
+                </a>
+
+            </section>
+
+            <!-- APPOINTMENT SUMMARY -->
+
+            <section class="instructor-detail-section">
+
+                <h4>
+
+                    <i data-lucide="calendar-check"></i>
+                    Appointment Summary
+
+                </h4>
+
+                <div class="instructor-appointment-summary">
+
+                    <div class="instructor-summary-card total">
+
+                        <p>Total Assigned</p>
+                        <strong id="detailInstructorTotal">0</strong>
+
+                    </div>
+
+                    <div class="instructor-summary-card confirmed">
+
+                        <p>Confirmed</p>
+                        <strong id="detailInstructorConfirmed">0</strong>
+
+                    </div>
+
+                    <div class="instructor-summary-card completed">
+
+                        <p>Completed</p>
+                        <strong id="detailInstructorCompleted">0</strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- APPOINTMENT HISTORY -->
+
+            <section class="instructor-detail-section">
+
+                <h4>
+
+                    <i data-lucide="history"></i>
+                    Appointment History
+
+                </h4>
+
+                <div class="table-wrapper">
+
+                    <table class="appointments-table instructor-history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Reference No.</th>
+                                <th scope="col">Student</th>
+                                <th scope="col">Course</th>
+                                <th scope="col">Date and Time</th>
+                                <th scope="col">Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="instructorHistoryBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state"
+                     id="instructorHistoryEmptyState">
+
+                    <i data-lucide="calendar-off"></i>
+
+                    <h3>No Appointment Records</h3>
+
+                    <p>
+                        Assigned appointment records will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="modal-done-btn"
+                    id="instructorDetailsDone">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- =====================================
+         ADD AND EDIT INSTRUCTOR MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal instructor-form-modal"
+            id="instructorFormModal"
+            aria-labelledby="instructorFormTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="instructorFormTitle">
+                    Add Instructor
+                </h3>
+
+                <p>Enter the instructor's information.</p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeInstructorForm"
+                    aria-label="Close instructor form">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="instructorForm" method="post">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="editInstructorId">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <section class="instructor-detail-section">
+
+                    <h4>
+
+                        <i data-lucide="user-round"></i>
+                        Personal Information
+
+                    </h4>
+
+                    <div class="instructor-form-grid">
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorFirstName">
+                                First Name
+                            </label>
+
+                            <input type="text"
+                                   id="instructorFirstName"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorLastName">
+                                Last Name
+                            </label>
+
+                            <input type="text"
+                                   id="instructorLastName"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorEmail">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="instructorEmail"
+                                   required>
+
+                        </div>
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorContact">
+                                Contact Number
+                            </label>
+
+                            <input type="tel"
+                                   id="instructorContact"
+                                   required>
+
+                        </div>
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorJoined">
+                                Date Joined
+                            </label>
+
+                            <input type="date"
+                                   id="instructorJoined"
+                                   required>
+
+                        </div>
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorAccountStatus">
+                                Account Status
+                            </label>
+
+                            <select id="instructorAccountStatus"
+                                    required>
+
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- QUALIFICATIONS -->
+
+                <section class="instructor-detail-section">
+
+                    <h4>
+
+                        <i data-lucide="award"></i>
+                        Qualifications
+
+                    </h4>
+
+                    <div class="instructor-form-grid">
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorAccreditation">
+                                Accreditation Reference
+                            </label>
+
+                            <input type="text"
+                                   id="instructorAccreditation"
+                                   maxlength="100">
+
+                        </div>
+
+                        <div class="instructor-form-group">
+
+                            <label for="instructorExperience">
+                                Years of Experience
+                            </label>
+
+                            <input type="number"
+                                   id="instructorExperience"
+                                   min="0"
+                                   max="70"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- COURSE SPECIALIZATION -->
+
+                <fieldset class="instructor-specialization-fieldset">
+
+                    <legend>Course Specialization</legend>
+
+                    <p>Select the courses this instructor is qualified to teach.</p>
+
+                    <div class="specialization-options">
+
+                        <label class="specialization-option">
+
+                            <input type="checkbox"
+                                   name="specializations"
+                                   value="TDC">
+
+                            <span>Theoretical Driving Course</span>
+
+                        </label>
+
+                        <label class="specialization-option">
+
+                            <input type="checkbox"
+                                   name="specializations"
+                                   value="PDC - Manual">
+
+                            <span>PDC - Manual</span>
+
+                        </label>
+
+                        <label class="specialization-option">
+
+                            <input type="checkbox"
+                                   name="specializations"
+                                   value="PDC - Automatic">
+
+                            <span>PDC - Automatic</span>
+
+                        </label>
+
+                        <label class="specialization-option">
+
+                            <input type="checkbox"
+                                   name="specializations"
+                                   value="PDC - Motorcycle">
+
+                            <span>PDC - Motorcycle</span>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- ACCOUNT INFORMATION -->
+
+                <div class="instructor-account-notice">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <div>
+
+                        <strong>Instructor Account Setup</strong>
+
+                        <p>
+
+                            Instructor accounts are managed
+                            by authorized administrators.
+
+                            Secure account invitations and
+                            password setup will be implemented
+                            during backend integration.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- FORM MESSAGE -->
+
+                <div class="instructor-form-message"
+                     id="instructorFormMessage"
+                     role="status"
+                     hidden>
+                </div>
+
+            </div>
+
+            <div class="modal-footer instructor-form-footer">
+
+                <button type="button"
+                        class="instructor-cancel-btn"
+                        id="cancelInstructorForm">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="modal-done-btn"
+                        id="saveInstructorBtn"
+                        disabled>
+
+                    Save Instructor
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

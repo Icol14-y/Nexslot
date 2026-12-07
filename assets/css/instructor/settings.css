@@ -1,0 +1,525 @@
+
+/* =========================================
+   NEXSLOT - INSTRUCTOR SETTINGS
+   WHITE AND BLUE THEME
+========================================= */
+
+.instructor-settings-page {
+    --is-surface: #ffffff;
+    --is-background: #f8fbff;
+    --is-heading: #10213d;
+    --is-text: #172b4d;
+    --is-muted: #64748b;
+    --is-border: #dce7f5;
+    --is-primary: #2563eb;
+    --is-primary-hover: #1d4ed8;
+    --is-light-blue: #eff6ff;
+    --is-icon-bg: #dbeafe;
+    --is-error: #be123c;
+    --is-success: #15803d;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   PROFILE PICTURE
+========================================= */
+
+.instructor-profile-picture {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0;
+}
+
+.instructor-settings-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+
+    background: var(--is-icon-bg);
+    color: var(--is-primary);
+
+    border: 4px solid var(--is-surface);
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 1px var(--is-border);
+    overflow: hidden;
+}
+
+.instructor-settings-avatar svg {
+    width: 42px;
+    height: 42px;
+    stroke-width: 1.6;
+}
+
+.instructor-settings-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.instructor-picture-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+}
+
+.instructor-picture-actions .instructor-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 39px;
+    padding: 10px 15px;
+
+    background: var(--is-surface);
+    color: var(--is-primary);
+
+    border: 1px solid var(--is-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-picture-actions .instructor-outline-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.instructor-picture-actions .instructor-outline-btn:not(:disabled):hover {
+    background: var(--is-light-blue);
+    border-color: var(--is-primary);
+}
+
+#removeInstructorPicture {
+    color: var(--is-error);
+}
+
+.instructor-picture-actions .settings-help {
+    flex-basis: 100%;
+    margin-top: 4px;
+
+    color: var(--is-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* PROFILE PICTURE MESSAGES */
+
+#instructorPictureMessage {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#instructorPictureMessage.error {
+    color: var(--is-error);
+}
+
+#instructorPictureMessage.success {
+    color: var(--is-success);
+}
+
+/* =========================================
+   READ-ONLY ACCOUNT INFORMATION
+========================================= */
+
+.instructor-settings-page .settings-field input[readonly] {
+    background: var(--is-background);
+    color: var(--is-muted);
+    border-color: var(--is-border);
+    cursor: default;
+}
+
+.instructor-settings-page .settings-field input[readonly]:focus {
+    border-color: var(--is-border);
+    box-shadow: none;
+}
+
+.instructor-settings-page .settings-field input[aria-invalid="true"] {
+    border-color: var(--is-error);
+}
+
+/* =========================================
+   AVAILABILITY LINK CARD
+========================================= */
+
+.instructor-availability-link-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 22px;
+
+    background: var(--is-light-blue);
+    border: 1px solid var(--is-border);
+    border-radius: 13px;
+}
+
+.instructor-settings-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background: var(--is-icon-bg);
+    color: var(--is-primary);
+    border-radius: 12px;
+}
+
+.instructor-settings-feature-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.8;
+}
+
+.instructor-settings-feature-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.instructor-settings-feature-content h4 {
+    margin-bottom: 8px;
+
+    color: var(--is-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.instructor-settings-feature-content p {
+    margin-bottom: 16px;
+
+    color: var(--is-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.instructor-settings-feature-content .instructor-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 10px 15px;
+
+    background: var(--is-surface);
+    color: var(--is-primary);
+
+    border: 1px solid var(--is-border);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.instructor-settings-feature-content .instructor-outline-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.instructor-settings-feature-content .instructor-outline-btn:hover {
+    background: var(--is-primary);
+    color: #ffffff;
+    border-color: var(--is-primary);
+}
+
+/* =========================================
+   PRIVACY AND SECURITY ROWS
+========================================= */
+
+.instructor-security-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 18px 0;
+    border-bottom: 1px solid var(--is-border);
+}
+
+.instructor-security-row:last-child {
+    border-bottom: none;
+}
+
+.instructor-security-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.instructor-security-row strong {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--is-heading);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.instructor-security-row p {
+    color: var(--is-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.instructor-security-row .instructor-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 39px;
+    padding: 10px 14px;
+
+    background: var(--is-surface);
+    color: var(--is-primary);
+
+    border: 1px solid var(--is-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.instructor-security-row .instructor-outline-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================
+   POLICY AND SECURITY NOTICES
+========================================= */
+
+.instructor-settings-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    margin-top: 22px;
+    padding: 18px;
+
+    background: var(--is-light-blue);
+    border: 1px solid var(--is-border);
+    border-radius: 11px;
+}
+
+.instructor-settings-notice > svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+
+    color: var(--is-primary);
+}
+
+.instructor-settings-notice h4 {
+    margin-bottom: 7px;
+
+    color: var(--is-heading);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.instructor-settings-notice p {
+    color: var(--is-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   SAVE SETTINGS BAR
+========================================= */
+
+#instructorSettingsSaveStatus {
+    color: var(--is-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#instructorSettingsSaveStatus.unsaved {
+    color: var(--is-primary);
+    font-weight: 600;
+}
+
+#instructorSettingsSaveStatus.success {
+    color: var(--is-success);
+    font-weight: 600;
+}
+
+#instructorSettingsSaveStatus.error {
+    color: var(--is-error);
+    font-weight: 600;
+}
+
+#saveInstructorSettings,
+#discardInstructorSettings {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    white-space: nowrap;
+}
+
+#saveInstructorSettings svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .instructor-settings-page {
+    --is-surface: #1e293b;
+    --is-background: #0f172a;
+    --is-heading: #f8fafc;
+    --is-text: #e2e8f0;
+    --is-muted: #94a3b8;
+    --is-border: #334155;
+    --is-primary: #60a5fa;
+    --is-primary-hover: #3b82f6;
+    --is-light-blue: #172d50;
+    --is-icon-bg: #243e63;
+    --is-error: #fda4af;
+    --is-success: #86efac;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"]
+.instructor-settings-feature-content
+.instructor-outline-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.instructor-settings-page [hidden] {
+    display: none !important;
+}
+
+.instructor-settings-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.instructor-settings-page button:focus-visible,
+.instructor-settings-page a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Keyboard access for profile picture upload */
+
+.instructor-picture-actions:focus-within {
+    border-radius: 8px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .instructor-profile-picture {
+        gap: 18px;
+    }
+
+    .instructor-settings-avatar {
+        width: 85px;
+        height: 85px;
+    }
+
+    .instructor-settings-avatar svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .instructor-availability-link-card {
+        padding: 18px;
+    }
+
+    .instructor-security-row {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .instructor-profile-picture {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .instructor-picture-actions {
+        width: 100%;
+    }
+
+    .instructor-availability-link-card {
+        flex-direction: column;
+    }
+
+    .instructor-settings-feature-content {
+        width: 100%;
+    }
+
+    .instructor-settings-feature-content .instructor-outline-btn {
+        width: 100%;
+    }
+
+    .instructor-security-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .instructor-security-row .instructor-outline-btn {
+        width: 100%;
+    }
+
+    .instructor-settings-page .settings-save-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #saveInstructorSettings,
+    #discardInstructorSettings {
+        width: 100%;
+    }
+
+    .instructor-settings-notice {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instructor-settings-page * {
+        transition: none !important;
+    }
+}

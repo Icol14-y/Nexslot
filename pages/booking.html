@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | NexSlot</title>
+
+    <link rel="stylesheet" href="../assets/css/public/booking.css">
+
+    <script src="../assets/js/public/booking.js" defer></script>
+
+</head>
+
+<body>
+
+<main>
+
+    <section class="booking-section">
+
+        <div class="booking-container">
+
+            <!-- BOOKING HEADER -->
+
+            <div class="booking-heading">
+
+                <div class="booking-heading-content">
+
+                    <h2>Appointment Details</h2>
+
+                    <p>
+                        Complete the information below to prepare
+                        your appointment.
+                    </p>
+
+                </div>
+
+                <!-- BACK ARROW -->
+
+<a href="../index.html"
+   class="booking-back-btn"
+   id="bookingBackBtn"
+   aria-label="Go back"
+   title="Go back">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <path d="M19 12H5"/>
+        <path d="M12 19L5 12L12 5"/>
+
+    </svg>
+
+</a>
+
+            </div>
+
+            <form id="bookingForm" novalidate>
+
+                <!-- SELECT DRIVING COURSE -->
+
+                <div class="booking-card">
+
+                    <h3>Select Driving Course</h3>
+
+                    <div class="card-body">
+
+                        <div class="course-grid">
+
+                            <div class="form-group">
+
+                                <label for="course">
+                                    Driving Course
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <select id="course"
+                                        name="course"
+                                        required>
+
+                                    <option value="">
+                                        Select a course
+                                    </option>
+
+                                    <option value="tdc">
+                                        Theoretical Driving Course (TDC)
+                                    </option>
+
+                                    <option value="pdc">
+                                        Practical Driving Course (PDC)
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="booking-price">
+
+                                <span>Estimated Course Fee</span>
+
+                                <strong id="coursePrice">
+                                    Select course options
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PDC OPTIONS -->
+
+                        <div id="pdcOptions" hidden>
+
+                            <div class="schedule-grid">
+
+                                <div class="form-group">
+
+                                    <label for="vehicleType">
+                                        Vehicle Category
+                                        <span class="required-mark">*</span>
+                                    </label>
+
+                                    <select id="vehicleType"
+        name="vehicleType">
+
+    <option value="">
+        Select vehicle category
+    </option>
+
+    <option value="manual">
+        4 Wheels - Manual
+    </option>
+
+    <option value="automatic">
+        4 Wheels - Automatic
+    </option>
+
+    <option value="motorcycle_manual">
+        2 Wheels - Manual
+    </option>
+
+    <option value="motorcycle_automatic">
+        2 Wheels - Automatic
+    </option>
+
+</select>
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="duration">
+                                        Training Duration
+                                        <span class="required-mark">*</span>
+                                    </label>
+
+                                    <select id="duration"
+                                            name="duration">
+
+                                        <option value="">
+                                            Select duration
+                                        </option>
+
+                                        <option value="4">4 Days</option>
+                                        <option value="7">7 Days</option>
+                                        <option value="10">10 Days</option>
+                                        <option value="15">15 Days</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- APPOINTMENT SCHEDULE -->
+
+                <div class="booking-card">
+
+                    <h3>Appointment Schedule</h3>
+
+                    <div class="card-body">
+
+                        <p class="field-note">
+                            Choose your preferred date and time.
+                            Schedules are subject to availability.
+                        </p>
+
+                        <div class="schedule-grid">
+
+                            <div class="form-group">
+
+                                <label for="appointmentDate">
+                                    Preferred Date
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input type="date"
+                                       id="appointmentDate"
+                                       name="appointmentDate"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="appointmentTime">
+                                    Preferred Time
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <select id="appointmentTime"
+                                        name="appointmentTime"
+                                        required
+                                        disabled>
+
+                                    <option value="">
+                                        Select a date first
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <p id="scheduleStatus"
+                           class="field-note"
+                           role="status"
+                           aria-live="polite">
+
+                            Please select a driving course first.
+
+                        </p>
+
+                        <!-- COURSE SCHEDULE INFORMATION -->
+
+                        <div id="courseScheduleInfo"
+                             class="course-schedule-info"
+                             hidden>
+
+                            <div class="course-schedule-header">
+
+                                <div>
+
+                                    <h4 id="scheduleCourseTitle">
+                                        Course Schedule
+                                    </h4>
+
+                                    <p id="scheduleCourseDescription">
+                                        General training schedule
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="course-schedule-details">
+
+                                <div class="course-schedule-row">
+
+                                    <span>Training Days</span>
+
+                                    <strong id="scheduleTrainingDays">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="course-schedule-row">
+
+                                    <span>Training Hours</span>
+
+                                    <strong id="scheduleTrainingHours">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="course-schedule-row">
+
+                                    <span>Selected Start Date</span>
+
+                                    <strong id="scheduleStartDate">
+                                        Not Selected
+                                    </strong>
+
+                                </div>
+
+                                <div class="course-schedule-row"
+                                     id="scheduleEndDateRow"
+                                     hidden>
+
+                                    <span>Expected End Date</span>
+
+                                    <strong id="scheduleEndDate">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <p class="course-schedule-note">
+                                Actual training schedules depend
+                                on confirmed instructor availability.
+                            </p>
+
+                        </div>
+
+                        <!-- STANDBY RECOVERY -->
+
+                        <div id="alternativeSlot" hidden>
+
+                            <div class="standby-header">
+
+                                <span class="standby-label">
+                                    OPTIONAL
+                                </span>
+
+                                <h4>Standby Recovery</h4>
+
+                                <p class="field-note">
+                                    Receive alternative schedule offers
+                                    when another student cancels.
+                                </p>
+
+                            </div>
+
+                            <div class="standby-option">
+
+                                <label class="standby-checkbox">
+
+                                    <input type="checkbox"
+                                           id="joinStandby"
+                                           name="joinStandby">
+
+                                    <span>
+                                        Notify me when a suitable
+                                        appointment becomes available.
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            <div id="standbyPreferences" hidden>
+
+                                <div class="schedule-grid">
+
+                                    <div class="form-group">
+
+                                        <label for="alternativeDate">
+                                            Alternative Preferred Date
+                                        </label>
+
+                                        <input type="date"
+                                               id="alternativeDate"
+                                               name="alternativeDate">
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label for="alternativeTime">
+                                            Alternative Preferred Time
+                                        </label>
+
+                                        <select id="alternativeTime"
+                                                name="alternativeTime"
+                                                disabled>
+
+                                            <option value="">
+                                                Availability pending
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                                <p class="field-note">
+                                    Alternative preferences do not
+                                    guarantee an appointment.
+                                    Available offers require confirmation.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- STUDENT INFORMATION -->
+
+                <div class="booking-card">
+
+                    <h3>Student Information</h3>
+
+                    <div class="card-body">
+
+                        <div class="student-grid">
+
+                            <div class="form-group">
+
+                                <label for="studentName">
+                                    Full Name
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input type="text"
+                                       id="studentName"
+                                       name="studentName"
+                                       placeholder="Enter full name"
+                                       autocomplete="name"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="studentEmail">
+                                    Email Address
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input type="email"
+                                       id="studentEmail"
+                                       name="studentEmail"
+                                       placeholder="Enter email address"
+                                       autocomplete="email"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="studentPhone">
+                                    Contact Number
+                                    <span class="required-mark">*</span>
+                                </label>
+
+                                <input type="tel"
+       id="studentPhone"
+       name="studentPhone"
+       placeholder="09XXXXXXXXX"
+       autocomplete="tel"
+       inputmode="tel"
+       maxlength="20"
+       required>
+
+                            </div>
+
+                        </div>
+
+<!-- OPTIONAL ACCOUNT CREATION -->
+
+<div class="account-option">
+
+    <label class="account-checkbox">
+
+        <input type="checkbox"
+               id="createAccount"
+               name="createAccount">
+
+        <span>
+            Create an account
+            <span class="account-optional">
+                (Optional)
+            </span>
+        </span>
+
+    </label>
+
+    <p class="account-description">
+        Create an account to manage your appointments
+        and view your training schedules.
+    </p>
+
+<!-- ACCOUNT REGISTRATION FIELDS -->
+
+<div id="accountFields" hidden>
+
+    <!-- PHONE NUMBER VERIFICATION -->
+
+    <div class="phone-verification">
+
+        <h4>Phone Number Verification</h4>
+
+        <p class="verification-description">
+            Only one student account is allowed
+            per verified mobile number.
+        </p>
+
+        <div class="form-group">
+
+            <label for="verificationPhone">
+                Mobile Number
+            </label>
+
+            <div class="verification-row">
+
+                <input type="tel"
+                       id="verificationPhone"
+                       placeholder="Enter contact number above"
+                       readonly>
+
+                <button type="button"
+                        id="sendOtpBtn"
+                        class="otp-button"
+                        disabled>
+                    Send OTP
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="form-group otp-group">
+
+            <label for="otpCode">
+                Verification Code
+            </label>
+
+            <div class="verification-row">
+
+                <input type="text"
+                       id="otpCode"
+                       placeholder="Enter 6-digit code"
+                       inputmode="numeric"
+                       autocomplete="one-time-code"
+                       maxlength="6"
+                       disabled>
+
+                <button type="button"
+                        id="verifyOtpBtn"
+                        class="otp-button"
+                        disabled>
+                    Verify
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="phoneVerificationStatus"
+           class="verification-status"
+           role="status"
+           aria-live="polite">
+
+            SMS verification is not yet connected.
+
+        </p>
+
+    </div>
+
+    <!-- ACCOUNT PASSWORD FIELDS -->
+
+    <div class="schedule-grid">
+
+            <div class="form-group">
+
+                <label for="accountPassword">
+                    Password
+                    <span class="required-mark">*</span>
+                </label>
+
+                <input type="password"
+                       id="accountPassword"
+                       name="accountPassword"
+                       placeholder="Create password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       disabled>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                    <span class="required-mark">*</span>
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       placeholder="Confirm password"
+                       autocomplete="new-password"
+                       disabled>
+
+            </div>
+
+        </div>
+
+        <p class="account-password-note">
+            Use at least 8 characters for your password.
+        </p>
+
+    </div>
+
+</div>
+
+<p class="info-note">
+    You may continue booking without creating an account.
+    Once the booking system is activated, appointment details
+    and a secure management link will be sent to your email.
+</p>
+
+                    </div>
+
+                </div>
+
+                <!-- BOOKING SUMMARY -->
+
+                <div class="booking-card">
+
+                    <h3>Booking Summary</h3>
+
+                    <div class="card-body">
+
+                        <div class="summary-grid">
+
+                            <div class="summary-column">
+
+                                <div class="summary-row">
+
+                                    <span>Course</span>
+
+                                    <strong id="summaryCourse">—</strong>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <span>Vehicle</span>
+
+                                    <strong id="summaryVehicle">—</strong>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <span>Duration</span>
+
+                                    <strong id="summaryDuration">—</strong>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <span>Preferred Date</span>
+
+                                    <strong id="summaryDate">—</strong>
+
+                                </div>
+
+                                <div class="summary-row"
+                                     id="summaryEndDateRow"
+                                     hidden>
+
+                                    <span>Estimated End Date</span>
+
+                                    <strong id="summaryEndDate">—</strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="summary-column">
+
+                                <div class="summary-row">
+
+                                    <span>Preferred Time</span>
+
+                                    <strong id="summaryTime">—</strong>
+
+                                </div>
+
+                                <div class="summary-row">
+
+                                    <span>Standby Recovery</span>
+
+                                    <strong id="summaryStandby">
+                                        Not Selected
+                                    </strong>
+
+                                </div>
+
+                                <div id="summaryAlternative" hidden>
+
+                                    <div class="summary-row">
+
+                                        <span>Alternative Date</span>
+
+                                        <strong id="summaryAlternativeDate">
+                                            —
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="summary-row">
+
+                                        <span>Alternative Time</span>
+
+                                        <strong id="summaryAlternativeTime">
+                                            —
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="summary-row summary-total">
+
+                                    <span>Course Fee</span>
+
+                                    <strong id="summaryPrice">—</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- BOOKING POLICY -->
+
+                        <p class="booking-policy">
+                            Payments for confirmed appointments
+                            are non-refundable. Rescheduling is
+                            subject to availability.
+                        </p>
+
+<!-- TRAINING REMINDERS -->
+
+<div class="training-reminders">
+
+    <h4>Training Reminders</h4>
+
+    <p>
+        Bring your valid ID, appointment confirmation,
+        and required documents. Wear appropriate attire
+        and arrive 15 minutes early.
+    </p>
+
+</div>
+
+                        <!-- REVIEW BUTTON -->
+
+                        <button type="button"
+                                id="reviewBookingBtn"
+                                class="booking-submit-btn">
+
+                            Review Appointment
+
+                        </button>
+
+                        <p id="bookingReviewMessage"
+                           class="booking-review-message"
+                           role="status"
+                           aria-live="polite"
+                           hidden>
+                        </p>
+
+                        <p class="field-note preview-note">
+                            Frontend preview only. Availability,
+                            confirmation, and payment are not yet connected.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =========================================
+     BOOKING REVIEW MODAL
+========================================= -->
+
+<div id="bookingReviewModal"
+     class="booking-modal-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="reviewModalTitle"
+     hidden>
+
+    <div class="booking-modal">
+
+        <!-- MODAL HEADER -->
+
+        <div class="booking-modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    APPOINTMENT REVIEW
+                </span>
+
+                <h2 id="reviewModalTitle">
+                    Review Your Appointment
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    id="closeReviewModal"
+                    class="booking-modal-close"
+                    aria-label="Close review modal">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <p class="booking-modal-description">
+            Please review your information before proceeding.
+        </p>
+
+        <!-- DRIVING COURSE -->
+
+        <div class="booking-modal-section">
+
+            <h3>Driving Course</h3>
+
+            <div class="modal-detail-row">
+                <span>Course</span>
+                <strong id="reviewCourse">—</strong>
+            </div>
+
+            <div class="modal-detail-row">
+                <span>Vehicle</span>
+                <strong id="reviewVehicle">—</strong>
+            </div>
+
+            <div class="modal-detail-row">
+                <span>Duration</span>
+                <strong id="reviewDuration">—</strong>
+            </div>
+
+        </div>
+
+        <!-- PREFERRED SCHEDULE -->
+
+        <div class="booking-modal-section">
+
+            <h3>Preferred Schedule</h3>
+
+            <div class="modal-detail-row">
+                <span>Starting Date</span>
+                <strong id="reviewDate">—</strong>
+            </div>
+
+            <div class="modal-detail-row"
+                 id="reviewEndDateRow"
+                 hidden>
+
+                <span>Estimated End Date</span>
+                <strong id="reviewEndDate">—</strong>
+
+            </div>
+
+            <div class="modal-detail-row">
+                <span>Time</span>
+                <strong id="reviewTime">—</strong>
+            </div>
+
+        </div>
+
+        <!-- STUDENT INFORMATION -->
+
+        <div class="booking-modal-section">
+
+            <h3>Student Information</h3>
+
+            <div class="modal-detail-row">
+                <span>Full Name</span>
+                <strong id="reviewName">—</strong>
+            </div>
+
+            <div class="modal-detail-row">
+                <span>Email Address</span>
+                <strong id="reviewEmail">—</strong>
+            </div>
+
+            <div class="modal-detail-row">
+                <span>Contact Number</span>
+                <strong id="reviewPhone">—</strong>
+            </div>
+
+            <div class="modal-detail-row">
+    <span>Account Preference</span>
+    <strong id="reviewAccount">Guest Booking</strong>
+</div>
+
+<div class="modal-detail-row"
+     id="reviewPhoneVerificationRow"
+     hidden>
+
+    <span>Phone Verification</span>
+
+    <strong id="reviewPhoneVerification">
+        Not Verified
+    </strong>
+
+</div>
+
+        </div>
+
+        <!-- STANDBY RECOVERY -->
+
+        <div class="booking-modal-section">
+
+            <h3>Standby Recovery</h3>
+
+            <div class="modal-detail-row">
+
+                <span>Status</span>
+
+                <strong id="reviewStandby">
+                    Not Selected
+                </strong>
+
+            </div>
+
+            <div id="reviewAlternative" hidden>
+
+                <div class="modal-detail-row">
+
+                    <span>Alternative Date</span>
+
+                    <strong id="reviewAlternativeDate">—</strong>
+
+                </div>
+
+                <div class="modal-detail-row">
+
+                    <span>Alternative Time</span>
+
+                    <strong id="reviewAlternativeTime">—</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COURSE FEE -->
+
+        <div class="booking-modal-total">
+
+            <span>Estimated Course Fee</span>
+
+            <strong id="reviewTotal">₱0</strong>
+
+        </div>
+
+        <!-- BOOKING POLICY -->
+
+        <p class="booking-modal-policy">
+            Payments for confirmed appointments
+            are non-refundable. Rescheduling is
+            subject to availability.
+        </p>
+
+        <!-- AVAILABILITY NOTICE -->
+
+        <div class="review-availability-notice"
+             role="status">
+
+            <strong>Appointment Not Yet Confirmed</strong>
+
+            <p>
+                Your selected schedule is subject to
+                instructor availability. Actual training
+                dates and times have not yet been confirmed.
+            </p>
+
+        </div>
+
+        <!-- MODAL BUTTONS -->
+
+        <div class="booking-modal-actions">
+
+            <button type="button"
+                    id="editBookingBtn"
+                    class="booking-edit-btn">
+
+                Edit Details
+
+            </button>
+
+            <button type="button"
+                    id="continueBookingBtn"
+                    class="booking-continue-btn"
+                    disabled>
+
+                Continue to Payment
+
+            </button>
+
+        </div>
+
+        <p class="booking-modal-note">
+            Payment and booking confirmation are not yet connected.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

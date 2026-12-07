@@ -1,0 +1,1502 @@
+
+/* =========================================
+   NEXSLOT - STUDENT NOTIFICATIONS
+   WHITE AND BLUE THEME
+========================================= */
+
+.student-notifications-page,
+.student-notification-modal,
+.student-notification-toast {
+    --nt-primary: #2563eb;
+    --nt-primary-hover: #1d4ed8;
+    --nt-surface: #ffffff;
+    --nt-background: #f8fbff;
+    --nt-heading: #10213d;
+    --nt-text: #172b4d;
+    --nt-muted: #64748b;
+    --nt-border: #dce7f5;
+    --nt-light-blue: #eff6ff;
+    --nt-icon-blue: #dbeafe;
+
+    --nt-gray: #f1f5f9;
+    --nt-gray-text: #475569;
+
+    --nt-orange: #c2410c;
+    --nt-orange-bg: #fff7ed;
+    --nt-orange-border: #fed7aa;
+
+    --nt-green: #15803d;
+    --nt-green-bg: #f0fdf4;
+
+    --nt-red: #be123c;
+    --nt-red-bg: #fff1f2;
+
+    --nt-purple: #6d28d9;
+    --nt-purple-bg: #f5f3ff;
+}
+
+/* =========================================
+   NOTIFICATION BANNER
+========================================= */
+
+.student-notification-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 24px;
+    margin-bottom: 24px;
+
+    background: linear-gradient(
+        110deg,
+        var(--nt-light-blue),
+        var(--nt-surface)
+    );
+
+    border: 1px solid var(--nt-border);
+    border-radius: 16px;
+}
+
+.notification-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.notification-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background: var(--nt-icon-blue);
+    color: var(--nt-primary);
+    border-radius: 14px;
+}
+
+.notification-banner-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.notification-banner-content h3 {
+    color: var(--nt-heading);
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.notification-banner-content p {
+    color: var(--nt-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.notification-banner-content strong {
+    color: var(--nt-primary);
+}
+
+/* =========================================
+   STATISTIC CARDS
+========================================= */
+
+.student-notification-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.notification-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 20px;
+
+    background: var(--nt-surface);
+    border: 1px solid var(--nt-border);
+    border-radius: 15px;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.notification-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: var(--nt-icon-blue);
+    color: var(--nt-primary);
+    border-radius: 12px;
+}
+
+.notification-stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.notification-stat-card p {
+    color: var(--nt-muted);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.notification-stat-card h3 {
+    color: var(--nt-heading);
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+    margin-bottom: 7px;
+}
+
+.notification-stat-card span {
+    color: var(--nt-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.notification-stat-card.urgent-card
+.notification-stat-icon {
+    background: var(--nt-orange-bg);
+    color: var(--nt-orange);
+}
+
+.notification-stat-card.read-card
+.notification-stat-icon {
+    background: var(--nt-gray);
+    color: var(--nt-gray-text);
+}
+
+/* =========================================
+   NOTIFICATION CENTER
+========================================= */
+
+.student-notification-card {
+    padding: 24px;
+    margin-bottom: 24px;
+
+    background: var(--nt-surface);
+    border: 1px solid var(--nt-border);
+    border-radius: 17px;
+}
+
+.student-notification-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+.notification-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    background: var(--nt-icon-blue);
+    color: var(--nt-primary);
+    border-radius: 11px;
+}
+
+.notification-heading-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.notification-card-heading h3 {
+    color: var(--nt-heading);
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.notification-card-heading p {
+    color: var(--nt-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   NOTIFICATION TABS
+========================================= */
+
+.student-notification-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--nt-border);
+
+    overflow-x: auto;
+}
+
+.student-notification-tab {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+    padding: 13px 3px;
+
+    background: transparent;
+    color: var(--nt-muted);
+
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.student-notification-tab.active {
+    color: var(--nt-primary);
+    border-bottom-color: var(--nt-primary);
+}
+
+.student-notification-tab span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+
+    background: var(--nt-gray);
+    color: var(--nt-muted);
+
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.student-notification-tab.active span {
+    background: var(--nt-icon-blue);
+    color: var(--nt-primary);
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.student-notification-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(180px, 1.5fr)
+        minmax(150px, 1fr)
+        minmax(120px, 0.8fr)
+        auto;
+
+    align-items: end;
+    gap: 12px;
+
+    padding: 17px;
+    margin-bottom: 24px;
+
+    background: var(--nt-background);
+    border: 1px solid var(--nt-border);
+    border-radius: 12px;
+}
+
+.notification-search-field,
+.notification-filter-field {
+    min-width: 0;
+}
+
+.notification-search-field label,
+.notification-filter-field label {
+    display: block;
+    color: var(--nt-heading);
+    font-size: 11px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+
+.notification-search-input {
+    position: relative;
+}
+
+.notification-search-input > svg {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+
+    width: 17px;
+    height: 17px;
+
+    color: var(--nt-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.notification-search-input input,
+.notification-filter-field select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 10px 12px;
+
+    background: var(--nt-surface);
+    color: var(--nt-text);
+
+    border: 1px solid var(--nt-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.notification-search-input input {
+    padding-left: 38px;
+}
+
+.notification-search-input input:focus,
+.notification-filter-field select:focus {
+    border-color: var(--nt-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.notification-reset-btn {
+    min-height: 42px;
+}
+
+/* =========================================
+   NOTIFICATION LIST
+========================================= */
+
+.student-notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.notification-date-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--nt-muted);
+    font-size: 11px;
+    font-weight: 700;
+
+    margin: 12px 0 4px;
+}
+
+.notification-date-group::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--nt-border);
+}
+
+.student-notification-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 19px;
+
+    background: var(--nt-surface);
+    border: 1px solid var(--nt-border);
+    border-radius: 12px;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.student-notification-item:hover {
+    border-color: var(--nt-primary);
+}
+
+/* UNREAD NOTIFICATIONS */
+
+.student-notification-item.unread {
+    background: var(--nt-light-blue);
+    border-left: 4px solid var(--nt-primary);
+}
+
+/* READ NOTIFICATIONS */
+
+.student-notification-item.read {
+    background: var(--nt-surface);
+}
+
+/* URGENT NOTIFICATIONS */
+
+.student-notification-item.urgent {
+    background: var(--nt-orange-bg);
+    border-color: var(--nt-orange-border);
+    border-left: 4px solid var(--nt-orange);
+}
+
+/* =========================================
+   NOTIFICATION CATEGORY ICONS
+========================================= */
+
+.notification-item-icon,
+.notification-guide-icon,
+.notification-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    background: var(--nt-icon-blue);
+    color: var(--nt-primary);
+    border-radius: 12px;
+}
+
+.notification-item-icon svg,
+.notification-guide-icon svg,
+.notification-detail-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.notification-item-icon.confirmation,
+.notification-guide-icon.confirmation,
+.notification-detail-icon.confirmation {
+    background: var(--nt-icon-blue);
+    color: var(--nt-primary);
+}
+
+.notification-item-icon.reminder,
+.notification-guide-icon.reminder,
+.notification-detail-icon.reminder {
+    background: var(--nt-light-blue);
+    color: var(--nt-primary);
+}
+
+.notification-item-icon.rescheduling,
+.notification-guide-icon.rescheduling,
+.notification-detail-icon.rescheduling {
+    background: var(--nt-purple-bg);
+    color: var(--nt-purple);
+}
+
+.notification-item-icon.cancellation,
+.notification-guide-icon.cancellation,
+.notification-detail-icon.cancellation {
+    background: var(--nt-red-bg);
+    color: var(--nt-red);
+}
+
+.notification-item-icon.recovery,
+.notification-guide-icon.recovery,
+.notification-detail-icon.recovery {
+    background: var(--nt-orange-bg);
+    color: var(--nt-orange);
+}
+
+.notification-item-icon.payment,
+.notification-guide-icon.payment,
+.notification-detail-icon.payment {
+    background: var(--nt-green-bg);
+    color: var(--nt-green);
+}
+
+.notification-item-icon.support,
+.notification-guide-icon.support,
+.notification-detail-icon.support,
+.notification-item-icon.message,
+.notification-guide-icon.message,
+.notification-detail-icon.message {
+    background: var(--nt-icon-blue);
+    color: var(--nt-primary);
+}
+
+.notification-item-icon.system,
+.notification-guide-icon.system,
+.notification-detail-icon.system {
+    background: var(--nt-gray);
+    color: var(--nt-gray-text);
+}
+
+/* =========================================
+   NOTIFICATION CONTENT
+========================================= */
+
+.notification-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-item-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 7px;
+}
+
+.notification-item-title {
+    color: var(--nt-heading);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.notification-item-message {
+    color: var(--nt-text);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+
+    margin-bottom: 11px;
+}
+
+.notification-item-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: var(--nt-muted);
+    font-size: 10px;
+}
+
+.notification-item-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.notification-item-meta svg {
+    width: 13px;
+    height: 13px;
+}
+
+.notification-item-category {
+    font-weight: 650;
+    color: var(--nt-primary);
+}
+
+.notification-item-reference {
+    color: var(--nt-muted);
+    font-weight: 600;
+}
+
+/* =========================================
+   NOTIFICATION BADGES
+========================================= */
+
+.notification-unread-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    background: var(--nt-primary);
+    border-radius: 50%;
+}
+
+.notification-priority-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 9px;
+
+    background: var(--nt-orange-bg);
+    color: var(--nt-orange);
+
+    border: 1px solid var(--nt-orange-border);
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.notification-priority-badge svg {
+    width: 12px;
+    height: 12px;
+}
+
+.notification-expiry {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 10px;
+    padding: 7px 10px;
+
+    background: var(--nt-orange-bg);
+    color: var(--nt-orange);
+
+    border: 1px solid var(--nt-orange-border);
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.notification-expiry svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* =========================================
+   NOTIFICATION ACTIONS
+========================================= */
+
+.notification-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.notification-item-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--nt-surface);
+    color: var(--nt-muted);
+
+    border: 1px solid var(--nt-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.notification-item-action svg {
+    width: 17px;
+    height: 17px;
+}
+
+.notification-item-action:hover {
+    background: var(--nt-light-blue);
+    color: var(--nt-primary);
+    border-color: var(--nt-primary);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.student-notification-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 270px;
+    padding: 35px 20px;
+
+    text-align: center;
+}
+
+.notification-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    background: var(--nt-light-blue);
+    color: var(--nt-primary);
+
+    border-radius: 50%;
+    margin-bottom: 19px;
+}
+
+.notification-empty-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 1.5;
+}
+
+.student-notification-empty h3 {
+    color: var(--nt-heading);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.student-notification-empty p {
+    max-width: 330px;
+    color: var(--nt-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.student-notification-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-top: 20px;
+    margin-top: 20px;
+
+    border-top: 1px solid var(--nt-border);
+}
+
+.student-notification-pagination p {
+    color: var(--nt-muted);
+    font-size: 12px;
+}
+
+.notification-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-pagination-controls span {
+    color: var(--nt-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.notification-pagination-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--nt-surface);
+    color: var(--nt-primary);
+
+    border: 1px solid var(--nt-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.notification-pagination-controls button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.notification-pagination-controls button:hover:not(:disabled) {
+    background: var(--nt-light-blue);
+    border-color: var(--nt-primary);
+}
+
+/* =========================================
+   NOTIFICATION GUIDE
+========================================= */
+
+.notification-guide-card {
+    padding: 24px;
+    margin-bottom: 24px;
+
+    background: var(--nt-surface);
+    border: 1px solid var(--nt-border);
+    border-radius: 17px;
+}
+
+.student-notification-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-top: 23px;
+}
+
+.notification-guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: var(--nt-background);
+    border: 1px solid var(--nt-border);
+    border-radius: 11px;
+}
+
+.notification-guide-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+}
+
+.notification-guide-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.notification-guide-item h4 {
+    color: var(--nt-heading);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.notification-guide-item p {
+    color: var(--nt-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   STANDBY RECOVERY NOTICE
+========================================= */
+
+.student-notification-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 20px;
+    margin-bottom: 24px;
+
+    background: var(--nt-orange-bg);
+    border: 1px solid var(--nt-orange-border);
+    border-radius: 13px;
+}
+
+.student-notification-notice > svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    color: var(--nt-orange);
+}
+
+.student-notification-notice h4 {
+    color: var(--nt-orange);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.student-notification-notice p {
+    color: var(--nt-text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.student-notification-notice .student-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--nt-primary);
+    font-size: 12px;
+    font-weight: 650;
+
+    margin-top: 12px;
+}
+
+.student-notification-notice .student-text-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.student-notifications-page .student-outline-btn,
+.student-notifications-page .student-primary-btn,
+.student-notification-modal .student-outline-btn,
+.student-notification-modal .student-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 41px;
+    padding: 10px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.student-notifications-page .student-outline-btn,
+.student-notification-modal .student-outline-btn {
+    background: var(--nt-surface);
+    color: var(--nt-primary);
+    border: 1px solid var(--nt-border);
+}
+
+.student-notifications-page .student-outline-btn:hover:not(:disabled),
+.student-notification-modal .student-outline-btn:hover:not(:disabled) {
+    background: var(--nt-light-blue);
+    border-color: var(--nt-primary);
+}
+
+.student-notifications-page .student-primary-btn,
+.student-notification-modal .student-primary-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+}
+
+.student-notifications-page .student-primary-btn:hover:not(:disabled),
+.student-notification-modal .student-primary-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.student-notifications-page .student-outline-btn svg,
+.student-notifications-page .student-primary-btn svg,
+.student-notification-modal .student-outline-btn svg,
+.student-notification-modal .student-primary-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   NOTIFICATION DETAILS MODAL
+========================================= */
+
+.student-notification-modal {
+    width: min(650px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+
+    background: var(--nt-surface);
+    color: var(--nt-text);
+
+    border: 1px solid var(--nt-border);
+    border-radius: 16px;
+
+    overflow-y: auto;
+}
+
+.student-notification-detail-summary {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 18px;
+    margin-bottom: 23px;
+
+    background: var(--nt-light-blue);
+    border: 1px solid var(--nt-border);
+    border-radius: 12px;
+}
+
+.student-notification-detail-summary.urgent {
+    background: var(--nt-orange-bg);
+    border-color: var(--nt-orange-border);
+}
+
+.notification-detail-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.notification-detail-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-detail-heading h3 {
+    color: var(--nt-heading);
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+
+    overflow-wrap: anywhere;
+}
+
+.notification-detail-heading p {
+    color: var(--nt-muted);
+    font-size: 11px;
+}
+
+.student-notification-modal dd {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   DETAIL MESSAGE
+========================================= */
+
+.student-notification-detail-message {
+    padding: 17px;
+    margin-top: 20px;
+
+    background: var(--nt-background);
+    border: 1px solid var(--nt-border);
+    border-radius: 10px;
+}
+
+.student-notification-detail-message h4 {
+    color: var(--nt-heading);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.student-notification-detail-message p {
+    color: var(--nt-text);
+    font-size: 13px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.notification-recovery-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 15px;
+    margin-top: 17px;
+
+    background: var(--nt-orange-bg);
+    border: 1px solid var(--nt-orange-border);
+    border-radius: 9px;
+}
+
+.notification-recovery-information svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    color: var(--nt-orange);
+}
+
+.notification-recovery-information p {
+    color: var(--nt-text);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.notification-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================================
+   TOAST NOTIFICATION
+========================================= */
+
+.student-notification-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3000;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    width: min(400px, calc(100% - 32px));
+    padding: 17px;
+
+    background: var(--nt-surface);
+    color: var(--nt-text);
+
+    border: 1px solid var(--nt-border);
+    border-left: 4px solid var(--nt-primary);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.15);
+
+    animation: studentNotificationToastIn 0.25s ease;
+}
+
+.student-notification-toast.success {
+    border-left-color: var(--nt-green);
+}
+
+.student-notification-toast.error {
+    border-left-color: var(--nt-red);
+}
+
+.student-notification-toast.warning {
+    border-left-color: var(--nt-orange);
+}
+
+.student-notification-toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: var(--nt-light-blue);
+    color: var(--nt-primary);
+    border-radius: 9px;
+}
+
+.student-notification-toast.success
+.student-notification-toast-icon {
+    background: var(--nt-green-bg);
+    color: var(--nt-green);
+}
+
+.student-notification-toast.error
+.student-notification-toast-icon {
+    background: var(--nt-red-bg);
+    color: var(--nt-red);
+}
+
+.student-notification-toast-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.student-notification-toast strong {
+    display: block;
+    color: var(--nt-heading);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.student-notification-toast p {
+    color: var(--nt-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.student-notification-toast > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+
+    margin-left: auto;
+
+    background: transparent;
+    color: var(--nt-muted);
+
+    border: none;
+    cursor: pointer;
+}
+
+.student-notification-toast > button svg {
+    width: 17px;
+    height: 17px;
+}
+
+@keyframes studentNotificationToastIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   ACTIVE TOPBAR ICON
+========================================= */
+
+.student-layout .topbar-icon.active {
+    background: var(--stu-light-blue, #eff6ff);
+    color: var(--stu-primary, #2563eb);
+}
+
+/* =========================================
+   HIDDEN, DISABLED AND ACCESSIBILITY
+========================================= */
+
+.student-notifications-page [hidden],
+.student-notification-modal [hidden],
+.student-notification-toast[hidden] {
+    display: none !important;
+}
+
+.student-notifications-page button:disabled,
+.student-notification-modal button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.student-notifications-page input:disabled,
+.student-notifications-page select:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.student-notifications-page button:focus-visible,
+.student-notifications-page a:focus-visible,
+.student-notification-modal button:focus-visible,
+.student-notification-modal a:focus-visible,
+.student-notification-toast button:focus-visible {
+    outline: 2px solid var(--nt-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .student-notifications-page,
+html[data-theme="dark"] .student-notification-modal,
+html[data-theme="dark"] .student-notification-toast {
+    --nt-primary: #60a5fa;
+    --nt-primary-hover: #3b82f6;
+
+    --nt-surface: #1e293b;
+    --nt-background: #0f172a;
+
+    --nt-heading: #f8fafc;
+    --nt-text: #e2e8f0;
+    --nt-muted: #94a3b8;
+
+    --nt-border: #334155;
+    --nt-light-blue: #172d50;
+    --nt-icon-blue: #1e3a5f;
+
+    --nt-gray: #273449;
+    --nt-gray-text: #cbd5e1;
+
+    --nt-orange: #fdba74;
+    --nt-orange-bg: #3b281c;
+    --nt-orange-border: #784b25;
+
+    --nt-green: #86efac;
+    --nt-green-bg: #17392c;
+
+    --nt-red: #fda4af;
+    --nt-red-bg: #48212e;
+
+    --nt-purple: #c4b5fd;
+    --nt-purple-bg: #30264c;
+}
+
+/* =========================================
+   RESPONSIVE - SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .student-notification-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-notification-guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-notification-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+    .student-notification-card,
+    .notification-guide-card {
+        padding: 18px;
+    }
+
+    .student-notification-tabs {
+        gap: 18px;
+    }
+
+    .student-notification-item {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .notification-item-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .notification-item-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 540px) {
+
+    .student-notification-banner {
+        padding: 17px;
+    }
+
+    .notification-banner-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .notification-banner-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .notification-banner-content h3 {
+        font-size: 17px;
+    }
+
+    .student-notification-banner > a {
+        width: 100%;
+    }
+
+    .student-notification-statistics {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .notification-stat-card {
+        padding: 17px;
+    }
+
+    .student-notification-card,
+    .notification-guide-card {
+        padding: 15px;
+    }
+
+    .student-notification-card-header > button {
+        width: 100%;
+    }
+
+    .student-notification-filters {
+        grid-template-columns: 1fr;
+        padding: 13px;
+    }
+
+    .student-notification-tabs {
+        gap: 15px;
+    }
+
+    .student-notification-tab {
+        font-size: 11px;
+    }
+
+    .student-notification-item {
+        display: grid;
+        grid-template-columns: 35px minmax(0, 1fr);
+        gap: 10px;
+
+        padding: 13px;
+    }
+
+    .notification-item-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 9px;
+    }
+
+    .notification-item-title {
+        font-size: 13px;
+    }
+
+    .notification-item-message {
+        font-size: 11px;
+    }
+
+    .notification-item-actions {
+        grid-column: 2;
+        justify-content: flex-end;
+    }
+
+    .student-notification-guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-notification-pagination {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .student-notification-detail-summary {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .notification-modal-footer > button,
+    .notification-modal-footer > a {
+        width: 100%;
+    }
+
+    .student-notification-toast {
+        right: 16px;
+        bottom: 16px;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .student-notifications-page *,
+    .student-notification-modal *,
+    .student-notification-toast {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

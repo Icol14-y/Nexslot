@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open index.html",
+            "file": "c:\\Users\\loci0\\Downloads\\NexSlot2.0\\NexSlot\\index.html",
+            "userDataDir": "${workspaceFolder}/.vscode/edge-debug-profile"
+        }
+    ]
+}

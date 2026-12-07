@@ -1,0 +1,1287 @@
+
+/* =========================================
+   NEXSLOT - INSTRUCTOR NOTIFICATIONS
+   WHITE AND BLUE THEME
+========================================= */
+
+.instructor-notifications-page,
+.instructor-notification-modal {
+    --in-surface: #ffffff;
+    --in-background: #f8fbff;
+    --in-heading: #10213d;
+    --in-text: #172b4d;
+    --in-muted: #64748b;
+    --in-border: #dce7f5;
+    --in-primary: #2563eb;
+    --in-light-blue: #eff6ff;
+    --in-icon-bg: #dbeafe;
+
+    --in-orange-bg: #fff7ed;
+    --in-orange-text: #c2410c;
+    --in-orange-border: #fed7aa;
+
+    --in-red-bg: #fff1f2;
+    --in-red-text: #be123c;
+
+    --in-purple-bg: #eef2ff;
+    --in-purple-text: #4338ca;
+
+    --in-green-bg: #f0fdf4;
+    --in-green-text: #15803d;
+
+    --in-gray-bg: #f1f5f9;
+    --in-gray-text: #475569;
+}
+
+.instructor-notifications-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   TOPBAR NOTIFICATION BADGE
+========================================= */
+
+.instructor-layout .topbar-icon {
+    position: relative;
+}
+
+.instructor-layout .notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: 2px solid var(--white);
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* =========================================
+   NOTIFICATION STATISTIC CARDS
+========================================= */
+
+.instructor-notification-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.instructor-notification-stat {
+    padding: 23px;
+
+    background: linear-gradient(
+        135deg,
+        var(--in-surface),
+        var(--in-light-blue)
+    );
+
+    border: 1px solid var(--in-border);
+    border-radius: 17px;
+
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.04);
+}
+
+.notification-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.notification-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--in-icon-bg);
+    color: var(--in-primary);
+
+    border-radius: 12px;
+}
+
+.notification-stat-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.8;
+}
+
+.notification-stat-period {
+    padding: 6px 10px;
+
+    background: var(--in-surface);
+    color: var(--in-muted);
+
+    border: 1px solid var(--in-border);
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.instructor-notification-stat > p {
+    margin-bottom: 10px;
+
+    color: var(--in-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.instructor-notification-stat h3 {
+    margin-bottom: 10px;
+
+    color: var(--in-heading);
+    font-size: 34px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.notification-stat-description {
+    color: var(--in-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* UNREAD CARD */
+
+.instructor-notification-stat.unread-card h3 {
+    color: var(--in-primary);
+}
+
+/* URGENT CARD */
+
+.instructor-notification-stat.urgent-card {
+    background: linear-gradient(
+        135deg,
+        var(--in-surface),
+        var(--in-orange-bg)
+    );
+
+    border-color: var(--in-orange-border);
+}
+
+.urgent-card .notification-stat-icon {
+    background: var(--in-orange-bg);
+    color: var(--in-orange-text);
+}
+
+.instructor-notification-stat.urgent-card h3 {
+    color: var(--in-orange-text);
+}
+
+/* =========================================
+   NOTIFICATION CENTER CARD
+========================================= */
+
+.instructor-notification-card {
+    padding: 24px;
+    background: var(--in-surface);
+    border: 1px solid var(--in-border);
+    border-radius: 17px;
+}
+
+.instructor-notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.instructor-notification-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.instructor-notification-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: var(--in-icon-bg);
+    color: var(--in-primary);
+
+    border-radius: 12px;
+}
+
+.instructor-notification-heading-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.instructor-notification-heading h3 {
+    margin-bottom: 6px;
+
+    color: var(--in-heading);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.instructor-notification-heading p {
+    color: var(--in-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   OUTLINE BUTTONS
+========================================= */
+
+.instructor-notifications-page .instructor-outline-btn,
+.instructor-notification-modal .instructor-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 10px 15px;
+
+    background: var(--in-surface);
+    color: var(--in-primary);
+
+    border: 1px solid var(--in-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-notifications-page .instructor-outline-btn svg,
+.instructor-notification-modal .instructor-outline-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.instructor-notifications-page .instructor-outline-btn:hover:not(:disabled),
+.instructor-notification-modal .instructor-outline-btn:hover:not(:disabled) {
+    background: var(--in-light-blue);
+    border-color: var(--in-primary);
+}
+
+/* =========================================
+   NOTIFICATION TABS
+========================================= */
+
+.instructor-notifications-page .notification-tabs {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--in-border);
+    overflow-x: auto;
+}
+
+.instructor-notifications-page .notification-tab {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 4px;
+
+    background: transparent;
+    color: var(--in-muted);
+
+    border: none;
+    border-bottom: 3px solid transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.instructor-notifications-page .notification-tab.active {
+    color: var(--in-primary);
+    border-bottom-color: var(--in-primary);
+}
+
+.instructor-notifications-page .notification-tab:hover {
+    color: var(--in-primary);
+}
+
+.instructor-notifications-page .notification-tab svg {
+    width: 15px;
+    height: 15px;
+}
+
+.instructor-notifications-page .notification-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 21px;
+    height: 21px;
+    padding: 0 6px;
+
+    background: var(--in-icon-bg);
+    color: var(--in-primary);
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.instructor-notifications-page
+.notification-tab[data-filter="urgent"].active {
+    color: var(--in-orange-text);
+    border-bottom-color: var(--in-orange-text);
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.instructor-notification-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(200px, 1.5fr)
+        minmax(140px, 1fr)
+        minmax(130px, 1fr)
+        auto;
+
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.instructor-notifications-page .notification-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 43px;
+    padding: 0 13px;
+
+    background: var(--in-background);
+    border: 1px solid var(--in-border);
+    border-radius: 8px;
+}
+
+.instructor-notifications-page .notification-search-wrapper svg {
+    width: 17px;
+    height: 17px;
+
+    color: var(--in-muted);
+    flex-shrink: 0;
+}
+
+.instructor-notifications-page .notification-search-wrapper input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+    color: var(--in-text);
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.instructor-notifications-page
+.notification-search-wrapper:focus-within {
+    border-color: var(--in-primary);
+}
+
+.instructor-notification-filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+
+    background: var(--in-background);
+    color: var(--in-text);
+
+    border: 1px solid var(--in-border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.instructor-notification-filters select:focus {
+    border-color: var(--in-primary);
+}
+
+/* =========================================
+   NOTIFICATION LIST
+========================================= */
+
+.instructor-notifications-page .notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.instructor-notifications-page .notification-date-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 10px 0 4px;
+
+    color: var(--in-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.instructor-notifications-page .notification-date-group::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--in-border);
+}
+
+.instructor-notifications-page .notification-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    width: 100%;
+    padding: 18px;
+
+    background: var(--in-surface);
+    color: var(--in-text);
+
+    border: 1px solid var(--in-border);
+    border-radius: 12px;
+
+    font-family: inherit;
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.instructor-notifications-page .notification-item:hover {
+    border-color: var(--in-primary);
+    box-shadow: 0 3px 12px rgba(37, 99, 235, 0.06);
+}
+
+/* UNREAD NOTIFICATIONS */
+
+.instructor-notifications-page .notification-item.unread {
+    background: var(--in-light-blue);
+    border-left: 4px solid var(--in-primary);
+}
+
+/* URGENT NOTIFICATIONS */
+
+.instructor-notifications-page .notification-item.urgent {
+    background: var(--in-orange-bg);
+    border-color: var(--in-orange-border);
+}
+
+.instructor-notifications-page .notification-item.urgent.unread {
+    border-left: 4px solid var(--in-orange-text);
+}
+
+/* =========================================
+   NOTIFICATION CATEGORY ICONS
+========================================= */
+
+.instructor-notifications-page .notification-icon,
+.instructor-notification-modal .notification-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: var(--in-icon-bg);
+    color: var(--in-primary);
+
+    border-radius: 12px;
+}
+
+.instructor-notifications-page .notification-icon svg,
+.instructor-notification-modal .notification-detail-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+/* CONFIRMATION AND REMINDER */
+
+.notification-icon.confirmation,
+.notification-icon.reminder,
+.notification-detail-icon.confirmation,
+.notification-detail-icon.reminder {
+    background: var(--in-icon-bg);
+    color: var(--in-primary);
+}
+
+/* CANCELLATION */
+
+.notification-icon.cancellation,
+.notification-detail-icon.cancellation {
+    background: var(--in-red-bg);
+    color: var(--in-red-text);
+}
+
+/* RESCHEDULING */
+
+.notification-icon.rescheduling,
+.notification-detail-icon.rescheduling {
+    background: var(--in-purple-bg);
+    color: var(--in-purple-text);
+}
+
+/* URGENT VACANCY */
+
+.notification-icon.vacancy,
+.notification-detail-icon.vacancy {
+    background: var(--in-orange-bg);
+    color: var(--in-orange-text);
+}
+
+/* STANDBY RECOVERY */
+
+.notification-icon.recovery,
+.notification-detail-icon.recovery {
+    background: var(--in-green-bg);
+    color: var(--in-green-text);
+}
+
+/* SYSTEM ANNOUNCEMENT */
+
+.notification-icon.system,
+.notification-detail-icon.system {
+    background: var(--in-gray-bg);
+    color: var(--in-gray-text);
+}
+
+/* =========================================
+   NOTIFICATION CONTENT
+========================================= */
+
+.instructor-notifications-page .notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.instructor-notifications-page .notification-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-bottom: 7px;
+}
+
+.instructor-notifications-page .notification-title {
+    color: var(--in-heading);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.instructor-notifications-page .notification-description {
+    margin-bottom: 11px;
+
+    color: var(--in-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.instructor-notifications-page .notification-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+
+    color: var(--in-muted);
+    font-size: 11px;
+}
+
+.instructor-notifications-page .notification-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.instructor-notifications-page .notification-meta svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* =========================================
+   NOTIFICATION BADGES
+========================================= */
+
+.instructor-notifications-page .notification-category-badge,
+.instructor-notifications-page .notification-priority-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    background: var(--in-gray-bg);
+    color: var(--in-gray-text);
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.notification-category-badge.confirmation,
+.notification-category-badge.reminder {
+    background: var(--in-icon-bg);
+    color: var(--in-primary);
+}
+
+.notification-category-badge.cancellation {
+    background: var(--in-red-bg);
+    color: var(--in-red-text);
+}
+
+.notification-category-badge.rescheduling {
+    background: var(--in-purple-bg);
+    color: var(--in-purple-text);
+}
+
+.notification-category-badge.vacancy,
+.notification-priority-badge.urgent {
+    background: var(--in-orange-bg);
+    color: var(--in-orange-text);
+}
+
+.notification-category-badge.recovery {
+    background: var(--in-green-bg);
+    color: var(--in-green-text);
+}
+
+/* UNREAD INDICATOR */
+
+.instructor-notifications-page .notification-unread-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    background: var(--in-primary);
+    border-radius: 50%;
+}
+
+/* =========================================
+   NOTIFICATION ACTIONS
+========================================= */
+
+.instructor-notifications-page .notification-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.instructor-notifications-page .notification-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--in-surface);
+    color: var(--in-primary);
+
+    border: 1px solid var(--in-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.instructor-notifications-page .notification-action-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.instructor-notifications-page .notification-action-btn:hover {
+    background: var(--in-light-blue);
+    border-color: var(--in-primary);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.instructor-notifications-page .notification-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 280px;
+    padding: 35px;
+
+    text-align: center;
+}
+
+.instructor-notifications-page .notification-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    background: var(--in-light-blue);
+    color: var(--in-primary);
+
+    border-radius: 20px;
+}
+
+.instructor-notifications-page .notification-empty-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 1.5;
+}
+
+.instructor-notifications-page .notification-empty-state h3 {
+    color: var(--in-heading);
+    font-size: 17px;
+}
+
+.instructor-notifications-page .notification-empty-state p {
+    max-width: 320px;
+
+    color: var(--in-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.instructor-notification-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--in-border);
+}
+
+#notificationRecordCount,
+#notificationPageNumber {
+    color: var(--in-muted);
+    font-size: 12px;
+}
+
+.instructor-notifications-page .instructor-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.instructor-notifications-page .instructor-pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 33px;
+    height: 33px;
+
+    background: var(--in-surface);
+    color: var(--in-primary);
+
+    border: 1px solid var(--in-border);
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.instructor-notifications-page .instructor-pagination-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.instructor-notifications-page
+.instructor-pagination-btn:hover:not(:disabled) {
+    background: var(--in-light-blue);
+}
+
+/* =========================================
+   NOTIFICATION PREFERENCES CARD
+========================================= */
+
+.instructor-notification-preferences {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    margin-top: 24px;
+    padding: 22px;
+
+    background: var(--in-surface);
+    border: 1px solid var(--in-border);
+    border-radius: 14px;
+}
+
+.notification-preferences-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    background: var(--in-icon-bg);
+    color: var(--in-primary);
+
+    border-radius: 12px;
+}
+
+.notification-preferences-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.notification-preferences-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-preferences-content h3 {
+    margin-bottom: 7px;
+
+    color: var(--in-heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.notification-preferences-content p {
+    color: var(--in-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   NOTIFICATION DETAILS MODAL
+========================================= */
+
+.instructor-notification-modal {
+    width: min(700px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--in-surface);
+    color: var(--in-text);
+
+    border: 1px solid var(--in-border);
+    border-radius: 17px;
+
+    overflow-y: auto;
+}
+
+.instructor-notification-modal::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.instructor-notification-modal .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 22px 24px;
+
+    background: var(--in-surface);
+    border-bottom: 1px solid var(--in-border);
+}
+
+.instructor-notification-modal .modal-header h3 {
+    margin-bottom: 6px;
+
+    color: var(--in-heading);
+    font-size: 18px;
+}
+
+.instructor-notification-modal .modal-header p {
+    color: var(--in-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.instructor-notification-modal .modal-body {
+    padding: 24px;
+}
+
+/* NOTIFICATION SUMMARY */
+
+.instructor-notification-modal .notification-detail-summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    margin-bottom: 24px;
+    padding: 20px;
+
+    background: var(--in-light-blue);
+    border: 1px solid var(--in-border);
+    border-radius: 12px;
+}
+
+.instructor-notification-modal .notification-detail-summary.urgent {
+    background: var(--in-orange-bg);
+    border-color: var(--in-orange-border);
+}
+
+.instructor-notification-modal .notification-detail-summary h3 {
+    margin-bottom: 8px;
+
+    color: var(--in-heading);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.instructor-notification-modal .notification-detail-summary p {
+    color: var(--in-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* NOTIFICATION INFORMATION */
+
+.notification-detail-section-title {
+    margin-bottom: 15px;
+
+    color: var(--in-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.instructor-notification-modal .appointment-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.instructor-notification-modal .detail-item {
+    min-width: 0;
+    padding: 14px;
+
+    background: var(--in-background);
+    border: 1px solid var(--in-border);
+    border-radius: 9px;
+}
+
+.instructor-notification-modal .detail-item dt {
+    margin-bottom: 8px;
+
+    color: var(--in-muted);
+    font-size: 11px;
+}
+
+.instructor-notification-modal .detail-item dd {
+    margin: 0;
+
+    color: var(--in-heading);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ADDITIONAL INFORMATION */
+
+.notification-additional-information {
+    margin: 22px 0;
+    padding: 17px;
+
+    background: var(--in-background);
+    border: 1px solid var(--in-border);
+    border-radius: 10px;
+}
+
+.notification-additional-information h4 {
+    margin-bottom: 9px;
+
+    color: var(--in-heading);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notification-additional-information p {
+    color: var(--in-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* MODAL FOOTER */
+
+.instructor-notification-modal .modal-footer {
+    position: sticky;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 18px 24px;
+
+    background: var(--in-surface);
+    border-top: 1px solid var(--in-border);
+}
+
+.instructor-notification-modal .modal-done-btn {
+    min-height: 40px;
+    padding: 10px 24px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.instructor-notification-modal .modal-done-btn:hover {
+    background: #1d4ed8;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-theme="dark"] .instructor-notifications-page,
+html[data-theme="dark"] .instructor-notification-modal {
+    --in-surface: #1e293b;
+    --in-background: #0f172a;
+    --in-heading: #f8fafc;
+    --in-text: #e2e8f0;
+    --in-muted: #94a3b8;
+    --in-border: #334155;
+    --in-primary: #60a5fa;
+    --in-light-blue: #172d50;
+    --in-icon-bg: #243e63;
+
+    --in-orange-bg: #3a2518;
+    --in-orange-text: #fdba74;
+    --in-orange-border: #854d0e;
+
+    --in-red-bg: #3f1d2e;
+    --in-red-text: #fda4af;
+
+    --in-purple-bg: #29254f;
+    --in-purple-text: #c4b5fd;
+
+    --in-green-bg: #153b2d;
+    --in-green-text: #86efac;
+
+    --in-gray-bg: #334155;
+    --in-gray-text: #cbd5e1;
+
+    color-scheme: dark;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.instructor-notifications-page [hidden],
+.instructor-notification-modal [hidden],
+.instructor-layout .notification-badge[hidden] {
+    display: none !important;
+}
+
+.instructor-notifications-page button:disabled,
+.instructor-notification-modal button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.instructor-notifications-page button:focus-visible,
+.instructor-notifications-page a:focus-visible,
+.instructor-notification-modal button:focus-visible,
+.instructor-notification-modal a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1300px) {
+
+    .instructor-notification-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-notification-statistics {
+        gap: 15px;
+    }
+
+    .instructor-notification-stat {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .instructor-notification-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instructor-notification-card {
+        padding: 18px;
+    }
+
+    .instructor-notification-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .instructor-notifications-page .notification-tabs {
+        gap: 18px;
+    }
+
+    .instructor-notification-preferences {
+        flex-wrap: wrap;
+    }
+
+    .instructor-notification-preferences .instructor-outline-btn {
+        width: 100%;
+    }
+
+    .instructor-notifications-page .notification-item {
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .instructor-notifications-page .notification-actions {
+        margin-left: auto;
+    }
+
+    .instructor-notifications-page .notification-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .instructor-notification-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-notification-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-notification-header .instructor-outline-btn {
+        width: 100%;
+    }
+
+    .instructor-notification-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .instructor-notification-footer .instructor-pagination {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .instructor-notification-modal .appointment-details {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-notification-modal .modal-body {
+        padding: 17px;
+    }
+
+    .instructor-notification-modal .modal-header,
+    .instructor-notification-modal .modal-footer {
+        padding: 16px 17px;
+    }
+
+    .instructor-notification-modal .notification-detail-summary {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .instructor-notification-modal .modal-footer button {
+        flex: 1;
+    }
+
+    .notification-preferences-content {
+        flex-basis: calc(100% - 70px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instructor-notifications-page *,
+    .instructor-notification-modal * {
+        transition: none !important;
+    }
+}

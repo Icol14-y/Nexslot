@@ -1,0 +1,1099 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Instructor Dashboard | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="../../assets/js/shared/auth.js" defer></script>
+    <script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+    <script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout instructor-layout">
+
+    <!-- =====================================
+         INSTRUCTOR SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+
+                <h1>Success</h1>
+
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Instructor navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="my-schedule.html"
+               class="nav-item">
+
+                <i data-lucide="calendar-days"></i>
+                <span>My Schedule</span>
+
+            </a>
+
+            <a href="my-appointments.html"
+               class="nav-item">
+
+                <i data-lucide="calendar-check"></i>
+                <span>My Appointments</span>
+
+            </a>
+
+            <a href="my-students.html"
+               class="nav-item">
+
+                <i data-lucide="graduation-cap"></i>
+                <span>My Students</span>
+
+            </a>
+
+            <a href="appointment-history.html"
+               class="nav-item">
+
+                <i data-lucide="history"></i>
+                <span>Appointment History</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+           <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <div class="breadcrumb">
+
+                    <strong>Dashboard</strong>
+
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                </a>
+
+                <!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Instructor</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <main class="dashboard-content instructor-dashboard-page">
+
+            <!-- PROTOTYPE NOTICE -->
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    Instructor Portal preview using sample
+                    appointment records. Actual account access
+                    and appointment synchronization require
+                    backend integration.
+                </p>
+
+            </div>
+
+            <!-- =====================================
+                 STATISTIC CARDS
+            ====================================== -->
+
+            <section class="instructor-statistics-grid"
+                     aria-label="Instructor appointment statistics">
+
+                <!-- TOTAL ASSIGNED APPOINTMENTS -->
+
+                <article class="instructor-stat-card total-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+
+                            <i data-lucide="calendar-days"></i>
+
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Total Assigned Appointments</p>
+
+                    <h3 id="instructorTotalCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        All appointments assigned to you
+                    </span>
+
+                    <a href="my-appointments.html"
+                       class="instructor-stat-link">
+
+                        View Appointments
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+                <!-- CONFIRMED APPOINTMENTS -->
+
+                <article class="instructor-stat-card confirmed-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+
+                            <i data-lucide="calendar-check"></i>
+
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            Upcoming
+                        </span>
+
+                    </div>
+
+                    <p>Confirmed Appointments</p>
+
+                    <h3 id="instructorConfirmedCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Confirmed upcoming appointments
+                    </span>
+
+                    <a href="my-appointments.html?status=confirmed"
+                       class="instructor-stat-link">
+
+                        View Confirmed
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+                <!-- COMPLETED APPOINTMENTS -->
+
+                <article class="instructor-stat-card completed-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+
+                            <i data-lucide="circle-check"></i>
+
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Completed Appointments</p>
+
+                    <h3 id="instructorCompletedCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Successfully completed appointments
+                    </span>
+
+                    <a href="appointment-history.html?status=completed"
+                       class="instructor-stat-link">
+
+                        View Completed
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+                <!-- APPOINTMENT HISTORY -->
+
+                <article class="instructor-stat-card history-card">
+
+                    <div class="instructor-stat-header">
+
+                        <div class="instructor-stat-icon">
+
+                            <i data-lucide="history"></i>
+
+                        </div>
+
+                        <span class="instructor-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Appointment History</p>
+
+                    <h3 id="instructorHistoryCount">0</h3>
+
+                    <span class="instructor-stat-description">
+                        Completed, canceled, and rescheduled records
+                    </span>
+
+                    <a href="appointment-history.html"
+                       class="instructor-stat-link">
+
+                        View History
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+            </section>
+
+            <!-- =====================================
+                 APPOINTMENT HISTORY
+            ====================================== -->
+
+            <section class="dashboard-card instructor-history-card">
+
+                <div class="instructor-history-header">
+
+                    <div class="instructor-history-heading">
+
+                        <div class="instructor-section-icon">
+
+                            <i data-lucide="history"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Appointment History</h3>
+
+                            <p>
+                                Review your completed, canceled,
+                                and rescheduled appointments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="appointment-history.html"
+                       class="instructor-outline-btn">
+
+                        View Full History
+
+                        <i data-lucide="arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+                <!-- =====================================
+                     SEARCH AND FILTERS
+                ====================================== -->
+
+                <div class="instructor-history-filters">
+
+                    <div class="instructor-search-wrapper">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="instructorHistorySearch"
+                               placeholder="Search student or reference..."
+                               aria-label="Search appointment history"
+                               disabled>
+
+                    </div>
+
+                    <div class="instructor-filter-group">
+
+                        <label for="instructorHistoryStatus">
+                            Status
+                        </label>
+
+                        <select id="instructorHistoryStatus"
+                                disabled>
+
+                            <option value="all">
+                                All Statuses
+                            </option>
+
+                            <option value="completed">
+                                Completed
+                            </option>
+
+                            <option value="canceled">
+                                Canceled
+                            </option>
+
+                            <option value="rescheduled">
+                                Rescheduled
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="instructor-filter-group">
+
+                        <label for="instructorHistoryDate">
+                            Date Range
+                        </label>
+
+                        <select id="instructorHistoryDate"
+                                disabled>
+
+                            <option value="all">
+                                All Time
+                            </option>
+
+                            <option value="today">
+                                Today
+                            </option>
+
+                            <option value="week">
+                                Last 7 Days
+                            </option>
+
+                            <option value="month">
+                                This Month
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="button"
+                            class="instructor-outline-btn"
+                            id="resetInstructorHistory"
+                            disabled>
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+                <!-- =====================================
+                     APPOINTMENT HISTORY TABLE
+                ====================================== -->
+
+                <div class="instructor-table-wrapper">
+
+                    <table class="appointments-table instructor-history-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Reference</th>
+                                <th scope="col">Student Name</th>
+                                <th scope="col">Course</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Time</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="instructorHistoryBody">
+
+                            <!-- SAMPLE COMPLETED RECORD -->
+
+                            <tr class="completed-row">
+
+                                <td>APT-018</td>
+
+                                <td>
+
+                                    <div class="student-cell">
+
+                                        <div class="student-avatar">
+                                            JD
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Juan Dela Cruz
+                                            </strong>
+
+                                            <small>
+                                                Registered Student
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>PDC - Manual</td>
+
+                                <td>Sample Date</td>
+
+                                <td>8:00 AM - 10:00 AM</td>
+
+                                <td>
+
+                                    <span class="status-badge completed">
+                                        Completed
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button type="button"
+                                            class="table-action"
+                                            aria-label="View appointment APT-018"
+                                            disabled>
+
+                                        <i data-lucide="eye"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- SAMPLE CANCELED RECORD -->
+
+                            <tr class="canceled-row">
+
+                                <td>APT-019</td>
+
+                                <td>
+
+                                    <div class="student-cell">
+
+                                        <div class="student-avatar">
+                                            MS
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Maria Santos
+                                            </strong>
+
+                                            <small>
+                                                Guest Student
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>PDC - Manual</td>
+
+                                <td>Sample Date</td>
+
+                                <td>10:00 AM - 12:00 PM</td>
+
+                                <td>
+
+                                    <span class="status-badge canceled">
+                                        Canceled
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button type="button"
+                                            class="table-action"
+                                            aria-label="View appointment APT-019"
+                                            disabled>
+
+                                        <i data-lucide="eye"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- SAMPLE RESCHEDULED RECORD -->
+
+                            <tr class="rescheduled-row">
+
+                                <td>APT-020</td>
+
+                                <td>
+
+                                    <div class="student-cell">
+
+                                        <div class="student-avatar">
+                                            AR
+                                        </div>
+
+                                        <div>
+
+                                            <strong>
+                                                Alex Reyes
+                                            </strong>
+
+                                            <small>
+                                                Registered Student
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>PDC - Motorcycle</td>
+
+                                <td>Sample Date</td>
+
+                                <td>1:00 PM - 3:00 PM</td>
+
+                                <td>
+
+                                    <span class="status-badge rescheduled">
+                                        Rescheduled
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <button type="button"
+                                            class="table-action"
+                                            aria-label="View appointment APT-020"
+                                            disabled>
+
+                                        <i data-lucide="eye"></i>
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- =====================================
+                     EMPTY STATE
+                ====================================== -->
+
+                <div class="empty-state instructor-history-empty"
+                     id="instructorHistoryEmpty"
+                     hidden>
+
+                    <i data-lucide="calendar-search"></i>
+
+                    <h3>No appointment records found</h3>
+
+                    <p>
+                        Try changing your search or filters.
+                    </p>
+
+                </div>
+
+                <!-- =====================================
+                     TABLE FOOTER
+                ====================================== -->
+
+                <div class="instructor-table-footer">
+
+                    <p id="instructorHistoryRecordCount"
+                       role="status">
+
+                        Showing sample appointment records
+
+                    </p>
+
+                    <div class="instructor-pagination">
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="instructorHistoryPrevious"
+                                aria-label="Previous page"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <span id="instructorHistoryPage">
+                            Page 1 of 1
+                        </span>
+
+                        <button type="button"
+                                class="instructor-pagination-btn"
+                                id="instructorHistoryNext"
+                                aria-label="Next page"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 APPOINTMENT POLICY NOTICE
+            ====================================== -->
+
+            <section class="instructor-policy-notice">
+
+                <div class="instructor-policy-icon">
+
+                    <i data-lucide="shield-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>Appointment Management Policy</h4>
+
+                    <p>
+                        Instructors can view their assigned
+                        appointment records. Cancellation requests
+                        must be initiated by registered students
+                        or verified guest students. Confirmed
+                        appointment changes will be reflected
+                        in the instructor's schedule.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 FOOTER
+            ====================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+                </p>
+
+                <span>Instructor Portal</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     APPOINTMENT DETAILS MODAL
+========================================== -->
+
+<dialog class="appointment-modal instructor-details-modal"
+        id="instructorDetailsModal"
+        aria-labelledby="instructorDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="instructorDetailsTitle">
+                Appointment Details
+            </h3>
+
+            <p>
+                View information about this appointment.
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeInstructorDetails"
+                aria-label="Close appointment details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <dl class="appointment-details">
+
+            <div class="detail-item">
+
+                <dt>Appointment Reference</dt>
+
+                <dd id="instructorDetailReference">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Student Name</dt>
+
+                <dd id="instructorDetailStudent">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Student Type</dt>
+
+                <dd id="instructorDetailStudentType">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Course</dt>
+
+                <dd id="instructorDetailCourse">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Assigned Instructor</dt>
+
+                <dd id="instructorDetailInstructor">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Original Appointment Date</dt>
+
+                <dd id="instructorDetailDate">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Original Appointment Time</dt>
+
+                <dd id="instructorDetailTime">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Appointment Status</dt>
+
+                <dd id="instructorDetailStatus">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Status Updated On</dt>
+
+                <dd id="instructorDetailUpdated">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Updated Schedule</dt>
+
+                <dd id="instructorDetailNewSchedule">
+                    Not applicable
+                </dd>
+
+            </div>
+
+        </dl>
+
+        <div class="instructor-detail-notes">
+
+            <h4>Appointment Remarks</h4>
+
+            <p id="instructorDetailRemarks">
+                No additional remarks.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="modal-done-btn"
+                id="instructorDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

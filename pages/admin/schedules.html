@@ -1,0 +1,1476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Schedules | NexSlot</title>
+
+    <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/schedules.css">
+    <link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+<script src="../../assets/js/admin/admin.js" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/admin/schedules.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="dashboard.html" class="sidebar-brand">
+
+                <img src="../../assets/images/logo.png"
+                     alt="Success Driving School Logo">
+
+                <div class="brand-text">
+
+                    <h1>Success</h1>
+
+                </div>
+
+            </a>
+
+            <nav class="sidebar-nav"
+                 aria-label="Admin navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="dashboard.html"
+                   class="nav-item">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="appointments.html"
+                   class="nav-item">
+
+                    <i data-lucide="calendar-check"></i>
+
+                    <span>Appointments</span>
+
+                </a>
+
+                <a href="schedules.html"
+                   class="nav-item active"
+                   aria-current="page">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Schedules</span>
+
+                </a>
+
+                <a href="students.html"
+                   class="nav-item">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>Students</span>
+
+                </a>
+
+                <a href="instructors.html"
+                   class="nav-item">
+
+                    <i data-lucide="users"></i>
+
+                    <span>Instructors</span>
+
+                </a>
+
+                <a href="standby-recovery.html"
+                   class="nav-item">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    <span>Standby Recovery</span>
+
+                </a>
+
+                <a href="reports.html"
+                   class="nav-item">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+               <a href="../login.html"
+                    class="nav-item logout-link"
+                    data-logout>
+
+                        <i data-lucide="log-out"></i>
+
+                        <span>Log Out</span>
+
+                </a>
+
+                <p>&copy; 2026 NexSlot</p>
+
+            </div>
+
+        </aside>
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="Toggle sidebar"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+<div class="breadcrumb">
+
+    <strong>Schedules</strong>
+
+</div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <a href="messages.html"
+                       class="topbar-icon"
+                       aria-label="Messages"
+                       title="Messages">
+
+                        <i data-lucide="mail"></i>
+
+                    </a>
+
+                    <a href="notifications.html"
+                       class="topbar-icon"
+                       aria-label="Notifications"
+                       title="Notifications">
+
+                        <i data-lucide="bell"></i>
+
+                    </a>
+
+                   <!-- =====================================
+     PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Admin</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                disabled
+                title="Help and Feedback page not yet connected">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </button>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+                </div>
+
+            </header>
+
+            <!-- =====================================
+                 SCHEDULE MANAGEMENT
+            ====================================== -->
+
+            <main class="dashboard-content schedules-page">
+
+<!-- PROTOTYPE NOTICE -->
+
+<div class="prototype-notice">
+    <i data-lucide="info"></i>
+    <p>Schedule preview using sample data.</p>
+</div>
+
+<!-- SCHEDULE OVERVIEW -->
+
+<section class="schedule-summary">
+
+    <div class="schedule-summary-heading">
+
+        <h3>Schedule Overview</h3>
+
+        <span id="dailyOverviewDate">
+            Selected date
+        </span>
+
+    </div>
+
+    <div class="schedule-summary-grid">
+
+        <!-- AVAILABLE SLOTS -->
+
+        <article class="schedule-summary-card available">
+
+            <p>Available Slots</p>
+
+            <strong id="availableSlotCount">0</strong>
+
+            <span>Open for booking</span>
+
+        </article>
+
+
+        <!-- OCCUPIED SLOTS -->
+
+        <article class="schedule-summary-card occupied">
+
+            <p>Occupied Slots</p>
+
+            <strong id="confirmedScheduleCount">0</strong>
+
+            <span>Confirmed bookings</span>
+
+        </article>
+
+
+        <!-- URGENT VACANCIES -->
+
+        <article class="schedule-summary-card urgent">
+
+            <p>Urgent Vacancies</p>
+
+            <strong id="urgentScheduleCount">0</strong>
+
+            <span>Awaiting recovery</span>
+
+        </article>
+
+
+<article class="schedule-summary-card blocked">
+
+    <p>Unavailable Instructors</p>
+
+    <strong id="blockedSlotCount">0</strong>
+
+    <span>Unavailable for the day</span>
+
+</article>
+
+    </div>
+
+    <div class="schedule-summary-footer">
+
+        Completed schedules:
+        <strong id="completedScheduleCount">0</strong>
+
+    </div>
+
+</section>
+
+
+
+                <!-- =====================================
+                     CALENDAR AND DAILY OVERVIEW
+                ====================================== -->
+
+                <section class="schedule-overview-grid">
+
+                    <!-- SCHEDULE CALENDAR -->
+
+                    <article class="dashboard-card schedule-calendar-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h3>Training Calendar</h3>
+
+                            </div>
+<!-- CALENDAR VIEW CONTROLS -->
+
+<div class="schedule-calendar-controls">
+
+    <div class="schedule-view-switch"
+         role="group"
+         aria-label="Calendar view">
+
+        <button type="button"
+                class="schedule-view-btn"
+                data-view="day"
+                aria-pressed="false"
+                disabled>
+
+            Day
+
+        </button>
+
+        <button type="button"
+                class="schedule-view-btn"
+                data-view="week"
+                aria-pressed="false"
+                disabled>
+
+            Week
+
+        </button>
+
+        <button type="button"
+                class="schedule-view-btn active"
+                data-view="month"
+                aria-pressed="true"
+                disabled>
+
+            Month
+
+        </button>
+
+    </div>
+
+    <button type="button"
+            class="schedule-today-btn"
+            id="scheduleTodayBtn"
+            disabled>
+
+        Today
+
+    </button>
+
+    <button type="button"
+        class="schedule-filter-btn"
+        id="openScheduleFilters">
+
+    <i data-lucide="sliders-horizontal"></i>
+
+    Search & Filter
+
+</button>
+
+</div>
+
+                        </div>
+
+                        <!-- MONTH NAVIGATION -->
+
+                        <div class="schedule-calendar-navigation">
+
+                            <button type="button"
+                                    class="schedule-calendar-arrow"
+                                    id="schedulePrevMonth"
+                                    aria-label="Previous month"
+                                    disabled>
+
+                                <i data-lucide="chevron-left"></i>
+
+                            </button>
+
+                            <h4 id="scheduleMonthYear"
+                                aria-live="polite">
+
+                                Month and Year
+
+                            </h4>
+
+                            <button type="button"
+                                    class="schedule-calendar-arrow"
+                                    id="scheduleNextMonth"
+                                    aria-label="Next month"
+                                    disabled>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                        <!-- WEEKDAYS -->
+
+                        <div class="schedule-weekdays">
+
+                            <span>Sun</span>
+
+                            <span>Mon</span>
+
+                            <span>Tue</span>
+
+                            <span>Wed</span>
+
+                            <span>Thu</span>
+
+                            <span>Fri</span>
+
+                            <span>Sat</span>
+
+                        </div>
+
+                        <!-- DYNAMIC CALENDAR DATES -->
+
+                        <div class="schedule-calendar-days"
+                             id="scheduleCalendarDays">
+
+                            <!-- Generated using schedules.js -->
+
+                        </div>
+
+<!-- CALENDAR LEGEND -->
+
+<div class="schedule-calendar-legend">
+
+    <div class="schedule-legend-item">
+
+        <span class="schedule-dot available"></span>
+
+        Available
+
+    </div>
+
+    <div class="schedule-legend-item">
+
+        <span class="schedule-dot confirmed"></span>
+
+        Occupied
+
+    </div>
+
+    <div class="schedule-legend-item">
+
+        <span class="schedule-dot urgent"></span>
+
+        Urgent Vacancy
+
+    </div>
+
+    <div class="schedule-legend-item">
+
+        <span class="schedule-dot completed"></span>
+
+        Completed
+
+    </div>
+
+    <div class="schedule-legend-item">
+
+        <span class="schedule-dot unavailable"></span>
+
+        Blocked
+
+    </div>
+
+</div>
+
+                    </article>
+
+                </section>
+
+<!-- =====================================
+     INSTRUCTOR AVAILABILITY
+===================================== -->
+
+<section class="dashboard-card instructor-schedules-card">
+
+    <!-- HEADER -->
+
+    <div class="card-heading">
+
+        <div>
+
+            <h3>Instructor Availability</h3>
+
+            <p id="selectedScheduleDate">
+                Selected date
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DEFAULT WORKING HOURS -->
+
+    <div class="instructor-working-hours">
+
+        <span>Default Working Hours</span>
+
+        <strong>
+            Monday – Friday
+        </strong>
+
+        <span class="working-hours-divider"></span>
+
+        <strong>
+            8:00 AM – 5:00 PM
+        </strong>
+
+    </div>
+
+
+    <!-- INSTRUCTOR AVAILABILITY TABLE -->
+
+    <div class="table-wrapper">
+
+        <table class="appointments-table
+                      instructor-schedule-table">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">
+                        Instructor
+                    </th>
+
+                    <th scope="col">
+                        Time Slot
+                    </th>
+
+                    <th scope="col">
+                        Course
+                    </th>
+
+                    <th scope="col">
+                        Status
+                    </th>
+
+                    <th scope="col">
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="scheduleTableBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+
+    <div class="schedule-empty-state"
+         id="scheduleEmptyState"
+         hidden>
+
+        <p>
+            No matching schedules found.
+        </p>
+
+    </div>
+
+
+    <!-- TABLE FOOTER -->
+
+    <div class="instructor-table-footer">
+
+        <button type="button"
+                class="manage-adjustments-btn"
+                id="manageAdjustmentsBtn">
+
+            Manage Adjustments
+
+        </button>
+
+    </div>
+
+</section>
+
+                <!-- =====================================
+                     AVAILABILITY ADJUSTMENTS
+                ====================================== -->
+
+                <dialog class="appointment-modal adjustments-card"
+        id="manageAdjustmentsModal"
+        aria-labelledby="manageAdjustmentsTitle">
+
+
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h3 id="manageAdjustmentsTitle">
+    Availability Adjustments
+</h3>
+
+                            <p>
+
+                                Review unavailable dates
+                                and schedule overrides.
+
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+        class="schedule-filter-close"
+        id="closeAdjustmentsModal"
+        aria-label="Close availability adjustments">
+
+    <i data-lucide="x"></i>
+
+</button>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="appointments-table
+                                      adjustments-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Instructor
+                                    </th>
+
+                                    <th scope="col">
+                                        Date
+                                    </th>
+
+                                    <th scope="col">
+                                        Adjustment Type
+                                    </th>
+
+                                    <th scope="col">
+                                        Working Hours
+                                    </th>
+
+                                    <th scope="col">
+                                        Reason
+                                    </th>
+
+                                    <th scope="col">
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="adjustmentsTableBody">
+
+                                <!-- Generated using schedules.js -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty-state"
+                         id="adjustmentsEmptyState">
+
+                        <i data-lucide="calendar-cog"></i>
+
+                        <h3>No Availability Adjustments</h3>
+
+                        <p>
+
+                            Instructor availability adjustments
+                            will appear here.
+
+                        </p>
+
+                    </div>
+
+                </dialog>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+     SEARCH AND FILTER MODAL
+====================================== -->
+
+<dialog class="appointment-modal"
+        id="scheduleFilterModal"
+        aria-labelledby="scheduleFilterTitle">
+
+    <form id="scheduleFilterForm">
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <h3 id="scheduleFilterTitle">
+                Search & Filter
+            </h3>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeScheduleFilters"
+                    aria-label="Close filters">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- MODAL BODY -->
+
+        <div class="modal-body">
+
+            <!-- SEARCH -->
+
+            <div class="schedule-form-group">
+
+                <label for="scheduleSearch">
+                    Search Schedules
+                </label>
+
+                <input type="search"
+                       id="scheduleSearch"
+                       placeholder="Search reference, student, instructor...">
+
+            </div>
+
+
+            <!-- FILTER GRID -->
+
+            <div class="schedule-modal-filter-grid">
+
+                <!-- INSTRUCTOR -->
+
+                <div class="schedule-form-group">
+
+                    <label for="scheduleInstructorFilter">
+                        Instructor
+                    </label>
+
+                    <select id="scheduleInstructorFilter">
+
+                        <option value="all">
+                            All Instructors
+                        </option>
+
+                        <option value="Instructor A">
+                            Instructor A
+                        </option>
+
+                        <option value="Instructor B">
+                            Instructor B
+                        </option>
+
+                        <option value="Instructor C">
+                            Instructor C
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="schedule-form-group">
+
+                    <label for="scheduleStatusFilter">
+                        Status
+                    </label>
+
+                    <select id="scheduleStatusFilter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="available">
+                            Available
+                        </option>
+
+                        <option value="confirmed">
+                            Occupied
+                        </option>
+
+                        <option value="urgent">
+                            Urgent Vacancy
+                        </option>
+
+                        <option value="completed">
+                            Completed
+                        </option>
+
+                        <option value="unavailable">
+                            Blocked
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- COURSE -->
+
+                <div class="schedule-form-group">
+
+                    <label for="scheduleCourseFilter">
+                        Course
+                    </label>
+
+                    <select id="scheduleCourseFilter">
+
+                        <option value="all">
+                            All Courses
+                        </option>
+
+                        <option value="PDC - Manual">
+                            PDC - Manual
+                        </option>
+
+                        <option value="PDC - Automatic">
+                            PDC - Automatic
+                        </option>
+
+                        <option value="PDC - Motorcycle">
+                            PDC - Motorcycle
+                        </option>
+
+                        <option value="Not Assigned">
+                            Not Assigned
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="schedule-form-group">
+
+                    <label for="scheduleDateFilter">
+                        Go to Date
+                    </label>
+
+                    <input type="date"
+                           id="scheduleDateFilter">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MODAL FOOTER -->
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="schedule-secondary-btn"
+                    id="resetScheduleFilters">
+
+                Reset Filters
+
+            </button>
+
+            <button type="submit"
+                    class="modal-done-btn">
+
+                Apply Filters
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+    <!-- =====================================
+         ADJUST AVAILABILITY MODAL
+    ====================================== -->
+
+    <dialog class="appointment-modal availability-modal"
+            id="availabilityModal"
+            aria-labelledby="availabilityModalTitle">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h3 id="availabilityModalTitle">
+
+                    Adjust Availability
+
+                </h3>
+
+                <p>
+
+                    Set an instructor's availability
+                    for a specific date.
+
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeAvailabilityModal"
+                    aria-label="Close availability form">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="availabilityForm">
+
+            <div class="modal-body">
+
+                <!-- INSTRUCTOR -->
+
+                <div class="schedule-form-group">
+
+                    <label for="adjustInstructor">
+
+                        Select Instructor
+
+                    </label>
+
+                    <select id="adjustInstructor"
+                            name="instructor"
+                            required>
+
+                        <option value="">
+
+                            Select an instructor
+
+                        </option>
+
+                        <option value="Instructor A">
+
+                            Instructor A
+
+                        </option>
+
+                        <option value="Instructor B">
+
+                            Instructor B
+
+                        </option>
+
+                        <option value="Instructor C">
+
+                            Instructor C
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- ADJUSTMENT DATE -->
+
+                <div class="schedule-form-group">
+
+                    <label for="adjustDate">
+
+                        Adjustment Date
+
+                    </label>
+
+                    <input type="date"
+                           id="adjustDate"
+                           name="date"
+                           required>
+
+                </div>
+
+                <!-- ADJUSTMENT TYPE -->
+
+                <div class="schedule-form-group">
+
+                    <label for="adjustmentType">
+
+                        Adjustment Type
+
+                    </label>
+
+                    <select id="adjustmentType"
+                            name="adjustmentType"
+                            required>
+
+                        <option value="">
+
+                            Select adjustment type
+
+                        </option>
+
+                        <option value="custom-hours">
+
+                            Custom Working Hours
+
+                        </option>
+
+                        <option value="unavailable">
+
+                            Unavailable for the Entire Day
+
+                        </option>
+
+                        <option value="additional-day">
+
+                            Additional Working Day
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- CUSTOM WORKING HOURS -->
+
+                <div class="working-hours-grid"
+                     id="workingHoursFields"
+                     hidden>
+
+                    <div class="schedule-form-group">
+
+                        <label for="adjustStartTime">
+
+                            Start Time
+
+                        </label>
+
+                        <input type="time"
+                               id="adjustStartTime"
+                               name="startTime"
+                               value="08:00"
+                               disabled>
+
+                    </div>
+
+                    <div class="schedule-form-group">
+
+                        <label for="adjustEndTime">
+
+                            End Time
+
+                        </label>
+
+                        <input type="time"
+                               id="adjustEndTime"
+                               name="endTime"
+                               value="17:00"
+                               disabled>
+
+                    </div>
+
+                </div>
+
+                <!-- REASON -->
+
+                <div class="schedule-form-group">
+
+                    <label for="adjustReason">
+
+                        Reason for Adjustment
+
+                    </label>
+
+                    <textarea id="adjustReason"
+                              name="reason"
+                              rows="4"
+                              maxlength="300"
+                              placeholder="Enter the reason for this adjustment..."
+                              required></textarea>
+
+                </div>
+
+                <!-- IMPORTANT NOTICE -->
+
+                <div class="availability-warning">
+
+                    <i data-lucide="info"></i>
+
+                    <div>
+
+                        <strong>Important Reminder</strong>
+
+                        <p>
+
+                            Availability adjustments must not
+                            cancel or overwrite existing
+                            confirmed appointments.
+
+                            Conflicting schedules must be
+                            reviewed before changes are applied.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="schedule-form-message"
+                     id="availabilityFormMessage"
+                     role="status"
+                     hidden>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="schedule-secondary-btn"
+                        id="closeAvailabilityForm">
+
+                    Close
+
+                </button>
+
+                <button type="submit"
+                        class="modal-done-btn"
+                        id="saveAvailabilityBtn"
+                        disabled>
+
+                    Save Adjustment
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+<!-- =====================================
+     SCHEDULE DETAILS MODAL
+===================================== -->
+
+<dialog class="appointment-modal"
+        id="scheduleDetailsModal"
+        aria-labelledby="scheduleDetailsTitle">
+
+    <!-- MODAL HEADER -->
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="scheduleDetailsTitle">
+                Schedule Details
+            </h3>
+
+            <p>Training slot information</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeScheduleDetails"
+                aria-label="Close schedule details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- MODAL BODY -->
+
+    <div class="modal-body">
+
+        <!-- REFERENCE AND STATUS -->
+
+        <div class="schedule-detail-summary"
+             id="scheduleDetailSummary">
+
+            <div class="schedule-detail-reference">
+
+                <span>Schedule Reference</span>
+
+                <strong id="scheduleDetailReference">
+                    —
+                </strong>
+
+            </div>
+
+            <span class="schedule-detail-status"
+                  id="scheduleDetailStatus">
+
+                —
+
+            </span>
+
+        </div>
+
+
+        <!-- SCHEDULE INFORMATION -->
+
+        <dl class="schedule-detail-grid">
+
+            <div class="schedule-detail-field">
+
+                <dt>Instructor</dt>
+
+                <dd id="scheduleDetailInstructor">
+                    —
+                </dd>
+
+            </div>
+
+            <div class="schedule-detail-field">
+
+                <dt>Training Course</dt>
+
+                <dd id="scheduleDetailCourse">
+                    —
+                </dd>
+
+            </div>
+
+            <div class="schedule-detail-field">
+
+                <dt>Scheduled Date</dt>
+
+                <dd id="scheduleDetailDate">
+                    —
+                </dd>
+
+            </div>
+
+            <div class="schedule-detail-field">
+
+                <dt>Time Slot</dt>
+
+                <dd id="scheduleDetailTime">
+                    —
+                </dd>
+
+            </div>
+
+            <div class="schedule-detail-field">
+
+                <dt>Student</dt>
+
+                <dd id="scheduleDetailStudent">
+                    —
+                </dd>
+
+            </div>
+
+            <div class="schedule-detail-field">
+
+                <dt>Appointment Reference</dt>
+
+                <dd id="scheduleDetailAppointment">
+                    —
+                </dd>
+
+            </div>
+
+        </dl>
+
+    </div>
+
+
+    <!-- MODAL FOOTER -->
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="modal-done-btn"
+                id="scheduleDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>

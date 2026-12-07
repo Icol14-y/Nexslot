@@ -1,0 +1,1472 @@
+
+/* =========================================
+   NEXSLOT - STANDBY RECOVERY
+   WHITE AND BLUE THEME
+========================================= */
+
+.recovery-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   AUTOMATED RECOVERY INFORMATION
+========================================= */
+
+.recovery-information-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 26px;
+    margin-bottom: 24px;
+
+    background: linear-gradient(
+        110deg,
+        #ffffff 20%,
+        #eff6ff 100%
+    );
+
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+}
+
+.recovery-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+
+    background: #dbeafe;
+    color: #2563eb;
+    border-radius: 16px;
+}
+
+.recovery-information-icon svg {
+    width: 35px;
+    height: 35px;
+    stroke-width: 1.8;
+}
+
+.recovery-information-content {
+    flex: 1;
+    min-width: 200px;
+}
+
+.recovery-section-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.recovery-information-content h3 {
+    margin-bottom: 9px;
+
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.recovery-information-content > p {
+    max-width: 650px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.recovery-system-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 14px;
+    padding: 7px 12px;
+
+    background: #dbeafe;
+    color: #1d4ed8;
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.recovery-status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+/* RECOVERY SETTINGS BUTTON */
+
+.recovery-settings-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 12px 16px;
+
+    background: #ffffff;
+    color: var(--primary);
+
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.recovery-settings-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.recovery-settings-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+/* =========================================
+   STATISTIC CARDS
+========================================= */
+
+.recovery-statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-bottom: 24px;
+}
+
+.recovery-stat-card {
+    min-width: 0;
+    padding: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff 40%,
+        #eff6ff 100%
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: 0 3px 12px rgba(16, 33, 61, 0.03);
+
+    transition: 0.2s ease;
+}
+
+.recovery-stat-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 5px 16px rgba(37, 99, 235, 0.07);
+}
+
+.recovery-stat-card.urgent {
+    background: linear-gradient(
+        135deg,
+        #ffffff 35%,
+        #fff7ed 100%
+    );
+
+    border-color: #fed7aa;
+}
+
+.recovery-stat-card.pending {
+    background: linear-gradient(
+        135deg,
+        #ffffff 40%,
+        #fffbeb 100%
+    );
+
+    border-color: #fde68a;
+}
+
+.recovery-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+.recovery-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 11px;
+}
+
+.recovery-stat-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.8;
+}
+
+.recovery-stat-card.urgent .recovery-stat-icon {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.recovery-stat-card.pending .recovery-stat-icon {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.recovery-stat-period {
+    padding: 5px 8px;
+
+    background: #ffffff;
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.recovery-stat-card > p {
+    margin-bottom: 10px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.recovery-stat-card > h3 {
+    margin-bottom: 10px;
+
+    color: #1d4ed8;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.recovery-stat-card.urgent > h3 {
+    color: #c2410c;
+}
+
+.recovery-stat-card.pending > h3 {
+    color: #92400e;
+}
+
+.recovery-stat-description {
+    display: block;
+
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RECOVERY PROCESS
+========================================= */
+
+.recovery-process-card {
+    margin-bottom: 24px;
+}
+
+.recovery-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+
+    margin-top: 22px;
+}
+
+.recovery-process-step {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 22px 15px;
+
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+/* CONNECTING ARROWS */
+
+.recovery-process-step:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    right: -17px;
+
+    width: 8px;
+    height: 8px;
+
+    border-top: 2px solid #94a3b8;
+    border-right: 2px solid #94a3b8;
+
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.recovery-process-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    background: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 12px;
+}
+
+.recovery-process-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.8;
+}
+
+.recovery-process-icon.urgent {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.recovery-process-icon.recovered {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.recovery-process-step h4 {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.recovery-process-step p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+.recovery-filter-card {
+    margin-bottom: 24px;
+}
+
+.recovery-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 38px;
+    padding: 10px 14px;
+
+    background: #ffffff;
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.recovery-reset-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.recovery-reset-btn:not(:disabled):hover {
+    background: #eff6ff;
+    border-color: var(--primary);
+}
+
+/* SEARCH INPUT */
+
+.recovery-search-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin-bottom: 20px;
+}
+
+.recovery-search-group > label,
+.recovery-form-group > label {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.recovery-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 46px;
+    padding: 0 14px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    transition: 0.2s ease;
+}
+
+.recovery-search-wrapper > svg {
+    width: 18px;
+    height: 18px;
+
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.recovery-search-wrapper input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 10px 0;
+
+    background: transparent;
+    color: var(--text);
+
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.recovery-search-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+.recovery-search-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+/* FILTER GRID */
+
+.recovery-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.recovery-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.recovery-form-group select,
+.recovery-form-group input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 11px 13px;
+
+    background-color: #ffffff;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition: 0.2s ease;
+}
+
+.recovery-form-group select {
+    appearance: none;
+    padding-right: 35px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+
+    cursor: pointer;
+}
+
+.recovery-form-group select:focus,
+.recovery-form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+/* =========================================
+   RECOVERY TABLE CARDS
+========================================= */
+
+.urgent-vacancies-card,
+.standby-offers-card,
+.recovery-history-card {
+    min-width: 0;
+    margin-bottom: 24px;
+}
+
+.recovery-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    background: #ffedd5;
+    color: #c2410c;
+
+    border: 1px solid #fed7aa;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.recovery-section-badge svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* =========================================
+   TABLE DESIGN
+========================================= */
+
+.recovery-table,
+.standby-offers-table,
+.recovery-history-table,
+.eligible-students-table {
+    width: 100%;
+    min-width: 900px;
+
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.recovery-page .appointments-table th,
+#vacancyDetailsModal .appointments-table th {
+    padding: 15px 13px;
+
+    background: #f8fafc;
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.recovery-page .appointments-table td,
+#vacancyDetailsModal .appointments-table td {
+    padding: 17px 13px;
+
+    color: var(--text);
+    font-size: 12px;
+
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.recovery-page .appointments-table td:first-child {
+    font-weight: 700;
+    border-radius: 9px 0 0 9px;
+}
+
+.recovery-page .appointments-table td:last-child {
+    border-radius: 0 9px 9px 0;
+}
+
+/* =========================================
+   FULL ROW STATUS COLORS
+========================================= */
+
+/* ACTIVE URGENT VACANCIES */
+
+.recovery-table .urgent-row,
+.recovery-table .urgent-row td,
+.recovery-table .matching-row,
+.recovery-table .matching-row td,
+.recovery-table .pending-row,
+.recovery-table .pending-row td {
+    background: #ffedd5;
+}
+
+/* PENDING OFFERS */
+
+.standby-offers-table .pending-row,
+.standby-offers-table .pending-row td {
+    background: #fffbeb;
+}
+
+/* SUCCESSFULLY RECOVERED */
+
+.recovery-page .recovered-row,
+.recovery-page .recovered-row td,
+.recovery-page .accepted-row,
+.recovery-page .accepted-row td {
+    background: #dbeafe;
+}
+
+/* EXPIRED OFFERS AND VACANCIES */
+
+.recovery-page .expired-row,
+.recovery-page .expired-row td {
+    background: #e5e7eb;
+}
+
+/* DECLINED OFFERS */
+
+.recovery-page .declined-row,
+.recovery-page .declined-row td {
+    background: #fef2f2;
+}
+
+/* =========================================
+   SCHEDULE INFORMATION
+========================================= */
+
+.recovery-schedule-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.recovery-schedule-cell strong {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.recovery-schedule-cell span {
+    color: #475569;
+    font-size: 11px;
+}
+
+/* =========================================
+   RECOVERY STATUS BADGES
+========================================= */
+
+.recovery-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.recovery-status-badge::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.recovery-status-badge.urgent {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+.recovery-status-badge.matching {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.recovery-status-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.recovery-status-badge.recovered,
+.recovery-status-badge.accepted {
+    background: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.recovery-status-badge.expired {
+    background: #d1d5db;
+    color: #475569;
+}
+
+.recovery-status-badge.declined {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.recovery-status-badge.eligible {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.recovery-status-badge.not-sent {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* =========================================
+   TABLE ACTION BUTTONS
+========================================= */
+
+.recovery-page .table-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: #ffffff;
+    color: var(--primary);
+
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.recovery-page .table-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+.recovery-page .table-action:not(:disabled):hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.recovery-table .table-action {
+    background: #fff7ed;
+    color: #c2410c;
+    border-color: #fdba74;
+}
+
+.recovery-table .table-action:not(:disabled):hover {
+    background: #c2410c;
+    color: #ffffff;
+    border-color: #c2410c;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+#vacancyEmptyState,
+#standbyOffersEmptyState,
+#recoveryHistoryEmptyState {
+    min-height: 200px;
+    padding: 30px 20px;
+}
+
+#eligibleStudentsEmptyState {
+    min-height: 160px;
+    padding: 25px 15px;
+
+    background: #f8fafc;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.recovery-page .empty-state > svg,
+#eligibleStudentsEmptyState > svg {
+    width: 40px;
+    height: 40px;
+    color: #94a3b8;
+}
+
+/* =========================================
+   RECOVERY MODALS
+========================================= */
+
+#vacancyDetailsModal {
+    width: min(950px, calc(100% - 32px));
+}
+
+#offerDetailsModal,
+#recoveryDetailsModal {
+    width: min(680px, calc(100% - 32px));
+}
+
+#vacancyDetailsModal,
+#offerDetailsModal,
+#recoveryDetailsModal {
+    max-height: calc(100dvh - 40px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* STICKY MODAL HEADER AND FOOTER */
+
+#vacancyDetailsModal .modal-header,
+#offerDetailsModal .modal-header,
+#recoveryDetailsModal .modal-header {
+    position: sticky;
+    top: 0;
+
+    background: #ffffff;
+    z-index: 10;
+}
+
+#vacancyDetailsModal .modal-footer,
+#offerDetailsModal .modal-footer,
+#recoveryDetailsModal .modal-footer {
+    position: sticky;
+    bottom: 0;
+
+    background: #ffffff;
+    z-index: 10;
+}
+
+#vacancyDetailsModal .modal-body,
+#offerDetailsModal .modal-body,
+#recoveryDetailsModal .modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+}
+
+/* =========================================
+   MODAL DETAILS SECTIONS
+========================================= */
+
+.recovery-detail-section {
+    min-width: 0;
+}
+
+.recovery-detail-section > h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 15px;
+
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.recovery-detail-section > h4 svg {
+    width: 19px;
+    height: 19px;
+
+    color: var(--primary);
+    stroke-width: 1.8;
+}
+
+.recovery-detail-description {
+    margin-bottom: 16px;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#vacancyDetailsModal .appointment-details,
+#offerDetailsModal .appointment-details,
+#recoveryDetailsModal .appointment-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+#vacancyDetailsModal .detail-item,
+#offerDetailsModal .detail-item,
+#recoveryDetailsModal .detail-item {
+    min-width: 0;
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+#vacancyDetailsModal .detail-item dt,
+#offerDetailsModal .detail-item dt,
+#recoveryDetailsModal .detail-item dt {
+    margin-bottom: 8px;
+
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#vacancyDetailsModal .detail-item dd,
+#offerDetailsModal .detail-item dd,
+#recoveryDetailsModal .detail-item dd {
+    margin: 0;
+
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ELIGIBLE STUDENTS TABLE
+========================================= */
+
+.eligible-students-table {
+    min-width: 800px;
+}
+
+.eligible-students-table tbody tr,
+.eligible-students-table tbody td {
+    background: #f8fafc;
+}
+
+.eligible-students-table td:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.eligible-students-table td:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.eligible-student-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.eligible-student-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: #dbeafe;
+    color: #1d4ed8;
+
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.eligible-student-cell strong {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   RECOVERY ACTIVITY TIMELINE
+========================================= */
+
+.recovery-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    padding: 18px;
+
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.recovery-activity-list > p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.recovery-activity-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding-bottom: 24px;
+}
+
+.recovery-activity-item:last-child {
+    padding-bottom: 0;
+}
+
+.recovery-activity-item:not(:last-child)::before {
+    content: "";
+
+    position: absolute;
+    top: 36px;
+    bottom: 0;
+    left: 17px;
+
+    width: 2px;
+    background: #dbeafe;
+}
+
+.recovery-activity-icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 50%;
+}
+
+.recovery-activity-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.recovery-activity-icon.urgent {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.recovery-activity-icon.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.recovery-activity-icon.expired {
+    background: #e5e7eb;
+    color: #475569;
+}
+
+.recovery-activity-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 3px;
+}
+
+.recovery-activity-content h5 {
+    margin-bottom: 6px;
+
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.recovery-activity-content p {
+    margin-bottom: 6px;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.recovery-activity-content time,
+.recovery-activity-content small {
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* =========================================
+   RECOVERY POLICY NOTICE
+========================================= */
+
+.recovery-policy-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 17px;
+
+    background: #eff6ff;
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+}
+
+.recovery-policy-notice > svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.recovery-policy-notice strong {
+    display: block;
+    margin-bottom: 7px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.recovery-policy-notice p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   PREVIEW MATCHING BUTTON
+========================================= */
+
+.recovery-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 11px 16px;
+
+    background: #ffffff;
+    color: var(--primary);
+
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.recovery-secondary-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.recovery-secondary-btn:not(:disabled):hover {
+    background: #eff6ff;
+    border-color: var(--primary);
+}
+
+#vacancyDetailsModal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* =========================================
+   TABLE SCROLLBAR
+========================================= */
+
+.recovery-page .table-wrapper,
+#vacancyDetailsModal .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #bfdbfe #f1f5f9;
+}
+
+.recovery-page .table-wrapper::-webkit-scrollbar,
+#vacancyDetailsModal .table-wrapper::-webkit-scrollbar {
+    height: 7px;
+}
+
+.recovery-page .table-wrapper::-webkit-scrollbar-track,
+#vacancyDetailsModal .table-wrapper::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+.recovery-page .table-wrapper::-webkit-scrollbar-thumb,
+#vacancyDetailsModal .table-wrapper::-webkit-scrollbar-thumb {
+    background: #bfdbfe;
+    border-radius: 10px;
+}
+
+/* =========================================
+   DISABLED CONTROLS
+========================================= */
+
+.recovery-page button:disabled,
+.recovery-page input:disabled,
+.recovery-page select:disabled,
+#vacancyDetailsModal button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.recovery-page button:focus-visible,
+.recovery-settings-btn:focus-visible,
+#vacancyDetailsModal button:focus-visible,
+#offerDetailsModal button:focus-visible,
+#recoveryDetailsModal button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1350px) {
+
+    .recovery-statistics-grid {
+        gap: 14px;
+    }
+
+    .recovery-stat-card {
+        padding: 18px;
+    }
+
+    .recovery-stat-card > h3 {
+        font-size: 30px;
+    }
+
+    .recovery-stat-header {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .recovery-statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .recovery-process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .recovery-process-step::after {
+        display: none;
+    }
+
+    .recovery-information-content {
+        flex-basis: 65%;
+    }
+
+    .recovery-settings-btn {
+        margin-left: 94px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .recovery-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .recovery-information-card {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .recovery-information-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 12px;
+    }
+
+    .recovery-information-icon svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .recovery-settings-btn {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .recovery-statistics-grid {
+        gap: 10px;
+    }
+
+    .recovery-stat-card {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .recovery-stat-header {
+        margin-bottom: 13px;
+    }
+
+    .recovery-stat-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .recovery-stat-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .recovery-stat-card > h3 {
+        font-size: 27px;
+    }
+
+    .recovery-stat-card > p {
+        font-size: 11px;
+    }
+
+    .recovery-stat-description {
+        font-size: 10px;
+    }
+
+    .recovery-stat-period {
+        font-size: 9px;
+    }
+
+    .recovery-information-card {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .recovery-information-content {
+        min-width: 0;
+        flex-basis: 100%;
+    }
+
+    .recovery-information-content h3 {
+        font-size: 18px;
+    }
+
+    .recovery-information-content > p {
+        font-size: 12px;
+    }
+
+    .recovery-settings-btn {
+        width: 100%;
+    }
+
+    .recovery-process-grid {
+        gap: 10px;
+    }
+
+    .recovery-process-step {
+        padding: 15px 10px;
+    }
+
+    .recovery-process-step h4 {
+        font-size: 12px;
+    }
+
+    .recovery-process-step p {
+        font-size: 10px;
+    }
+
+    .recovery-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .urgent-vacancies-card .card-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    #vacancyDetailsModal,
+    #offerDetailsModal,
+    #recoveryDetailsModal {
+        width: calc(100% - 20px);
+        max-height: calc(100dvh - 20px);
+    }
+
+    #vacancyDetailsModal .appointment-details,
+    #offerDetailsModal .appointment-details,
+    #recoveryDetailsModal .appointment-details {
+        grid-template-columns: 1fr;
+    }
+
+    #vacancyDetailsModal .modal-footer {
+        flex-wrap: wrap;
+    }
+
+    #vacancyDetailsModal .modal-footer > button {
+        flex: 1;
+    }
+
+    .recovery-policy-notice,
+    .recovery-activity-list {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .recovery-statistics-grid,
+    .recovery-process-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .recovery-page *,
+    #vacancyDetailsModal *,
+    #offerDetailsModal *,
+    #recoveryDetailsModal * {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,2168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Appointment | NexSlot</title>
+
+<link rel="stylesheet" href="../../assets/css/admin/admin.css">
+<link rel="stylesheet" href="../../assets/css/student/appointments.css">
+<link rel="stylesheet" href="../../assets/css/shared/session-timeout.css">
+
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../../assets/js/shared/auth.js" defer></script>
+<script src="../../assets/js/shared/profile-dropdown.js" defer></script>
+<script src="../../assets/js/student/appointments.js" defer></script>
+<script src="../../assets/js/shared/session-timeout.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout student-layout">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="sidebar-brand">
+
+            <img src="../../assets/images/logo.png"
+                 alt="Success Driving School Logo">
+
+            <div class="brand-text">
+                <h1>Success</h1>
+            </div>
+
+        </a>
+
+        <nav class="sidebar-nav"
+             aria-label="Student navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="dashboard.html" class="nav-item">
+
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="my-appointment.html"
+               class="nav-item active"
+               aria-current="page">
+
+                <i data-lucide="calendar-check"></i>
+                <span>My Appointment</span>
+
+            </a>
+
+            <a href="feedback-support.html"
+               class="nav-item">
+
+                <i data-lucide="message-square-heart"></i>
+                <span>Feedback and Support</span>
+
+            </a>
+
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a href="../login.html"
+                class="nav-item logout-link"
+                data-logout>
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+            </a>
+
+            <p>&copy; 2026 NexSlot</p>
+
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden>
+    </div>
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+<div class="breadcrumb">
+
+    <strong>Appointments</strong>
+
+</div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="messages.html"
+                   class="topbar-icon"
+                   aria-label="Messages">
+
+                    <i data-lucide="mail"></i>
+
+                </a>
+
+                <a href="notifications.html"
+                   class="topbar-icon"
+                   aria-label="Notifications">
+
+                    <i data-lucide="bell"></i>
+
+                    <span class="notification-badge"
+                          id="studentNotificationBadge"
+                          hidden>
+                        0
+                    </span>
+
+                </a>
+
+<!-- =====================================
+     STUDENT PROFILE DROPDOWN
+====================================== -->
+
+<div class="profile-menu" data-profile-menu>
+
+    <div class="profile-button">
+
+        <!-- PROFILE IMAGE AND ARROW -->
+
+        <div class="profile-avatar-wrapper">
+
+            <div class="profile-avatar">
+
+                <i data-lucide="user-round"></i>
+
+            </div>
+
+            <button type="button"
+                    class="profile-dropdown-toggle"
+                    aria-label="Open profile dropdown"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown">
+
+                <i data-lucide="chevron-down"></i>
+
+            </button>
+
+        </div>
+
+        <!-- USER NAME AND ROLE -->
+
+        <div class="profile-info">
+
+            <strong data-auth-name>Loading...</strong>
+
+            <span data-auth-role>Student</span>
+
+        </div>
+
+    </div>
+
+    <!-- DROPDOWN CARD -->
+
+    <div class="profile-dropdown"
+         id="profileDropdown"
+         hidden>
+
+        <!-- YOUR ACCOUNT -->
+
+        <a href="profile.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="user-round"></i>
+
+            <span>Your Account</span>
+
+        </a>
+
+        <!-- SETTINGS -->
+
+        <a href="settings.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="settings"></i>
+
+            <span>Settings</span>
+
+        </a>
+
+        <!-- THEME -->
+
+        <button type="button"
+                class="profile-dropdown-item"
+                data-theme-toggle
+                aria-expanded="false"
+                aria-controls="profileThemeOptions">
+
+            <i data-lucide="sun-moon"></i>
+
+            <span>Theme</span>
+
+            <i data-lucide="chevron-right"
+               class="profile-theme-arrow"></i>
+
+        </button>
+
+        <!-- THEME OPTIONS -->
+
+        <div class="profile-theme-options"
+             id="profileThemeOptions"
+             hidden>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="light">
+
+                <i data-lucide="sun"></i>
+
+                <span>Light</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="dark">
+
+                <i data-lucide="moon"></i>
+
+                <span>Dark</span>
+
+            </button>
+
+            <button type="button"
+                    class="profile-theme-option"
+                    data-theme-value="system">
+
+                <i data-lucide="monitor"></i>
+
+                <span>System Default</span>
+
+            </button>
+
+        </div>
+
+        <!-- HELP AND FEEDBACK -->
+
+        <a href="feedback-support.html"
+           class="profile-dropdown-item">
+
+            <i data-lucide="circle-help"></i>
+
+            <span>Help and Feedback</span>
+
+        </a>
+
+        <!-- PURCHASE HISTORY -->
+
+<a href="purchase-history.html"
+   class="profile-dropdown-item">
+
+    <i data-lucide="receipt"></i>
+
+    <span>Purchase History</span>
+
+</a>
+
+        <!-- LOG OUT -->
+
+        <button type="button"
+                class="profile-dropdown-item profile-dropdown-logout"
+                data-logout>
+
+            <i data-lucide="log-out"></i>
+
+            <span>Log Out</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </header>
+
+        <main class="dashboard-content student-appointments-page">
+
+
+            <div class="prototype-notice">
+
+                <i data-lucide="info"></i>
+
+                <p>
+
+                    This page uses sample appointment records.
+                    Appointment changes are for demonstration only.
+                    Actual availability, approval, payment verification,
+                    and notifications require backend integration.
+
+                </p>
+
+            </div>
+
+            <!-- =================================
+                 APPOINTMENT TOOLBAR
+            ================================== -->
+
+            <section class="student-appointment-toolbar">
+
+                <div>
+
+                    <h3>Your Driving Appointments</h3>
+
+                    <p>
+
+                        Keep track of your driving lessons
+                        and scheduled appointments.
+
+                    </p>
+
+                </div>
+
+                <a href="../booking.html"
+                   class="student-primary-btn">
+
+                    <i data-lucide="calendar-plus"></i>
+
+                    Book an Appointment
+
+                </a>
+
+            </section>
+
+            <!-- =================================
+                 STATISTIC CARDS
+            ================================== -->
+
+            <section class="student-statistics"
+                     aria-label="Appointment statistics">
+
+                <article class="student-stat-card upcoming-card">
+
+                    <div class="student-stat-header">
+
+                        <div class="student-stat-icon">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+
+                        <span class="student-stat-period">
+                            Upcoming
+                        </span>
+
+                    </div>
+
+                    <p>Upcoming Appointments</p>
+
+                    <h3 id="myAppointmentUpcomingCount">0</h3>
+
+                    <span class="student-stat-description">
+                        Confirmed future appointments
+                    </span>
+
+                </article>
+
+                <article class="student-stat-card completed-card">
+
+                    <div class="student-stat-header">
+
+                        <div class="student-stat-icon">
+                            <i data-lucide="circle-check"></i>
+                        </div>
+
+                        <span class="student-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Completed Appointments</p>
+
+                    <h3 id="myAppointmentCompletedCount">0</h3>
+
+                    <span class="student-stat-description">
+                        Successfully completed appointments
+                    </span>
+
+                </article>
+
+                <article class="student-stat-card rescheduled-card">
+
+                    <div class="student-stat-header">
+
+                        <div class="student-stat-icon">
+                            <i data-lucide="calendar-clock"></i>
+                        </div>
+
+                        <span class="student-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Rescheduled Appointments</p>
+
+                    <h3 id="myAppointmentRescheduledCount">0</h3>
+
+                    <span class="student-stat-description">
+                        Confirmed schedule changes
+                    </span>
+
+                </article>
+
+                <article class="student-stat-card canceled-card">
+
+                    <div class="student-stat-header">
+
+                        <div class="student-stat-icon">
+                            <i data-lucide="calendar-x"></i>
+                        </div>
+
+                        <span class="student-stat-period">
+                            All Time
+                        </span>
+
+                    </div>
+
+                    <p>Canceled Appointments</p>
+
+                    <h3 id="myAppointmentCanceledCount">0</h3>
+
+                    <span class="student-stat-description">
+                        Student-canceled appointments
+                    </span>
+
+                </article>
+
+            </section>
+
+            <!-- =================================
+                 STANDBY RECOVERY OFFERS
+            ================================== -->
+
+            <section class="dashboard-card student-recovery-card"
+                     id="myRecoveryOffersSection"
+                     hidden>
+
+                <div class="student-card-header">
+
+                    <div class="student-card-heading">
+
+                        <div class="student-section-icon recovery-icon">
+                            <i data-lucide="calendar-clock"></i>
+                        </div>
+
+                        <div>
+
+                            <h3>Available Alternative Schedules</h3>
+
+                            <p>Standby Recovery Offers</p>
+
+                        </div>
+
+                    </div>
+
+                    <span class="student-recovery-badge">
+
+                        <span id="myRecoveryOfferCount">0</span>
+
+                        Available
+
+                    </span>
+
+                </div>
+
+                <p class="student-recovery-description">
+
+                    A schedule matching your selected alternative
+                    appointment may become available when another
+                    student cancels.
+
+                    Review an eligible offer before it expires.
+
+                </p>
+
+                <div class="student-recovery-offers"
+                     id="myRecoveryOffersList">
+
+                    <!-- JavaScript generates eligible offers -->
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 APPOINTMENT RECORDS
+            ================================== -->
+
+            <section class="dashboard-card student-appointment-card">
+
+                <div class="student-card-header">
+
+                    <div class="student-card-heading">
+
+                        <div class="student-section-icon">
+
+                            <i data-lucide="calendar-days"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Appointment Records</h3>
+
+                            <p>
+
+                                View and manage your
+                                appointment schedules.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- APPOINTMENT TABS -->
+
+                <div class="student-appointment-tabs"
+                     aria-label="Filter appointments">
+
+                    <button type="button"
+                            class="student-appointment-tab active"
+                            data-view="all"
+                            aria-pressed="true"
+                            disabled>
+
+                        All Appointments
+
+                        <span id="myAppointmentAllCount">
+                            0
+                        </span>
+
+                    </button>
+
+                    <button type="button"
+                            class="student-appointment-tab"
+                            data-view="upcoming"
+                            aria-pressed="false"
+                            disabled>
+
+                        Upcoming
+
+                    </button>
+
+                    <button type="button"
+                            class="student-appointment-tab"
+                            data-view="pending"
+                            aria-pressed="false"
+                            disabled>
+
+                        Pending
+
+                    </button>
+
+                    <button type="button"
+                            class="student-appointment-tab"
+                            data-view="history"
+                            aria-pressed="false"
+                            disabled>
+
+                        History
+
+                    </button>
+
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+
+                <div class="student-appointment-filters">
+
+                    <div class="student-search-wrapper">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="myAppointmentSearch"
+                               placeholder="Search reference or course..."
+                               aria-label="Search appointments"
+                               disabled>
+
+                    </div>
+
+                    <select id="myAppointmentCourse"
+                            aria-label="Filter by course"
+                            disabled>
+
+                        <option value="all">
+                            All Courses
+                        </option>
+
+                    </select>
+
+                    <select id="myAppointmentStatus"
+                            aria-label="Filter by status"
+                            disabled>
+
+                        <option value="all">All Status</option>
+
+                        <option value="confirmed">Confirmed</option>
+
+                        <option value="pending">Pending</option>
+
+                        <option value="reschedule_requested">
+                            Reschedule Requested
+                        </option>
+
+                        <option value="completed">Completed</option>
+
+                        <option value="rescheduled">Rescheduled</option>
+
+                        <option value="canceled">Canceled</option>
+
+                    </select>
+
+                    <select id="myAppointmentDate"
+                            aria-label="Filter by appointment date"
+                            disabled>
+
+                        <option value="all">All Dates</option>
+
+                        <option value="today">Today</option>
+
+                        <option value="upcoming">Upcoming Dates</option>
+
+                        <option value="month">This Month</option>
+
+                        <option value="past">Past Dates</option>
+
+                    </select>
+
+                    <button type="button"
+                            class="student-outline-btn"
+                            id="resetMyAppointmentFilters"
+                            disabled>
+
+                        <i data-lucide="rotate-ccw"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+                <!-- APPOINTMENT TABLE -->
+
+                <div class="student-table-wrapper">
+
+                    <table class="appointments-table student-my-appointment-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">Reference</th>
+
+                                <th scope="col">Course</th>
+
+                                <th scope="col">Instructor</th>
+
+                                <th scope="col">Booked Date</th>
+
+                                <th scope="col">Time Slot</th>
+
+                                <th scope="col">Payment</th>
+
+                                <th scope="col">Status</th>
+
+                                <th scope="col">Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="myAppointmentTableBody">
+
+                            <!-- JavaScript generates records -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- EMPTY STATE -->
+
+                <div class="student-empty-state"
+                     id="myAppointmentEmpty">
+
+                    <div class="student-empty-icon">
+
+                        <i data-lucide="calendar-x"></i>
+
+                    </div>
+
+                    <h4>No Appointment Records</h4>
+
+                    <p>
+
+                        Your driving appointment records
+                        will appear here.
+
+                    </p>
+
+                </div>
+
+                <!-- PAGINATION -->
+
+                <div class="student-table-footer">
+
+                    <p id="myAppointmentRecordCount"
+                       role="status">
+
+                        Showing 0 records
+
+                    </p>
+
+                    <div class="student-pagination">
+
+                        <button type="button"
+                                id="myAppointmentPrevious"
+                                aria-label="Previous page"
+                                disabled>
+
+                            <i data-lucide="chevron-left"></i>
+
+                        </button>
+
+                        <span id="myAppointmentPageNumber">
+
+                            Page 1 of 1
+
+                        </span>
+
+                        <button type="button"
+                                id="myAppointmentNext"
+                                aria-label="Next page"
+                                disabled>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 APPOINTMENT STATUS GUIDE
+            ================================== -->
+
+            <section class="dashboard-card student-status-guide">
+
+                <div class="student-card-header">
+
+                    <div class="student-card-heading">
+
+                        <div class="student-section-icon">
+
+                            <i data-lucide="info"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3>Appointment Status Guide</h3>
+
+                            <p>
+
+                                Understand the current status
+                                of your appointments.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="student-status-guide-grid">
+
+                    <div class="student-status-guide-item">
+
+                        <span class="status-badge confirmed">
+                            Confirmed
+                        </span>
+
+                        <p>
+                            Your appointment schedule is approved.
+                        </p>
+
+                    </div>
+
+                    <div class="student-status-guide-item">
+
+                        <span class="status-badge pending">
+                            Pending
+                        </span>
+
+                        <p>
+                            Your appointment is awaiting confirmation.
+                        </p>
+
+                    </div>
+
+                    <div class="student-status-guide-item">
+
+                        <span class="status-badge reschedule_requested">
+                            Reschedule Requested
+                        </span>
+
+                        <p>
+
+                            Your requested schedule change
+                            is awaiting approval.
+
+                        </p>
+
+                    </div>
+
+                    <div class="student-status-guide-item">
+
+                        <span class="status-badge completed">
+                            Completed
+                        </span>
+
+                        <p>
+                            Your driving appointment has been completed.
+                        </p>
+
+                    </div>
+
+                    <div class="student-status-guide-item">
+
+                        <span class="status-badge rescheduled">
+                            Rescheduled
+                        </span>
+
+                        <p>
+                            Your original schedule has been replaced.
+                        </p>
+
+                    </div>
+
+                    <div class="student-status-guide-item">
+
+                        <span class="status-badge canceled">
+                            Canceled
+                        </span>
+
+                        <p>
+                            Your appointment has been canceled.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =================================
+                 NO REFUND POLICY
+            ================================== -->
+
+            <section class="student-policy-notice">
+
+                <div class="student-policy-icon">
+
+                    <i data-lucide="shield-alert"></i>
+
+                </div>
+
+                <div>
+
+                    <h4>No Refund Policy</h4>
+
+                    <p>
+
+                        Success Driving School does not refund
+                        payments already made for canceled appointments.
+
+                        If you are unable to attend your scheduled
+                        appointment, we recommend requesting
+                        a reschedule instead.
+
+                    </p>
+
+                    <a href="feedback-support.html">
+
+                        Contact Support
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+
+                <p>
+
+                    &copy; 2026 NexSlot |
+                    Success Driving School
+
+                </p>
+
+                <span>Student Portal</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     APPOINTMENT DETAILS MODAL
+========================================== -->
+
+<dialog class="appointment-modal student-details-modal"
+        id="myAppointmentDetailsModal"
+        aria-labelledby="myAppointmentDetailsTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="myAppointmentDetailsTitle">
+                Appointment Details
+            </h3>
+
+            <p>View your complete appointment information.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeMyAppointmentDetails"
+                aria-label="Close appointment details">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <div class="student-history-detail-summary"
+             id="myAppointmentDetailSummary">
+
+            <div class="student-section-icon">
+
+                <i data-lucide="calendar-check"></i>
+
+            </div>
+
+            <div>
+
+                <h4 id="myDetailCourseHeading">—</h4>
+
+                <p id="myDetailReferenceHeading">—</p>
+
+            </div>
+
+            <span class="status-badge"
+                  id="myDetailStatusBadge">
+
+                —
+
+            </span>
+
+        </div>
+
+        <dl class="appointment-details">
+
+            <div class="detail-item">
+
+                <dt>Appointment Reference</dt>
+                <dd id="myDetailReference">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Student Name</dt>
+                <dd id="myDetailStudent">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Course</dt>
+                <dd id="myDetailCourse">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Assigned Instructor</dt>
+                <dd id="myDetailInstructor">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Booked Appointment Date</dt>
+                <dd id="myDetailDate">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Booked Time Slot</dt>
+                <dd id="myDetailTime">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Appointment Status</dt>
+                <dd id="myDetailStatus">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Payment Status</dt>
+                <dd id="myDetailPaymentStatus">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Payment Method</dt>
+                <dd id="myDetailPaymentMethod">—</dd>
+
+            </div>
+
+            <div class="detail-item">
+
+                <dt>Last Updated</dt>
+                <dd id="myDetailUpdatedDate">—</dd>
+
+            </div>
+
+        </dl>
+
+        <!-- ALTERNATIVE SCHEDULE -->
+
+        <section class="student-alternative-section"
+                 id="myDetailAlternativeSection"
+                 hidden>
+
+            <div class="student-subsection-heading">
+
+                <i data-lucide="calendar-clock"></i>
+
+                <h4>Alternative Schedule</h4>
+
+            </div>
+
+            <p id="myDetailAlternativeSchedule">
+
+                None selected
+
+            </p>
+
+            <p class="student-field-help">
+
+                An alternative schedule is a preferred
+                backup schedule, not a confirmed reservation.
+
+            </p>
+
+            <button type="button"
+                    class="student-outline-btn"
+                    id="editAlternativeSchedule"
+                    disabled
+                    hidden>
+
+                <i data-lucide="pencil"></i>
+
+                Edit Alternative Schedule
+
+            </button>
+
+        </section>
+
+        <!-- CONFIRMED UPDATED SCHEDULE -->
+
+        <section class="student-updated-schedule"
+                 id="myDetailUpdatedSection"
+                 hidden>
+
+            <h4>Updated Schedule</h4>
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>New Appointment Date</dt>
+                    <dd id="myDetailNewDate">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>New Time Slot</dt>
+                    <dd id="myDetailNewTime">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Replacement Reference</dt>
+                    <dd id="myDetailReplacement">—</dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+        <!-- PENDING RESCHEDULE REQUEST -->
+
+        <section class="student-pending-request"
+                 id="myDetailPendingRequest"
+                 hidden>
+
+            <h4>Pending Reschedule Request</h4>
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Requested Date</dt>
+                    <dd id="myDetailRequestedDate">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Requested Time</dt>
+                    <dd id="myDetailRequestedTime">—</dd>
+
+                </div>
+
+            </dl>
+
+            <p>
+
+                Your original appointment remains in effect
+                until the requested change is approved.
+
+            </p>
+
+        </section>
+
+        <!-- REMARKS -->
+
+        <div class="student-detail-remarks">
+
+            <h4>Remarks</h4>
+
+            <p id="myDetailRemarks">
+
+                No additional remarks.
+
+            </p>
+
+        </div>
+
+        <!-- CANCELED APPOINTMENT NOTICE -->
+
+        <div class="student-policy-notice"
+             id="myDetailCancellationNotice"
+             hidden>
+
+            <i data-lucide="shield-alert"></i>
+
+            <div>
+
+                <h4>No Refund Policy</h4>
+
+                <p>
+
+                    This appointment has been canceled.
+                    Any payment already made is non-refundable.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal-footer student-appointment-modal-actions">
+
+        <button type="button"
+                class="student-danger-outline-btn"
+                id="openCancelAppointment"
+                disabled
+                hidden>
+
+            <i data-lucide="calendar-x"></i>
+
+            Cancel Appointment
+
+        </button>
+
+        <button type="button"
+                class="student-outline-btn"
+                id="openRescheduleAppointment"
+                disabled
+                hidden>
+
+            <i data-lucide="calendar-clock"></i>
+
+            Reschedule
+
+        </button>
+
+        <button type="button"
+                class="modal-done-btn"
+                id="myAppointmentDetailsDone">
+
+            Done
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- =========================================
+     RESCHEDULE APPOINTMENT MODAL
+========================================== -->
+
+<dialog class="appointment-modal student-details-modal student-reschedule-modal"
+        id="rescheduleAppointmentModal"
+        aria-labelledby="rescheduleModalTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="rescheduleModalTitle">
+
+                Reschedule Appointment
+
+            </h3>
+
+            <p>Request a new date and time for your appointment.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeRescheduleModal"
+                aria-label="Close reschedule form">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <form id="rescheduleAppointmentForm">
+
+        <div class="modal-body">
+
+            <!-- CURRENT SCHEDULE -->
+
+            <section class="student-current-schedule">
+
+                <div class="student-subsection-heading">
+
+                    <i data-lucide="calendar-check"></i>
+
+                    <h4>Current Appointment</h4>
+
+                </div>
+
+                <dl class="appointment-details">
+
+                    <div class="detail-item">
+
+                        <dt>Reference</dt>
+                        <dd id="rescheduleReference">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Course</dt>
+                        <dd id="rescheduleCourse">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Current Date</dt>
+                        <dd id="rescheduleCurrentDate">—</dd>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <dt>Current Time Slot</dt>
+                        <dd id="rescheduleCurrentTime">—</dd>
+
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- NEW SCHEDULE -->
+
+            <section class="student-new-schedule">
+
+                <div class="student-subsection-heading">
+
+                    <i data-lucide="calendar-plus"></i>
+
+                    <h4>Select New Schedule</h4>
+
+                </div>
+
+                <div class="student-form-grid">
+
+                    <div class="student-form-field">
+
+                        <label for="rescheduleNewDate">
+
+                            New Appointment Date
+
+                        </label>
+
+                        <input type="date"
+                               id="rescheduleNewDate"
+                               required
+                               disabled>
+
+                    </div>
+
+                    <div class="student-form-field">
+
+                        <label for="rescheduleNewTime">
+
+                            Available Time Slot
+
+                        </label>
+
+                        <select id="rescheduleNewTime"
+                                required
+                                disabled>
+
+                            <option value="">
+
+                                Select a date first
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="student-form-field full-width">
+
+                        <label for="rescheduleReason">
+
+                            Reason for Rescheduling
+
+                        </label>
+
+                        <textarea id="rescheduleReason"
+                                  rows="4"
+                                  maxlength="500"
+                                  placeholder="Enter your reason..."
+                                  required
+                                  disabled></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="student-information-notice">
+
+                <i data-lucide="info"></i>
+
+                <p>
+
+                    Your requested schedule is subject to
+                    availability and approval.
+
+                    Your original appointment remains valid
+                    until the new schedule is confirmed.
+
+                </p>
+
+            </div>
+
+            <label class="student-confirmation-check">
+
+                <input type="checkbox"
+                       id="rescheduleAcknowledgment"
+                       required
+                       disabled>
+
+                <span>
+
+                    I understand that submitting this request
+                    does not immediately confirm my new schedule.
+
+                </span>
+
+            </label>
+
+            <p class="student-form-message"
+               id="rescheduleFormMessage"
+               role="status"
+               hidden>
+            </p>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="student-outline-btn"
+                    id="backFromReschedule">
+
+                Back
+
+            </button>
+
+            <button type="submit"
+                    class="student-primary-btn"
+                    id="submitRescheduleRequest"
+                    disabled>
+
+                <i data-lucide="calendar-clock"></i>
+
+                Submit Reschedule Request
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- =========================================
+     CANCEL APPOINTMENT MODAL
+========================================== -->
+
+<dialog class="appointment-modal student-details-modal student-cancel-modal"
+        id="cancelAppointmentModal"
+        aria-labelledby="cancelModalTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="cancelModalTitle">
+
+                Cancel Appointment?
+
+            </h3>
+
+            <p>Please review the cancellation policy.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeCancelModal"
+                aria-label="Close cancellation form">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <form id="cancelAppointmentForm">
+
+        <div class="modal-body">
+
+            <div class="student-cancel-warning">
+
+                <div class="student-cancel-warning-icon">
+
+                    <i data-lucide="triangle-alert"></i>
+
+                </div>
+
+                <h3>No Refund Policy</h3>
+
+                <p>
+
+                    Are you sure you want to cancel
+                    your appointment?
+
+                </p>
+
+                <p>
+
+                    Please be reminded that NexSlot follows
+                    the driving school's No Refund Policy.
+
+                    Once your appointment is canceled,
+                    any payment already made will not be refunded.
+
+                </p>
+
+                <p>
+
+                    If you still wish to attend your driving
+                    lesson or exam, we recommend rescheduling
+                    your appointment instead.
+
+                </p>
+
+            </div>
+
+            <!-- APPOINTMENT SUMMARY -->
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Appointment Reference</dt>
+                    <dd id="cancelAppointmentReference">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Course</dt>
+                    <dd id="cancelAppointmentCourse">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Appointment Date</dt>
+                    <dd id="cancelAppointmentDate">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Time Slot</dt>
+                    <dd id="cancelAppointmentTime">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Payment Status</dt>
+                    <dd id="cancelAppointmentPayment">—</dd>
+
+                </div>
+
+            </dl>
+
+            <!-- CANCELLATION REASON -->
+
+            <div class="student-form-field">
+
+                <label for="cancellationReason">
+
+                    Reason for Cancellation
+
+                </label>
+
+                <select id="cancellationReason"
+                        required
+                        disabled>
+
+                    <option value="">Select a reason</option>
+
+                    <option value="Schedule conflict">
+                        Schedule conflict
+                    </option>
+
+                    <option value="Personal reasons">
+                        Personal reasons
+                    </option>
+
+                    <option value="Unable to attend">
+                        Unable to attend
+                    </option>
+
+                    <option value="No longer pursuing the course">
+                        No longer pursuing the course
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="student-form-field"
+                 id="otherCancellationReasonField"
+                 hidden>
+
+                <label for="otherCancellationReason">
+
+                    Specify Reason
+
+                </label>
+
+                <textarea id="otherCancellationReason"
+                          rows="3"
+                          maxlength="500"
+                          placeholder="Enter your reason..."
+                          disabled></textarea>
+
+            </div>
+
+            <!-- POLICY ACKNOWLEDGMENT -->
+
+            <label class="student-confirmation-check cancellation-check">
+
+                <input type="checkbox"
+                       id="cancelPolicyAcknowledgment"
+                       required
+                       disabled>
+
+                <span>
+
+                    I understand and acknowledge that any
+                    payment already made will not be refunded
+                    after cancellation.
+
+                </span>
+
+            </label>
+
+            <p class="student-form-message"
+               id="cancelFormMessage"
+               role="status"
+               hidden>
+            </p>
+
+        </div>
+
+        <div class="modal-footer student-cancel-actions">
+
+            <button type="button"
+                    class="student-primary-btn"
+                    id="rescheduleInsteadBtn">
+
+                <i data-lucide="calendar-clock"></i>
+
+                Reschedule Instead
+
+            </button>
+
+            <button type="button"
+                    class="student-outline-btn"
+                    id="keepAppointmentBtn">
+
+                Keep Appointment
+
+            </button>
+
+            <button type="submit"
+                    class="student-danger-btn"
+                    id="confirmCancellationBtn"
+                    disabled>
+
+                Confirm Cancellation
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- =========================================
+     ALTERNATIVE SCHEDULE MODAL
+========================================== -->
+
+<dialog class="appointment-modal student-details-modal"
+        id="alternativeScheduleModal"
+        aria-labelledby="alternativeModalTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="alternativeModalTitle">
+
+                Alternative Schedule
+
+            </h3>
+
+            <p>Manage your preferred backup schedule.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeAlternativeModal"
+                aria-label="Close alternative schedule form">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <form id="alternativeScheduleForm">
+
+        <div class="modal-body">
+
+            <div class="student-information-notice">
+
+                <i data-lucide="info"></i>
+
+                <p>
+
+                    Alternative schedules are available only
+                    for eligible practical driving appointments.
+
+                    If your preferred backup slot becomes available,
+                    you may receive a Standby Recovery offer.
+
+                    Selecting an alternative schedule does not
+                    reserve the slot.
+
+                </p>
+
+            </div>
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Appointment Reference</dt>
+                    <dd id="alternativeReference">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Course</dt>
+                    <dd id="alternativeCourse">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Confirmed Date</dt>
+                    <dd id="alternativeCurrentDate">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Confirmed Time Slot</dt>
+                    <dd id="alternativeCurrentTime">—</dd>
+
+                </div>
+
+            </dl>
+
+            <div class="student-form-grid">
+
+                <div class="student-form-field">
+
+                    <label for="alternativePreferredDate">
+
+                        Preferred Alternative Date
+
+                    </label>
+
+                    <input type="date"
+                           id="alternativePreferredDate"
+                           required
+                           disabled>
+
+                </div>
+
+                <div class="student-form-field">
+
+                    <label for="alternativePreferredTime">
+
+                        Preferred Alternative Time
+
+                    </label>
+
+                    <select id="alternativePreferredTime"
+                            required
+                            disabled>
+
+                        <option value="">
+
+                            Select a date first
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <label class="student-confirmation-check">
+
+                <input type="checkbox"
+                       id="alternativeAcknowledgment"
+                       required
+                       disabled>
+
+                <span>
+
+                    I understand that my alternative schedule
+                    is not guaranteed or automatically confirmed.
+
+                </span>
+
+            </label>
+
+            <p class="student-form-message"
+               id="alternativeFormMessage"
+               role="status"
+               hidden>
+            </p>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    class="student-danger-outline-btn"
+                    id="removeAlternativeSchedule"
+                    disabled
+                    hidden>
+
+                Remove Alternative
+
+            </button>
+
+            <button type="button"
+                    class="student-outline-btn"
+                    id="backFromAlternative">
+
+                Back
+
+            </button>
+
+            <button type="submit"
+                    class="student-primary-btn"
+                    id="saveAlternativeSchedule"
+                    disabled>
+
+                Save Alternative Schedule
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- =========================================
+     STANDBY RECOVERY OFFER MODAL
+========================================== -->
+
+<dialog class="appointment-modal student-details-modal"
+        id="recoveryOfferModal"
+        aria-labelledby="recoveryOfferModalTitle">
+
+    <div class="modal-header">
+
+        <div>
+
+            <h3 id="recoveryOfferModalTitle">
+
+                Standby Recovery Offer
+
+            </h3>
+
+            <p>Review your available alternative schedule.</p>
+
+        </div>
+
+        <button type="button"
+                class="modal-close"
+                id="closeRecoveryOfferModal"
+                aria-label="Close recovery offer">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+    <div class="modal-body">
+
+        <div class="student-recovery-expiration">
+
+            <i data-lucide="timer"></i>
+
+            <div>
+
+                <h4>Offer Expiration</h4>
+
+                <p id="recoveryOfferExpiration">—</p>
+
+            </div>
+
+        </div>
+
+        <section class="student-current-schedule">
+
+            <h4>Current Appointment</h4>
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Reference</dt>
+                    <dd id="offerCurrentReference">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Course</dt>
+                    <dd id="offerCurrentCourse">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Current Date</dt>
+                    <dd id="offerCurrentDate">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Current Time</dt>
+                    <dd id="offerCurrentTime">—</dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+        <section class="student-new-schedule">
+
+            <h4>Offered Alternative Schedule</h4>
+
+            <dl class="appointment-details">
+
+                <div class="detail-item">
+
+                    <dt>Available Date</dt>
+                    <dd id="offerNewDate">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Available Time</dt>
+                    <dd id="offerNewTime">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Assigned Instructor</dt>
+                    <dd id="offerNewInstructor">—</dd>
+
+                </div>
+
+                <div class="detail-item">
+
+                    <dt>Offer Reference</dt>
+                    <dd id="offerReference">—</dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+        <div class="student-information-notice">
+
+            <i data-lucide="info"></i>
+
+            <p>
+
+                Accepting this offer requests the replacement
+                of your current schedule with the offered schedule.
+
+                The change takes effect only after successful
+                availability verification and confirmation.
+
+                Declining the offer keeps your current appointment.
+
+            </p>
+
+        </div>
+
+        <label class="student-confirmation-check">
+
+            <input type="checkbox"
+                   id="recoveryOfferAcknowledgment"
+                   disabled>
+
+            <span>
+
+                I understand that accepting this offer
+                may replace my original appointment schedule.
+
+            </span>
+
+        </label>
+
+        <p class="student-form-message"
+           id="recoveryOfferMessage"
+           role="status"
+           hidden>
+        </p>
+
+    </div>
+
+    <div class="modal-footer">
+
+        <button type="button"
+                class="student-outline-btn"
+                id="declineRecoveryOffer"
+                disabled>
+
+            Decline Offer
+
+        </button>
+
+        <button type="button"
+                class="student-primary-btn"
+                id="acceptRecoveryOffer"
+                disabled>
+
+            <i data-lucide="check"></i>
+
+            Accept Offer
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- =========================================
+     ACTION FEEDBACK NOTIFICATION
+========================================== -->
+
+<div class="student-action-toast"
+     id="studentAppointmentToast"
+     role="status"
+     hidden>
+
+    <div class="student-toast-icon"
+         id="studentAppointmentToastIcon">
+
+        <i data-lucide="circle-check"></i>
+
+    </div>
+
+    <div>
+
+        <h4 id="studentAppointmentToastTitle">
+
+            Appointment Update
+
+        </h4>
+
+        <p id="studentAppointmentToastMessage"></p>
+
+    </div>
+
+    <button type="button"
+            id="closeStudentAppointmentToast"
+            aria-label="Dismiss notification">
+
+        <i data-lucide="x"></i>
+
+    </button>
+
+</div>
+
+</body>
+
+</html>
